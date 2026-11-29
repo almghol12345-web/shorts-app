@@ -65,22 +65,32 @@ def well(img: Image.Image, light: P.Light, t: float, glow: float = 1.0) -> None:
     light.glow(WELL_X, WATER_TOP + 5, 20, P.CYAN, 0.5 * glow)
 
 
-def person(d: ImageDraw.ImageDraw, x: int, y: int, robe, step: int) -> None:
-    """A 5x9 pixel walker standing on y (white thobe, dark outline)."""
-    d.rectangle((x - 2, y - 9, x + 2, y - 2), fill=INK)
-    d.rectangle((x - 1, y - 8, x + 1, y - 7), fill=(230, 196, 160))          # face
-    d.rectangle((x - 1, y - 6, x + 1, y - 2), fill=robe)                     # thobe
-    d.point((x - 1 + step, y - 1), fill=INK)
-    d.point((x + 1 - step, y - 1), fill=INK)
+MAN = ["..RRR..", ".RWRWR.", "RRFFFRR", "R.FFF.R", ".WWWWW.", "WWWWWWW", "WWWWWWW",
+       ".WWWWW.", ".WWWWW.", ".WWWWW.", ".WWWWW."]
+COLOURS = {"R": (214, 52, 72), "W": (242, 240, 252), "F": (226, 184, 144)}
+
+
+def person(img: Image.Image, x: int, y: int, step: int) -> None:
+    """A 7x13 pixel man in a white thobe and a red shemagh, dark outline, standing on y."""
+    d = ImageDraw.Draw(img)
+    rows = MAN + ([".W...W."] if step else ["..W.W.."])
+    top = y - len(rows)
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch != ".":
+                px, py = x - 3 + c, top + r
+                d.rectangle((px - 1, py - 1, px + 1, py + 1), fill=INK)
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch != ".":
+                d.point((x - 3 + c, top + r), fill=COLOURS[ch])
 
 
 def crowd(img: Image.Image, t: float) -> None:
-    d = ImageDraw.Draw(img)
-    robes = [(240, 238, 250), (226, 222, 240), (250, 250, 255)]
-    for k in range(14):
+    for k in range(10):
         side = -1 if k % 2 else 1
-        x = int(WELL_X + side * (17 + ((k // 2) * 9 + 4 * (k % 2) - t * 8) % 63))
-        person(d, x, SURFACE, robes[k % 3], int(t * 6 + k) % 2)
+        x = int(WELL_X + side * (20 + ((k // 2) * 13 + 6 * (k % 2) - t * 8) % 65))
+        person(img, x, SURFACE, int(t * 5 + k) % 2)
 
 
 def rising_drops(img: Image.Image, light: P.Light, t: float) -> None:
