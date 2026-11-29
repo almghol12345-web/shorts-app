@@ -371,7 +371,11 @@ def _load_json(name: str) -> list[Script]:
     path = ROOT / "data" / name
     if not path.exists():
         return []
-    return [Script(**item) for item in json.loads(path.read_text(encoding="utf-8"))]
+    import dataclasses
+    known = {f.name for f in dataclasses.fields(Script)}
+    # extra keys (a pixel video's "style", "headers", ...) are for other renderers: keep loading
+    return [Script(**{k: v for k, v in item.items() if k in known})
+            for item in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def load_bank() -> list[Script]:
