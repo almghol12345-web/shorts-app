@@ -47,26 +47,28 @@ def date(img, cx, cy, s=2, light=None, shine=True, t=0.0):
         ImageDraw.Draw(img).point((sx, sy), fill=(255, 250, 220))
 
 
-def banana(img, cx, cy, rot=0.0, age=0.0):
+def banana(img, cx, cy, rot=0.0, age=0.0, size=1.0):
     """A banana arc; age 0 = fresh yellow, 1 = black."""
     d = ImageDraw.Draw(img)
     col = tuple(int(a + (b - a) * min(1, age * 1.4)) for a, b in zip((250, 214, 64), (120, 84, 30)))
     if age > 0.75:
         k = (age - 0.75) / 0.25
         col = tuple(int(a + (b - a) * k) for a, b in zip(col, (40, 28, 18)))
-    box = (cx - 26, cy - 34, cx + 26, cy + 18)
-    d.arc(box, 25 + rot, 155 + rot, fill=INK, width=12)
-    d.arc((box[0] + 1, box[1] + 1, box[2] - 1, box[3] - 1), 28 + rot, 152 + rot, fill=col, width=10)
+    rx, ry = 26 * size, 26 * size
+    box = (cx - rx, cy - ry - 8 * size, cx + rx, cy + ry - 8 * size)
+    wd = int(12 * size)
+    d.arc(box, 25 + rot, 155 + rot, fill=INK, width=wd)
+    d.arc((box[0] + 1, box[1] + 1, box[2] - 1, box[3] - 1), 28 + rot, 152 + rot, fill=col, width=wd - 2)
     d.arc((box[0] + 3, box[1] + 3, box[2] - 3, box[3] - 3), 40 + rot, 140 + rot, fill=tuple(min(255, c + 30) for c in col), width=2)
-    ex, ey = cx + 22, cy + 2
+    ex, ey = int(cx + 22 * size), int(cy + 2 * size)
     d.rectangle((ex - 1, ey - 4, ex + 2, ey), fill=INK)
     d.point((ex, ey - 3), fill=(90, 70, 30))
     if 0.15 < age:
         n = int(age * 22)
         for k in range(n):
             a = math.radians(40 + (k * 37) % 100)
-            r = 22 + (k * 7) % 5
-            px, py = cx + r * math.cos(a), cy - 8 + r * math.sin(a)
+            r = (22 + (k * 7) % 5) * size
+            px, py = cx + r * math.cos(a), cy - 8 * size + r * math.sin(a)
             d.rectangle((px, py, px + 1, py), fill=(70, 46, 20))
 
 
@@ -133,8 +135,8 @@ def b_open(img, t, light, span):
     P.stars(img, t, top=34, bottom=90)
     table(img)
     age = P.ease(t / max(span - 0.4, 0.5))
-    date(img, 40, TABLE - 16, 2, light, t=t)
-    banana(img, 96, TABLE - 14, age=age)
+    date(img, 36, TABLE - 24, 3, light, t=t)
+    banana(img, 96, TABLE - 26, age=age, size=1.35)
     light.glow(67, 60, 26, P.VIOLET, 0.15)
 
 
@@ -153,7 +155,7 @@ def b_jar(img, t, light, span):
     d.rectangle((45, 78, 90, 86), fill=INK)
     d.rectangle((47, 80, 88, 84), fill=(170, 60, 70))
     d.rectangle((52, 110, 83, 132), fill=(236, 226, 196), outline=INK)
-    world_text(img, 67.5, 121, "حافظة", 8, (120, 40, 40))
+    world_text(img, 67.5, 121, "حافظة", 11, (120, 40, 40))
     k = P.ease((t - 0.6) / 0.25)
     if k > 0:
         th = 3
@@ -174,10 +176,10 @@ def b_water(img, t, light, span):
 def b_banana_water(img, t, light, span):
     P.stars(img, t, top=34, bottom=90)
     table(img)
-    banana(img, CX, 124, age=0.0)
+    banana(img, 56, 128, age=0.0, size=1.5)
     fill = P.ease((t - 0.2) / 1.6) * 0.75
     d = ImageDraw.Draw(img)
-    bx0, by0, bx1, by1 = 106, 70, 118, 146          # the meter beside the banana
+    bx0, by0, bx1, by1 = 106, 74, 120, 150          # the meter beside the banana
     d.rectangle((bx0 - 1, by0 - 1, bx1 + 1, by1 + 1), fill=INK)
     d.rectangle((bx0, by0, bx1, by1), fill=(30, 28, 60))
     top = by1 - (by1 - by0) * fill
@@ -202,7 +204,7 @@ def b_germs(img, t, light, span):
     spots = [(67, 120), (40, 100), (95, 140), (35, 150), (100, 96), (66, 156), (60, 90), (110, 160)]
     for k in range(n):
         x, y = spots[k]
-        microbe(img, x + int(3 * math.sin(t * 2 + k)), y + int(2 * math.cos(t * 3 + k)), t + k, 1.0, 0, light)
+        microbe(img, x + int(3 * math.sin(t * 2 + k)), y + int(2 * math.cos(t * 3 + k)), t + k, 1.3, 0, light)
 
 
 def b_date_inside(img, t, light, span):
@@ -217,7 +219,8 @@ def b_date_inside(img, t, light, span):
     wtop = y1 - (y1 - y0) * 0.21 * k
     d.rectangle((x0, wtop, x1, y1), fill=(40, 170, 210))
     stop = wtop - (y1 - y0) * 0.66 * k
-    d.rectangle((x0, stop, x1, wtop - 1), fill=(236, 236, 250))
+    if wtop - 1 > stop:
+        d.rectangle((x0, stop, x1, wtop - 1), fill=(236, 236, 250))
     for yy in range(int(stop) + 2, int(wtop) - 2, 6):
         for xx in range(x0 + 3, x1 - 2, 7):
             d.rectangle((xx, yy, xx + 2, yy + 2), outline=(190, 190, 214))
@@ -248,13 +251,13 @@ def b_pull(img, t, light, span):
         sugar(img, x, y, 3)
     light.glow(104, 124, 26, (240, 240, 255), 0.15)
     dry = P.ease((t - 0.4) / max(span - 0.6, 0.8))
-    mx = 34 + 10 * P.ease(t / 0.6)
-    microbe(img, mx, 124, t, 1.4, dry, light)
+    mx = 30 + 8 * P.ease(t / 0.6)
+    microbe(img, mx, 124, t, 2.0, dry, light)
     for k in range(9):                                       # water pulled out of the germ
         p = (t * 0.9 + k / 9) % 1
         if dry > 0.95:
             break
-        x = mx + 8 + (88 - mx - 8) * p
+        x = mx + 14 + (86 - mx - 14) * p
         y = 124 + math.sin(p * math.pi * 2 + k) * 8
         drop(img, int(x), int(y), 1, light)
 
@@ -264,7 +267,7 @@ def b_sponge(img, t, light, span):
     table(img)
     d = ImageDraw.Draw(img)
     k = P.ease((t - 0.3) / max(span - 0.6, 0.8))
-    w = int(44 - 26 * k)
+    w = int(64 - 38 * k)
     x0, x1, y0, y1 = CX - w // 2, CX + w // 2, 104, TABLE - 1
     d.rectangle((x0 - 1, y0 - 1, x1 + 1, y1 + 1), fill=INK)
     d.rectangle((x0, y0, x1, y1), fill=(240, 206, 70) if k < 0.9 else (214, 186, 92))
@@ -273,8 +276,10 @@ def b_sponge(img, t, light, span):
             d.rectangle((xx, yy, xx + 1, yy + 1), fill=(190, 150, 40))
     for side in (-1, 1):                                       # two hands squeezing
         hx = CX + side * (w // 2 + 8)
-        d.rectangle((hx - 6, 112, hx + 6, 140), fill=INK)
-        d.rectangle((hx - 5, 113, hx + 5, 139), fill=(226, 184, 144))
+        d.rectangle((hx - 8, 108, hx + 8, 146), fill=INK)
+        d.rectangle((hx - 7, 109, hx + 7, 145), fill=(226, 184, 144))
+        for fy in (118, 126, 134):
+            d.line((hx - 7, fy, hx + 7, fy), fill=(180, 136, 100))
         d.rectangle((hx - 5 + (2 if side < 0 else 0), 113, hx + 3 + (2 if side < 0 else 0), 116), fill=(240, 238, 252))
     if k < 0.95:
         for n in range(4):
@@ -288,7 +293,7 @@ def b_dry(img, t, light, span):
     table(img)
     date(img, 92, TABLE - 20, 3, light, t=t)
     shake = int(round(math.sin(t * 18))) if (t % 1.2) < 0.4 else 0
-    microbe(img, 40 + shake, TABLE - 10, t, 1.2, 1.0, None)
+    microbe(img, 38 + shake, TABLE - 14, t, 2.2, 1.0, None)
 
 
 def b_honey(img, t, light, span):
@@ -303,7 +308,7 @@ def b_honey(img, t, light, span):
     drip = int(6 + 10 * ((t * 0.5) % 1))
     d.rectangle((80, 86, 83, 86 + drip), fill=(230, 150, 40))
     light.glow(68, 122, 34, (255, 170, 60), 0.3)
-    microbe(img, 112, TABLE - 8, t, 0.9, 1.0, None)
+    microbe(img, 114, TABLE - 12, t, 1.6, 1.0, None)
 
 
 def b_palm(img, t, light, span):
