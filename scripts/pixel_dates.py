@@ -140,9 +140,9 @@ def b_open(img, t, light, span):
     light.glow(67, 60, 26, P.VIOLET, 0.15)
 
 
-def w_open(img, t, span):
+def w_open(layer, t, at, span):
     days = 1 + int(29 * P.ease(t / max(span - 0.4, 0.5)))
-    P.big_number(img, CX, 64, f"يوم {arabic_amount(days)}", size=15)
+    P.label(layer, at(CX, 66), f"يوم {arabic_amount(days)}", 15)
 
 
 def b_jar(img, t, light, span):
@@ -155,7 +155,6 @@ def b_jar(img, t, light, span):
     d.rectangle((45, 78, 90, 86), fill=INK)
     d.rectangle((47, 80, 88, 84), fill=(170, 60, 70))
     d.rectangle((52, 110, 83, 132), fill=(236, 226, 196), outline=INK)
-    world_text(img, 67.5, 121, "حافظة", 11, (120, 40, 40))
     k = P.ease((t - 0.6) / 0.25)
     if k > 0:
         th = 3
@@ -164,6 +163,10 @@ def b_jar(img, t, light, span):
             d.line((67 - L + o, 118 - L, 67 + L + o, 118 + L), fill=(240, 50, 70))
             d.line((67 + L + o, 118 - L, 67 - L + o, 118 + L), fill=(240, 50, 70))
         light.glow(67, 118, 30, (255, 60, 80), 0.3 * k)
+
+
+def w_jar(layer, t, at, span):
+    P.label(layer, at(67.5, 121), "حافظة", 9, (120, 40, 40), shade=False)
 
 
 def b_water(img, t, light, span):
@@ -188,9 +191,9 @@ def b_banana_water(img, t, light, span):
     light.glow((bx0 + bx1) / 2, top + 6, 14, P.CYAN, 0.3)
 
 
-def w_banana_water(img, t, span):
+def w_banana_water(layer, t, at, span):
     fill = P.ease((t - 0.2) / 1.6) * 75
-    P.big_number(img, 50, 66, f"{arabic_amount(round(fill))}٪", size=17)
+    P.label(layer, at(54, 66), f"{arabic_amount(round(fill))}٪", 18)
 
 
 def b_germs(img, t, light, span):
@@ -227,10 +230,10 @@ def b_date_inside(img, t, light, span):
     light.glow((x0 + x1) / 2, (wtop + y1) / 2, 10, P.CYAN, 0.25)
 
 
-def w_date_inside(img, t, span):
+def w_date_inside(layer, t, at, span):
     k = P.ease((t - 0.2) / 1.4)
-    world_text(img, 102, 64, f"سكر {arabic_amount(round(66 * k))}٪", 9, (246, 246, 255))
-    world_text(img, 102, 170, f"موية {arabic_amount(round(21 * k))}٪", 9, P.CYAN)
+    P.label(layer, at(102, 63), f"سكر {arabic_amount(round(66 * k))}٪", 10, (246, 246, 255))
+    P.label(layer, at(102, 171), f"موية {arabic_amount(round(21 * k))}٪", 10, P.CYAN)
 
 
 def b_question(img, t, light, span):
@@ -240,9 +243,8 @@ def b_question(img, t, light, span):
     light.glow(CX, 96, 30, P.PINK, 0.3)
 
 
-def w_question(img, t, span):
-    s = 40 + int(2 * math.sin(t * 5))
-    P.big_number(img, CX, 96, "؟", size=s)
+def w_question(layer, t, at, span):
+    P.label(layer, at(CX, 96), "؟", 44 + 2 * math.sin(t * 5))
 
 
 def b_pull(img, t, light, span):
@@ -331,7 +333,7 @@ def b_palm(img, t, light, span):
 
 
 # line index -> (beat, world-text, mosaic in)
-BEATS = [(b_open, w_open, False), (b_jar, None, True), (b_water, None, True), (b_banana_water, w_banana_water, False),
+BEATS = [(b_open, w_open, False), (b_jar, w_jar, True), (b_water, None, True), (b_banana_water, w_banana_water, False),
          (b_germs, None, True), (b_date_inside, w_date_inside, True), (b_question, w_question, True),
          (b_pull, None, True), (b_sponge, None, True), (b_dry, None, True), (b_honey, None, True),
          (b_palm, None, True), (b_palm, None, False)]
@@ -358,7 +360,7 @@ def build(headers: list, spans: list[float]) -> list:
         shots.append(P.Shot(span, (lambda b, sp: lambda img, t, light: b(img, t, light, sp))(beat, span),
                             zoom=ZOOMS[min(i, len(ZOOMS) - 1)], focus=(CX, 118), mosaic_in=mos and i > 0,
                             extra={"overlay": (lambda a, b: lambda layer, t: P.header(layer, a, b, reveal=t / 0.4))(h1, h2),
-                                   **({"world": (lambda w, sp: lambda img, t: w(img, t, sp))(world, span)} if world else {})}))
+                                   **({"labels": (lambda w, sp: lambda layer, t, at: w(layer, t, at, sp))(world, span)} if world else {})}))
     return shots
 
 

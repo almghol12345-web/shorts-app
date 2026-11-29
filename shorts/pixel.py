@@ -11,6 +11,7 @@ dissolve through big mosaic blocks. Each shot draws the MECHANISM being explaine
     render(shots, out)        writes the mp4 (30 fps, 1080x1920)
 """
 import math
+import os
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,8 +20,12 @@ from typing import Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GW, GH, SCALE = 135, 240, 8          # big, even pixels: crisp on phones and after YouTube
-TW, TH, TSCALE = 270, 480, 4         # the text layer: finer grid so Arabic reads, still pixel
+GW, GH = 135, 240                    # the drawing grid: big, even pixels
+# output = grid x SCALE. 16 gives 2160x3840 (4K): YouTube keeps a 4K upload sharp, a 1080 one
+# it softens. Text is drawn smooth at the full output size, never pixelated (owner: "clear").
+SCALE = int(os.environ.get("PIXEL_SCALE", "16"))
+TW, TH = 270, 480                    # layout units for the text layer (scaled to the output)
+GLOW = float(os.environ.get("PIXEL_GLOW", "0"))   # soft light read as blur to the owner: off
 FPS = 30
 FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "NotoSansArabic-Black.ttf"
 
@@ -60,7 +65,9 @@ class Light:
         self.acc += fall[..., None] * (np.array(colour, np.float32) / 255.0)[None, None, :]
 
     def apply(self, img: Image.Image, levels: int = 5) -> Image.Image:
-        a = np.clip(self.acc, 0, 1.2)
+        if GLOW <= 0:
+            return img
+        a = np.clip(self.acc * GLOW, 0, 1.2)
         q = np.floor(a * levels + 0.3) / levels          # clean bands of light, no speckle
         base = np.asarray(img, np.float32)
         out = np.clip(base + q * 210, 0, 255).astype(np.uint8)
@@ -72,28 +79,38 @@ def text(d: ImageDraw.ImageDraw, x: float, y: float, s: str, size: int, fill) ->
 
 
 def header(img: Image.Image, line1: str, line2: str = "", reveal: float = 1.0) -> None:
-    """The box at the top, drawn on the TEXT layer (TW x TH)."""
+    """The box at the top, on the full-size text layer: crisp edges, smooth readable Arabic."""
+    k = img.width / TW
     d = ImageDraw.Draw(img)
-    d.fontmode = "1"
-    w = 250
-    h = 44 if line2 else 28
-    top = 18
-    box_w = int(w * ease(reveal / 0.6)) if reveal < 0.6 else w
-    if box_w < 6:
+    w, h, top = 250 * k, (46 if line2 else 30) * k, 18 * k
+    box_w = int(w * ease(reveal / 0.6)) if reveal < 0.6 else int(w)
+    if box_w < 6 * k:
         return
-    x0 = TW // 2 - box_w // 2
-    d.rectangle((x0, top, x0 + box_w, top + h), fill=BOX, outline=BOX_EDGE)
-    d.rectangle((x0 + 1, top + 1, x0 + box_w - 1, top + h - 1), outline=(40, 37, 90))
+    x0 = int(img.width / 2 - box_w / 2)
+    d.rectangle((x0, top, x0 + box_w, top + h), fill=BOX, outline=BOX_EDGE, width=max(1, int(k)))
+    d.rectangle((x0 + 2 * k, top + 2 * k, x0 + box_w - 2 * k, top + h - 2 * k), outline=(40, 37, 90),
+                width=max(1, int(k / 2)))
     if reveal > 0.35:
-        size = 17
-        while font(size).getlength(line1) > w - 16 and size > 12:
-            size -= 1
-        text(d, TW / 2, top + (13 if line2 else 14), line1, size, WHITE)
+        size = int(18 * k)
+        while font(size).getlength(line1) > w - 18 * k and size > 12 * k:
+            size -= 2
+        text(d, img.width / 2, top + (14 if line2 else 15) * k, line1, size, WHITE)
         if line2:
-            size2 = 17
-            while font(size2).getlength(line2) > w - 16 and size2 > 12:
-                size2 -= 1
-            text(d, TW / 2, top + 32, line2, size2, YELLOW)
+            size2 = int(18 * k)
+            while font(size2).getlength(line2) > w - 18 * k and size2 > 12 * k:
+                size2 -= 2
+            text(d, img.width / 2, top + 33 * k, line2, size2, YELLOW)
+
+
+def label(img: Image.Image, at, s: str, size: float, colour=PINK, shade: bool = True) -> None:
+    """Smooth text pinned to a point of the drawing. at = (x, y, units): screen pixels and how
+    many screen pixels one grid pixel is right now (the camera's zoom)."""
+    x, y, u = at
+    d = ImageDraw.Draw(img)
+    sz = max(8, int(size * u))
+    if shade:
+        text(d, x + u * 0.8, y + u * 1.2, s, sz, tuple(int(c * 0.35) for c in colour))
+    text(d, x, y, s, sz, colour)
 
 
 def big_number(img: Image.Image, x: float, y: float, s: str, size: int = 34, colour=PINK) -> None:
@@ -131,12 +148,17 @@ class Shot:
     extra: dict = field(default_factory=dict)
 
 
+def _view(zoom: float, focus):
+    cw, ch = GW / zoom, GH / zoom
+    x0 = min(max(focus[0] - cw / 2, 0), GW - cw)
+    y0 = min(max(focus[1] - ch / 2, 0), GH - ch)
+    return x0, y0, cw, ch
+
+
 def _camera(frame: Image.Image, zoom: float, focus) -> Image.Image:
-    """Zoom happens on the small grid, so the screen keeps one even 6x6 pixel everywhere."""
+    """Zoom happens on the small grid, so the screen keeps one even pixel size everywhere."""
     if abs(zoom - 1.0) > 1e-3:
-        cw, ch = GW / zoom, GH / zoom
-        x0 = min(max(focus[0] - cw / 2, 0), GW - cw)
-        y0 = min(max(focus[1] - ch / 2, 0), GH - ch)
+        x0, y0, cw, ch = _view(zoom, focus)
         frame = frame.resize((GW, GH), Image.NEAREST, box=(x0, y0, x0 + cw, y0 + ch))
     return frame.resize((GW * SCALE, GH * SCALE), Image.NEAREST)
 
@@ -151,11 +173,19 @@ def frame_at(shot: Shot, t: float) -> Image.Image:
     p = t / max(shot.seconds, 1e-3)
     z = shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * (0.5 - 0.5 * math.cos(math.pi * min(1, p)))
     big = _camera(img, z, shot.focus)
-    if shot.extra.get("overlay"):          # the header box: fixed on screen, the camera never moves it
-        layer = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
-        shot.extra["overlay"](layer, t)
+    if shot.extra.get("overlay") or shot.extra.get("labels"):
+        layer = Image.new("RGBA", big.size, (0, 0, 0, 0))
+        if shot.extra.get("labels"):       # smooth numbers pinned to the drawing
+            x0, y0, cw, ch = _view(z, shot.focus) if abs(z - 1.0) > 1e-3 else (0, 0, GW, GH)
+            u = big.width / cw
+
+            def at(x, y):
+                return ((x - x0) * u, (y - y0) * u, u)
+            shot.extra["labels"](layer, t, at)
+        if shot.extra.get("overlay"):      # the header box: fixed on screen
+            shot.extra["overlay"](layer, t)
         big = big.convert("RGBA")
-        big.alpha_composite(layer.resize(big.size, Image.NEAREST))
+        big.alpha_composite(layer)
         big = big.convert("RGB")
     if shot.mosaic_in and t < 0.35:
         small = big.resize((GW, GH), Image.BOX)
@@ -170,7 +200,7 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
         total = sum(int(round(sh.seconds * FPS)) for sh in shots) / FPS
         cmd += ["-i", str(audio), "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=44100,apad",
                 "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-tune", "animation", "-pix_fmt", "yuv420p",
+    cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "fast", "-tune", "animation", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k, shot in enumerate(shots):
