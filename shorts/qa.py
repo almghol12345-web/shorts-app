@@ -106,7 +106,8 @@ def inspect(video: Path, expected_seconds: float | None = None, silent_voice: bo
         return report
     if f["height"] <= f["width"]:
         report.add(CRITICAL, "frame", f"not vertical ({f['width']}x{f['height']})")
-    elif (f["width"], f["height"]) != (1080, 1920):
+    elif not (f["width"] * 16 == f["height"] * 9 and f["width"] >= 1080 and f["width"] % 1080 == 0):
+        # 1080x1920, or an exact multiple of it (2160x3840: YouTube keeps a 4K upload sharper)
         report.add(MINOR, "frame", f"{f['width']}x{f['height']} instead of 1080x1920")
     if f["fps"] < 20:
         report.add(CRITICAL, "fps", f"{f['fps']} frames per second")

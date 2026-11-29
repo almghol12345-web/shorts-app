@@ -200,7 +200,8 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
         total = sum(int(round(sh.seconds * FPS)) for sh in shots) / FPS
         cmd += ["-i", str(audio), "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=44100,apad",
                 "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}"]
-    cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "fast", "-tune", "animation", "-pix_fmt", "yuv420p",
+    cmd += ["-c:v", "libx264", "-preset", "fast", "-tune", "animation", "-b:v", "6M", "-minrate", "6M",
+            "-maxrate", "6M", "-bufsize", "12M", "-x264-params", "nal-hrd=cbr", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k, shot in enumerate(shots):
