@@ -2,6 +2,9 @@
 the well and the crowd, how deep it is (a 10-floor building underground), and where the water
 comes from (rain on the mountains seeping through the ground to the well).
 
+Pixel-art rules used here (owner, 30 Nov: "make the pixels clear"): flat colours, a dark outline
+around every object, a light edge on top, no random grain, few big sprites.
+
     python scripts/pixel_demo.py out.mp4
 """
 import math
@@ -11,88 +14,86 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 from shorts import pixel as P  # noqa: E402
 from shorts.cards import arabic_amount  # noqa: E402
 
-SURFACE = 140
-WELL_X = 108
-WATER_TOP = 246
+SURFACE, WELL_X, WATER_TOP = 118, 90, 205
+INK = (8, 7, 22)
+SAND, SAND_HI = (96, 68, 118), (128, 96, 150)
+GRAVEL, PEBBLE = (66, 52, 104), (98, 84, 140)
+ROCK, CRACK = (42, 36, 80), (20, 17, 44)
+DEEP = (24, 21, 50)
 
 
-def ground(img: Image.Image, wide: bool = False) -> None:
+def ground(img: Image.Image) -> None:
     d = ImageDraw.Draw(img)
-    layers = [(SURFACE, 196, (62, 44, 82)), (196, 244, (46, 38, 78)), (244, 300, (30, 27, 60)), (300, 384, (18, 16, 40))]
-    for top, bottom, c in layers:
-        d.rectangle((0, top, P.GW, bottom), fill=c)
-    g = np.random.default_rng(11)
-    px = img.load()
-    for _ in range(520):                       # dithered grain: sand, then gravel
-        x, y = int(g.uniform(0, P.GW)), int(g.uniform(SURFACE + 2, 244))
-        base = px[x, y]
-        px[x, y] = tuple(min(255, v + 14) for v in base)
-    for _ in range(70):
-        x, y = int(g.uniform(0, P.GW - 3)), int(g.uniform(200, 242))
-        d.rectangle((x, y, x + 2, y + 1), fill=(64, 56, 100))
-    for k in range(9):                         # cracks in the rock
-        x = int(g.uniform(10, P.GW - 10))
-        y = 250
-        for _ in range(8):
-            nx, ny = x + int(g.integers(-4, 5)), y + int(g.integers(3, 7))
-            d.line((x, y, nx, ny), fill=(14, 12, 32))
-            x, y = nx, ny
-    d.line((0, SURFACE, P.GW, SURFACE), fill=(98, 76, 120))
+    d.rectangle((0, SURFACE, P.GW, 162), fill=SAND)
+    d.rectangle((0, 162, P.GW, 204), fill=GRAVEL)
+    d.rectangle((0, 204, P.GW, 252), fill=ROCK)
+    d.rectangle((0, 252, P.GW, P.GH), fill=DEEP)
+    d.line((0, SURFACE, P.GW, SURFACE), fill=SAND_HI)
+    d.line((0, 162, P.GW, 162), fill=INK)
+    d.line((0, 204, P.GW, 204), fill=INK)
+    d.line((0, 252, P.GW, 252), fill=INK)
+    for y in range(126, 160, 8):                       # sand: a calm dotted pattern
+        for x in range((y // 8 % 2) * 6, P.GW, 12):
+            d.point((x, y), fill=SAND_HI)
+    for y in range(168, 202, 9):                       # gravel: small pebbles with an outline
+        for x in range((y // 9 % 2) * 9, P.GW, 18):
+            d.rectangle((x, y, x + 3, y + 2), fill=PEBBLE, outline=INK)
+    for x0 in (14, 46, 120, 152):                      # cracks in the rock
+        pts = [(x0, 206), (x0 + 4, 214), (x0 - 2, 224), (x0 + 3, 236), (x0, 250)]
+        d.line(pts, fill=CRACK, width=1)
 
 
-def well(img: Image.Image, light: P.Light, t: float, water_glow: float = 1.0) -> None:
+def well(img: Image.Image, light: P.Light, t: float, glow: float = 1.0) -> None:
     d = ImageDraw.Draw(img)
-    d.rectangle((WELL_X - 9, SURFACE, WELL_X + 9, WATER_TOP + 14), fill=(70, 64, 104))      # stone lining
-    d.rectangle((WELL_X - 6, SURFACE, WELL_X + 6, WATER_TOP + 12), fill=(7, 7, 20))         # shaft
-    for y in range(SURFACE + 3, WATER_TOP + 12, 6):
-        d.line((WELL_X - 9, y, WELL_X - 7, y), fill=(52, 48, 84))
-        d.line((WELL_X + 7, y + 3, WELL_X + 9, y + 3), fill=(52, 48, 84))
-    d.rectangle((WELL_X - 13, SURFACE - 7, WELL_X + 13, SURFACE), fill=(120, 112, 160))     # rim
-    for x in range(WELL_X - 13, WELL_X + 13, 6):
-        d.line((x, SURFACE - 7, x, SURFACE), fill=(84, 78, 124))
-    d.line((WELL_X - 13, SURFACE - 7, WELL_X + 13, SURFACE - 7), fill=(160, 152, 200))
-    wave = int(1.5 * math.sin(t * 4))
-    d.rectangle((WELL_X - 6, WATER_TOP + wave, WELL_X + 6, WATER_TOP + 12), fill=(40, 150, 190))
-    d.line((WELL_X - 6, WATER_TOP + wave, WELL_X + 6, WATER_TOP + wave), fill=(170, 250, 255))
-    light.glow(WELL_X, WATER_TOP + 6, 26, P.CYAN, 0.55 * water_glow * (0.85 + 0.15 * math.sin(t * 3)))
+    d.rectangle((WELL_X - 9, SURFACE, WELL_X + 9, WATER_TOP + 12), fill=(110, 102, 156), outline=INK)
+    for y in range(SURFACE + 4, WATER_TOP + 10, 7):    # stone courses
+        d.line((WELL_X - 8, y, WELL_X - 6, y), fill=INK)
+        d.line((WELL_X + 6, y + 3, WELL_X + 8, y + 3), fill=INK)
+    d.rectangle((WELL_X - 5, SURFACE, WELL_X + 5, WATER_TOP + 10), fill=(5, 5, 14))
+    d.rectangle((WELL_X - 13, SURFACE - 8, WELL_X + 13, SURFACE), fill=(160, 152, 204), outline=INK)
+    d.line((WELL_X - 12, SURFACE - 7, WELL_X + 12, SURFACE - 7), fill=(214, 208, 244))
+    for x in range(WELL_X - 7, WELL_X + 12, 7):
+        d.line((x, SURFACE - 6, x, SURFACE - 1), fill=(110, 102, 156))
+    wave = 1 if math.sin(t * 5) > 0 else 0
+    d.rectangle((WELL_X - 5, WATER_TOP + wave, WELL_X + 5, WATER_TOP + 10), fill=(40, 160, 205))
+    d.line((WELL_X - 5, WATER_TOP + wave, WELL_X + 5, WATER_TOP + wave), fill=(200, 252, 255))
+    light.glow(WELL_X, WATER_TOP + 5, 20, P.CYAN, 0.5 * glow)
+
+
+def person(d: ImageDraw.ImageDraw, x: int, y: int, robe, step: int) -> None:
+    """A 5x9 pixel walker standing on y (white thobe, dark outline)."""
+    d.rectangle((x - 2, y - 9, x + 2, y - 2), fill=INK)
+    d.rectangle((x - 1, y - 8, x + 1, y - 7), fill=(230, 196, 160))          # face
+    d.rectangle((x - 1, y - 6, x + 1, y - 2), fill=robe)                     # thobe
+    d.point((x - 1 + step, y - 1), fill=INK)
+    d.point((x + 1 - step, y - 1), fill=INK)
 
 
 def crowd(img: Image.Image, t: float) -> None:
     d = ImageDraw.Draw(img)
-    g = np.random.default_rng(5)
-    colours = [(238, 236, 250), (200, 196, 230), (170, 164, 214)]
-    for k in range(46):
+    robes = [(240, 238, 250), (226, 222, 240), (250, 250, 255)]
+    for k in range(14):
         side = -1 if k % 2 else 1
-        start = g.uniform(18, 100)
-        speed = g.uniform(6, 14)
-        x = WELL_X + side * (start - (t * speed) % (start - 16))
-        h = int(g.integers(4, 6))
-        c = colours[k % 3]
-        d.rectangle((x, SURFACE - 1 - h, x + 1, SURFACE - 1), fill=c)
-        d.point((x, SURFACE - 2 - h), fill=c)
+        x = int(WELL_X + side * (17 + ((k // 2) * 9 + 4 * (k % 2) - t * 8) % 63))
+        person(d, x, SURFACE, robes[k % 3], int(t * 6 + k) % 2)
 
 
 def rising_drops(img: Image.Image, light: P.Light, t: float) -> None:
-    px = img.load()
-    for k in range(7):
-        p = (t * 0.9 + k / 7) % 1
-        y = WATER_TOP - p * (WATER_TOP - SURFACE + 6)
-        x = WELL_X - 3 + (k * 5) % 7
-        for tail in range(4):
-            yy = int(y + tail * 3)
-            if SURFACE - 6 < yy < WATER_TOP:
-                c = int(255 - tail * 50)
-                px[int(x), yy] = (c // 3, c, c)
-        light.glow(x, y, 6, P.CYAN, 0.35)
+    d = ImageDraw.Draw(img)
+    for k in range(5):
+        p = (t * 0.9 + k / 5) % 1
+        y = int(WATER_TOP - p * (WATER_TOP - SURFACE + 4))
+        x = WELL_X - 2 + (k * 3) % 4
+        d.rectangle((x, y, x + 1, y + 1), fill=(200, 252, 255))
+        d.point((x, y + 3), fill=(60, 170, 200))
+        light.glow(x, y, 5, P.CYAN, 0.3)
 
 
-# ---- beat 1: the well and the crowd -------------------------------------------------------
 def beat1(img, t, light):
     P.stars(img, t)
     ground(img)
@@ -101,53 +102,50 @@ def beat1(img, t, light):
     rising_drops(img, light, t)
 
 
-def beat1_post(img, t):
-    P.header(img, "زمزم.. ملايين يشربون منه", "وما يخلص! ليش؟", reveal=t / 0.5)
+def beat1_text(layer, t):
+    P.header(layer, "زمزم.. ملايين يشربون منه", "وما يخلص! ليش؟", reveal=t / 0.5)
 
 
-# ---- beat 2: 30 metres, a 10-floor building underground ----------------------------------
+DEPTH = WATER_TOP + 10 - SURFACE
+
+
 def beat2(img, t, light):
     P.stars(img, t)
     ground(img)
     well(img, light, t)
     d = ImageDraw.Draw(img)
-    depth = WATER_TOP + 12 - SURFACE
-    grow = P.ease((t - 0.2) / 2.0)
-    tip = SURFACE + depth * grow
-    d.line((128, SURFACE, 128, tip), fill=P.PINK)
-    for y in range(SURFACE, int(tip) + 1, 12):
-        d.line((125, y, 131, y), fill=P.PINK)
-    light.glow(128, tip, 10, P.PINK, 0.5)
+    tip = SURFACE + DEPTH * P.ease((t - 0.2) / 2.0)
+    d.rectangle((107, SURFACE, 108, tip), fill=P.PINK)
+    for y in range(SURFACE, int(tip) + 1, 10):
+        d.rectangle((104, y, 111, y + 1), fill=P.PINK)
+    light.glow(108, tip, 9, P.PINK, 0.45)
     floors = int(10 * P.ease((t - 0.3) / 2.2) + 0.001)
-    fh = depth / 10
+    fh = DEPTH / 10
     for f in range(floors):
-        y0 = SURFACE + f * fh
-        d.rectangle((54, y0, 86, y0 + fh), outline=P.VIOLET)
-        for wx in (59, 67, 75):
-            d.rectangle((wx, y0 + 4, wx + 3, y0 + 7), fill=(255, 220, 120) if (f + wx) % 3 else (90, 80, 160))
+        y0 = int(SURFACE + f * fh)
+        d.rectangle((44, y0, 72, int(y0 + fh)), fill=(58, 46, 110), outline=INK)
+        d.line((45, y0 + 1, 71, y0 + 1), fill=(110, 92, 190))
+        for wx in (48, 56, 64):
+            d.rectangle((wx, y0 + 3, wx + 3, y0 + 5), fill=(255, 214, 110) if (f + wx) % 3 else (34, 28, 70))
     if floors:
-        light.glow(70, SURFACE + floors * fh / 2, 22 + floors * 2, P.VIOLET, 0.25)
-
-
-def beat2_post(img, t):
-    P.header(img, "البير عمقه ٣٠ متر بس", "كأنه عمارة ١٠ أدوار تحت الأرض", reveal=t / 0.5)
+        light.glow(58, SURFACE + floors * fh / 2, 18 + floors, P.VIOLET, 0.22)
 
 
 def beat2_world(img, t):
-    depth = WATER_TOP + 12 - SURFACE
     grow = P.ease((t - 0.2) / 2.0)
-    n = arabic_amount(round(30 * grow))
-    P.big_number(img, 150, SURFACE + depth * grow - 2, f"{n} م", size=22)
-    floors = int(10 * P.ease((t - 0.3) / 2.2) + 0.001)
-    if floors == 10:
+    P.big_number(img, 132, SURFACE + DEPTH * grow - 2, f"{arabic_amount(round(30 * grow))} م", size=17)
+    if int(10 * P.ease((t - 0.3) / 2.2) + 0.001) == 10:
         d = ImageDraw.Draw(img)
         d.fontmode = "1"
-        P.text(d, 70, SURFACE - 12, "١٠ أدوار", 11, P.VIOLET)
+        P.text(d, 58, SURFACE - 10, "١٠ أدوار", 10, (190, 170, 255))
 
 
-# ---- beat 3: rain on the mountains seeps through the ground to the well ------------------
-PATHS = [[(26, 150), (40, 190), (70, 226), (98, 250)], [(190, 150), (176, 186), (146, 226), (118, 250)],
-         [(60, 146), (72, 176), (90, 214), (104, 248)], [(156, 146), (146, 180), (128, 216), (112, 248)]]
+def beat2_text(layer, t):
+    P.header(layer, "البير عمقه ٣٠ متر بس", "كأنه عمارة ١٠ أدوار تحت الأرض", reveal=t / 0.5)
+
+
+PATHS = [[(20, 126), (34, 160), (60, 190), (84, 210)], [(160, 126), (146, 158), (120, 190), (96, 210)],
+         [(50, 124), (60, 150), (76, 182), (87, 208)], [(130, 124), (122, 152), (106, 184), (93, 208)]]
 
 
 def _along(path, p):
@@ -159,47 +157,43 @@ def _along(path, p):
 
 def mountains(img):
     d = ImageDraw.Draw(img)
-    for pts, edge in (([(0, SURFACE), (0, 96), (22, 84), (44, 98), (62, 88), (92, SURFACE)], (90, 80, 150)),
-                      ([(124, SURFACE), (150, 92), (170, 82), (192, 96), (216, 88), (216, SURFACE)], (90, 80, 150))):
-        d.polygon(pts, fill=(36, 32, 70))
-        d.line(pts[1:-1], fill=edge)
+    for pts in ([(0, SURFACE), (0, 80), (18, 70), (36, 82), (52, 74), (78, SURFACE)],
+                [(102, SURFACE), (126, 76), (142, 68), (160, 80), (180, 72), (180, SURFACE)]):
+        d.polygon(pts, fill=(48, 42, 92), outline=INK)
+        d.line(pts[1:-1], fill=(120, 108, 190))
 
 
 def beat3(img, t, light):
-    P.stars(img, t, top=40, bottom=80)
+    P.stars(img, t, top=36, bottom=66)
     ground(img)
     mountains(img)
-    well(img, light, t, water_glow=1.0 + 0.8 * P.ease(t / 3))
+    well(img, light, t, glow=1.0 + 0.8 * P.ease(t / 3))
     d = ImageDraw.Draw(img)
-    g = np.random.default_rng(21)
-    for k in range(60):                                       # rain over the mountains
-        x0 = g.uniform(0, 92) if k % 2 else g.uniform(124, 216)
-        speed = g.uniform(90, 140)
-        y = 50 + (g.uniform(0, 90) + t * speed) % 90
-        c = P.CYAN if k % 3 else P.BLUE
-        d.line((x0, y, x0 - 1, y + 4), fill=c)
-    px = img.load()
-    for i, path in enumerate(PATHS):                          # water seeping to the well
-        for k in range(5):
-            p = (t * 0.32 + k / 5 + i * 0.13) % 1
-            for tail in range(6):
-                x, y = _along(path, max(0.0, p - tail * 0.018))
-                if 0 <= x < P.GW and 0 <= y < P.GH:
-                    c = 255 - tail * 38
-                    px[int(x), int(y)] = (c // 4, c, c)
+    for k in range(34):                                   # rain over the mountains
+        x0 = (k * 23) % 78 if k % 2 else 102 + (k * 19) % 78
+        y = 40 + ((k * 13) % 76 + t * (95 + (k % 4) * 12)) % 76
+        d.line((x0, y, x0, y + 3), fill=P.CYAN if k % 3 else (120, 150, 255))
+    for i, path in enumerate(PATHS):                      # water seeping to the well
+        for k in range(4):
+            p = (t * 0.32 + k / 4 + i * 0.13) % 1
+            for tail in range(1, 5):
+                x, y = _along(path, max(0.0, p - tail * 0.02))
+                c = 200 - tail * 40
+                d.point((int(x), int(y)), fill=(c // 4, c, c))
             x, y = _along(path, p)
-            light.glow(x, y, 7, P.CYAN, 0.4)
+            d.rectangle((int(x), int(y), int(x) + 1, int(y) + 1), fill=(200, 252, 255))
+            light.glow(x, y, 6, P.CYAN, 0.35)
 
 
-def beat3_post(img, t):
-    P.header(img, "المطر ينزل على الجبال", "والموية تمشي تحت الأرض للبير", reveal=t / 0.5)
+def beat3_text(layer, t):
+    P.header(layer, "المطر ينزل على الجبال", "والموية تمشي تحت الأرض للبير", reveal=t / 0.5)
 
 
 def main(out: str) -> None:
     shots = [
-        P.Shot(3.2, beat1, zoom=(2.2, 1.7), focus=(108, 192), extra={"overlay": beat1_post}),
-        P.Shot(3.4, beat2, zoom=(1.6, 1.42), focus=(104, 196), extra={"overlay": beat2_post, "world": beat2_world}),
-        P.Shot(3.8, beat3, zoom=(1.12, 1.2), focus=(108, 172), mosaic_in=True, extra={"overlay": beat3_post}),
+        P.Shot(3.2, beat1, zoom=(1.7, 1.35), focus=(90, 160), extra={"overlay": beat1_text}),
+        P.Shot(3.4, beat2, zoom=(1.3, 1.15), focus=(88, 166), extra={"overlay": beat2_text, "world": beat2_world}),
+        P.Shot(3.8, beat3, zoom=(1.0, 1.06), focus=(90, 150), mosaic_in=True, extra={"overlay": beat3_text}),
     ]
     P.render(shots, Path(out))
     print("[pixel] wrote", out)

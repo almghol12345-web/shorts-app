@@ -19,7 +19,8 @@ from typing import Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GW, GH, SCALE = 216, 384, 5
+GW, GH, SCALE = 180, 320, 6          # big, even pixels: crisp on phones and after YouTube
+TW, TH, TSCALE = 270, 480, 4         # the text layer: finer grid so Arabic reads, still pixel
 FPS = 30
 FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "NotoSansArabic-Black.ttf"
 
@@ -29,7 +30,6 @@ BOX, BOX_EDGE = (15, 14, 36), (91, 85, 181)
 WHITE, YELLOW, PINK = (238, 236, 250), (245, 211, 107), (255, 138, 216)
 CYAN, VIOLET, BLUE = (90, 222, 232), (150, 120, 255), (90, 120, 255)
 
-BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16
 _FONTS: dict = {}
 
 
@@ -61,10 +61,9 @@ class Light:
 
     def apply(self, img: Image.Image, levels: int = 5) -> Image.Image:
         a = np.clip(self.acc, 0, 1.2)
-        tile = np.tile(BAYER, (GH // 4 + 1, GW // 4 + 1))[:GH, :GW, None]
-        q = np.floor(a * levels + tile) / levels
+        q = np.floor(a * levels + 0.3) / levels          # clean bands of light, no speckle
         base = np.asarray(img, np.float32)
-        out = np.clip(base + q * 200, 0, 255).astype(np.uint8)
+        out = np.clip(base + q * 210, 0, 255).astype(np.uint8)
         return Image.fromarray(out, "RGB")
 
 
@@ -73,26 +72,28 @@ def text(d: ImageDraw.ImageDraw, x: float, y: float, s: str, size: int, fill) ->
 
 
 def header(img: Image.Image, line1: str, line2: str = "", reveal: float = 1.0) -> None:
+    """The box at the top, drawn on the TEXT layer (TW x TH)."""
     d = ImageDraw.Draw(img)
     d.fontmode = "1"
-    w = 196
-    h = 34 if line2 else 22
-    top = 14
+    w = 250
+    h = 44 if line2 else 28
+    top = 18
     box_w = int(w * ease(reveal / 0.6)) if reveal < 0.6 else w
     if box_w < 6:
         return
-    x0 = GW // 2 - box_w // 2
+    x0 = TW // 2 - box_w // 2
     d.rectangle((x0, top, x0 + box_w, top + h), fill=BOX, outline=BOX_EDGE)
+    d.rectangle((x0 + 1, top + 1, x0 + box_w - 1, top + h - 1), outline=(40, 37, 90))
     if reveal > 0.35:
-        size = 13
-        while font(size).getlength(line1) > w - 12 and size > 9:
+        size = 17
+        while font(size).getlength(line1) > w - 16 and size > 12:
             size -= 1
-        text(d, GW / 2, top + (10 if line2 else 11), line1, size, WHITE)
+        text(d, TW / 2, top + (13 if line2 else 14), line1, size, WHITE)
         if line2:
-            size2 = 13
-            while font(size2).getlength(line2) > w - 12 and size2 > 9:
+            size2 = 17
+            while font(size2).getlength(line2) > w - 16 and size2 > 12:
                 size2 -= 1
-            text(d, GW / 2, top + 25, line2, size2, YELLOW)
+            text(d, TW / 2, top + 32, line2, size2, YELLOW)
 
 
 def big_number(img: Image.Image, x: float, y: float, s: str, size: int = 34, colour=PINK) -> None:
@@ -103,10 +104,10 @@ def big_number(img: Image.Image, x: float, y: float, s: str, size: int = 34, col
     text(d, x, y, s, size, colour)
 
 
-def stars(img: Image.Image, t: float, seed: int = 3, top: int = 50, bottom: int = 150) -> None:
+def stars(img: Image.Image, t: float, seed: int = 3, top: int = 50, bottom: int = 120) -> None:
     g = np.random.default_rng(seed)
     px = img.load()
-    for _ in range(40):
+    for _ in range(26):
         x, y = int(g.uniform(2, GW - 2)), int(g.uniform(top, bottom))
         tw = 0.5 + 0.5 * math.sin(t * g.uniform(1.5, 4) + g.uniform(0, 6))
         c = int(60 + 120 * tw)
@@ -131,15 +132,13 @@ class Shot:
 
 
 def _camera(frame: Image.Image, zoom: float, focus) -> Image.Image:
-    big = frame.resize((GW * SCALE, GH * SCALE), Image.NEAREST)
-    if abs(zoom - 1.0) < 1e-3:
-        return big
-    W, H = big.size
-    cw, ch = W / zoom, H / zoom
-    fx, fy = focus[0] * SCALE, focus[1] * SCALE
-    x0 = min(max(fx - cw / 2, 0), W - cw)
-    y0 = min(max(fy - ch / 2, 0), H - ch)
-    return big.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.NEAREST)
+    """Zoom happens on the small grid, so the screen keeps one even 6x6 pixel everywhere."""
+    if abs(zoom - 1.0) > 1e-3:
+        cw, ch = GW / zoom, GH / zoom
+        x0 = min(max(focus[0] - cw / 2, 0), GW - cw)
+        y0 = min(max(focus[1] - ch / 2, 0), GH - ch)
+        frame = frame.resize((GW, GH), Image.NEAREST, box=(x0, y0, x0 + cw, y0 + ch))
+    return frame.resize((GW * SCALE, GH * SCALE), Image.NEAREST)
 
 
 def frame_at(shot: Shot, t: float) -> Image.Image:
@@ -153,7 +152,7 @@ def frame_at(shot: Shot, t: float) -> Image.Image:
     z = shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * (0.5 - 0.5 * math.cos(math.pi * min(1, p)))
     big = _camera(img, z, shot.focus)
     if shot.extra.get("overlay"):          # the header box: fixed on screen, the camera never moves it
-        layer = Image.new("RGBA", (GW, GH), (0, 0, 0, 0))
+        layer = Image.new("RGBA", (TW, TH), (0, 0, 0, 0))
         shot.extra["overlay"](layer, t)
         big = big.convert("RGBA")
         big.alpha_composite(layer.resize(big.size, Image.NEAREST))
@@ -169,7 +168,7 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
            "-s", f"{GW * SCALE}x{GH * SCALE}", "-r", str(FPS), "-i", "-"]
     if audio:
         cmd += ["-i", str(audio), "-c:a", "aac", "-b:a", "192k", "-shortest"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-tune", "animation", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k, shot in enumerate(shots):
