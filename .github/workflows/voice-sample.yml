@@ -32,7 +32,7 @@ jobs:
       - name: Make the samples
         env:
           DARIJAT_API_KEY: ${{ secrets.DARIJAT_API_KEY }}
-          DARIJAT_VOICE: ${{ vars.DARIJAT_VOICE }}
+          DARIJAT_VOICE: ${{ inputs.topic != '' && 'جسار' || vars.DARIJAT_VOICE }}
           VOICE_TOPIC: ${{ inputs.topic }}
         run: python scripts/${{ inputs.script || 'voice_sample.py' }}
       - name: Publish on the 'voice' branch
