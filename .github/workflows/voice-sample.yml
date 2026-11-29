@@ -2,6 +2,10 @@ name: Voice Sample
 
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Sample script in scripts/ to run"
+        default: "voice_sample.py"
 
 permissions:
   contents: write
@@ -26,7 +30,7 @@ jobs:
         env:
           DARIJAT_API_KEY: ${{ secrets.DARIJAT_API_KEY }}
           DARIJAT_VOICE: ${{ vars.DARIJAT_VOICE }}
-        run: python scripts/voice_sample.py
+        run: python scripts/${{ inputs.script || 'voice_sample.py' }}
       - name: Publish on the 'voice' branch
         run: |
           mkdir -p /tmp/v && cp output/voice/*.mp3 /tmp/v/ && cd /tmp/v

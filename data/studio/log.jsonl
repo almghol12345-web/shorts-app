@@ -201,3 +201,4 @@
 {"at": "2026-11-29T17:13:40+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٠ كروت بالتخطيط الحر = ١٠ سطور"}
 {"at": "2026-11-29T17:17:56+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "render", "by": "studio", "note": "run 46288418954"}
 {"at": "2026-11-29T17:17:57+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٤٤ ثانية، الكلام مطابق بويسبر (run 46288651551)"}
+{"at": "2026-11-29T18:54:05+00:00", "topic": "haramain worshippers", "event": "rework", "stage": "idea", "by": "owner", "note": "المالك رفض الفكرة ٢٩ نوفمبر", "blocked": false}
