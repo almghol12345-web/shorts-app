@@ -2,10 +2,10 @@
 '..' pauses become natural commas, so the narrator never stumbles on digits."""
 import re
 
-UNITS = ["", "واحد", "اثنين", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"]
-TEENS = ["عشرة", "إحدعش", "ثنعش", "ثلطعش", "أربعطعش", "خمسطعش", "سطعش", "سبعطعش", "ثمنطعش", "تسعطعش"]
+UNITS = ["", "واحد", "اثنين", "ثلاثه", "أربعه", "خمسه", "سته", "سبعه", "ثمانيه", "تسعه"]
+TEENS = ["عشره", "إحدعش", "ثنعش", "ثلطعش", "أربعطعش", "خمسطعش", "سطعش", "سبعطعش", "ثمنطعش", "تسعطعش"]
 TENS = ["", "", "عشرين", "ثلاثين", "أربعين", "خمسين", "ستين", "سبعين", "ثمانين", "تسعين"]
-HUNDREDS = ["", "مية", "ميتين", "ثلاثمية", "أربعمية", "خمسمية", "ستمية", "سبعمية", "ثمنمية", "تسعمية"]
+HUNDREDS = ["", "ميه", "ميتين", "ثلاثمية", "أربعمية", "خمسمية", "ستمية", "سبعمية", "ثمنمية", "تسعمية"]
 # counted forms used before آلاف / ملايين (ثلاث آلاف، سبع ملايين)
 COUNTED = ["", "", "", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر"]
 
@@ -53,7 +53,7 @@ def number_words(n: int) -> str:
 
 def _decimal(m: re.Match) -> str:
     whole, frac = m.group(1), m.group(2)
-    return f"{number_words(int(whole))} فاصلة {' '.join(number_words(int(d)) for d in frac)}"
+    return f"{number_words(int(whole))} فاصله {' '.join(number_words(int(d)) for d in frac)}"
 
 
 QUESTION = re.compile(r"(^|\s|و|ف)(طيب|مين|من|وش|ليش|لماذا|كيف|هل|وين|متى|ماذا|ايش|إيش)(\s|$)")
@@ -88,7 +88,7 @@ def speakable(text: str, display: bool = False) -> str:
     text = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
     # surah names written as letters are read letter by letter: say them as words
     text = re.sub(r"(?<![\u0621-\u064A])يس(?![\u0621-\u064A\u064B-\u0652])", "يَاسِين", text)
-    text = re.sub(r"(\d+)\s*%", lambda m: f"{number_words(int(m.group(1)))} بالمية", text)
+    text = re.sub(r"(\d+)\s*%", lambda m: f"{number_words(int(m.group(1)))} بالميه", text)
     text = re.sub(r"(\d+)/(\d+)", lambda m: f"{number_words(int(m.group(1)))} على {number_words(int(m.group(2)))}", text)
     text = re.sub(r"(\d+)\.(\d+)", _decimal, text)
     text = re.sub(r"\d+", lambda m: number_words(int(m.group(0))), text)
@@ -108,6 +108,20 @@ def speakable(text: str, display: bool = False) -> str:
 
 
 HARAKAT = re.compile("[\u064B-\u0652\u0670]")
+
+_PLAIN_TAA = re.compile(r"(?<![\u0621-\u064A])([\u0621-\u064A]+)ة(?![\u0621-\u064A])(?=(\s+[\u0621-\u064A]+))?")
+
+
+def bare_for_voice(line: str) -> str:
+    """What جسار reads (owner, 29 Nov): the spoken line with NO tashkeel, and any ة left in it
+    said the Saudi way: ه, or ت when the word owns the next one (ميزانيت السعوديه)."""
+    text = HARAKAT.sub("", line)
+
+    def fix(m: re.Match) -> str:
+        word, nxt = m.group(1), (m.group(2) or "").strip()
+        owns_next = nxt.startswith("ال") and not _DEFINITE.match(word)
+        return f"{word}{'ت' if owns_next else 'ه'}"
+    return _PLAIN_TAA.sub(fix, text)
 
 
 def plain(text: str) -> str:

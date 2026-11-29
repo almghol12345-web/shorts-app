@@ -93,7 +93,9 @@ def synthesize(lines: list[str], voice: str, workdir: Path) -> Narration:
         # Saudi-dialect voice from Darijat first; ElevenLabs and the free voice are fallbacks
         try:
             from . import darijat
-            timed = darijat.synthesize(lines, raw, workdir / "darijat")
+            # owner, 29 Nov: جسار says words right WITHOUT tashkeel (sample 3 beat the vowelled one)
+            from .spoken import bare_for_voice
+            timed = darijat.synthesize([bare_for_voice(l) for l in lines], raw, workdir / "darijat")
             if timed and raw.stat().st_size > 0:
                 words = [Segment(t, a, b) for t, a, b in timed]
                 print("[voice] Darijat Saudi voice")

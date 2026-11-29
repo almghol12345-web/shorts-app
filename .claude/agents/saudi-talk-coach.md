@@ -12,6 +12,7 @@ Pass 1 - the script (before production). For each line:
   words from other dialects (كده، مب، ويا، دلوقتي). If a science word has no everyday twin, explain it with a
   comparison instead of naming it.
 - Short breath-length sentences. A plural verb is not followed by a singular one for the same people.
+- OWNER RULE (29 Nov): NO tashkeel in narration; the owner chose the bare sample by ear and the code strips tashkeel before the voice. Fix misreadings by SPELLING words as said (سطعش، ميزانيت السعوديه), not by vowels. The older notes below are history:
 - Tashkeel is decided word by word, not line by line:
   - VOWEL a word when the voice could read it another way: dialect verb forms (يِطْلَع، تْشُوف، يْخَلِّي),
     مُويَة (never مُوَيَة), names and places, number words, any word whose

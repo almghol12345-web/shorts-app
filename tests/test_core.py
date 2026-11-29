@@ -358,13 +358,14 @@ def test_seo_relevance_is_whole_word():
 
 def test_numbers_are_spoken_in_gulf_arabic():
     from shorts.spoken import number_words, speakable
-    assert number_words(1959) == "ألف وتسعمية وتسعة وخمسين"
-    assert number_words(239) == "ميتين وتسعة وثلاثين"
+    assert number_words(1959) == "ألف وتسعمية وتسعه وخمسين"
+    assert number_words(239) == "ميتين وتسعه وثلاثين"
     assert number_words(3000) == "ثلاث آلاف" and number_words(11600) == "إحدعش ألف وستمية"
     assert number_words(80_000_000) == "ثمانين مليون"
     assert speakable("72 ثانية.. واختفت...") == "اثنين وسبعين ثانية، واختفت."
     assert speakable("طيب مين قص هالصخرة...") == "طيب مين قص هالصخرة؟"
-    assert speakable("3.8 سم و 2%") == "ثلاثة فاصلة ثمانية سم و اثنين بالمية"
+    assert speakable("3.8 سم و 2%") == "ثلاثه فاصله ثمانيه سم و اثنين بالميه"
+    assert number_words(16) == "سطعش"
 
 
 def test_darijat_line_timing_and_json_audio(monkeypatch, tmp_path):
@@ -388,6 +389,7 @@ def test_darijat_line_timing_and_json_audio(monkeypatch, tmp_path):
         def json(self): return {"data": {"audio": b64}}
 
     monkeypatch.setenv("DARIJAT_API_KEY", "k")
+    monkeypatch.setenv("DARIJAT_FLOW", "off")
     monkeypatch.setattr(darijat.requests, "post", lambda *a, **k: Resp())
     timed = darijat.synthesize(["أهلا وسهلا", "كيف الحال"], tmp_path / "out.mp3", tmp_path / "w")
     assert [w for w, _, _ in timed] == ["أهلا", "وسهلا", "كيف", "الحال"]
@@ -731,3 +733,51 @@ def test_quiz_kinds_and_rotation():
     assert rotation.next_quiz([])[2] == "اختبار:letters:3"
     done = [{"topic": "اختبار:letters:3"}, {"topic": "اختبار:colors:3"}]
     assert rotation.next_quiz(done)[2] == "اختبار:numbers:3"
+
+
+def test_voice_reads_bare_text_with_spoken_endings():
+    from shorts.spoken import bare_for_voice
+    assert bare_for_voice("حَوَالِي سِتَّعْش مُصَلِّي") == "حوالي ستعش مصلي"
+    assert bare_for_voice("ميزانية السعودية الجديدة") == "ميزانيت السعوديه الجديده"
+    assert bare_for_voice("الساعة الثانية") == "الساعه الثانيه"
+
+
+def test_flow_picks_long_pauses_in_order():
+    from shorts.darijat import pick_boundaries
+    # pauses: a comma (short) at 1.0, a full stop (long) at 2.1, a comma at 3.0, a full stop at 4.2
+    silences = [(0.95, 1.05), (2.0, 2.4), (2.95, 3.05), (4.0, 4.5)]
+    got = pick_boundaries(silences, [1.8, 4.0], 6.0)
+    assert got == [(2.0, 2.4), (4.0, 4.5)]
+    assert pick_boundaries([(1.0, 1.2)], [1.0, 2.0], 3.0) is None
+
+
+def test_flow_one_request_line_timing(monkeypatch, tmp_path):
+    import base64
+    import shutil
+
+    import pytest
+
+    from shorts import darijat
+    from shorts.media import run
+
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    clip = tmp_path / "c.mp3"   # line one 1 s, a 0.5 s pause, line two 1 s
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=f=200:d=1", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono:d=0.5",
+         "-f", "lavfi", "-i", "sine=f=200:d=1", "-filter_complex", "[0:a]aresample=44100[a];[2:a]aresample=44100[c];"
+         "[a][1:a][c]concat=n=3:v=0:a=1", "-c:a", "libmp3lame", str(clip)])
+    b64 = base64.b64encode(clip.read_bytes()).decode()
+    calls = []
+
+    class Resp:
+        ok, status_code = True, 200
+        headers = {"content-type": "application/json"}
+        def json(self): return {"data": {"audio": b64}}
+
+    monkeypatch.setenv("DARIJAT_API_KEY", "k")
+    monkeypatch.setattr(darijat, "GAP", 0)
+    monkeypatch.setattr(darijat.requests, "post", lambda *a, **k: calls.append(k["json"]["text"]) or Resp())
+    timed = darijat.synthesize(["أهلا وسهلا", "كيف الحال"], tmp_path / "out.mp3", tmp_path / "w")
+    assert calls == ["أهلا وسهلا. كيف الحال."]           # one request for the whole script
+    assert [w for w, _, _ in timed] == ["أهلا", "وسهلا", "كيف", "الحال"]
+    assert 1.3 < timed[2][1] < 1.7                       # line two starts after the pause
