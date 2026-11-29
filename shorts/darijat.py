@@ -190,28 +190,96 @@ def pick_boundaries(silences: list[tuple[float, float]], expected: list[float], 
     return list(reversed(chosen))
 
 
-def synthesize_flow(lines: list[str], out: Path, workdir: Path):
-    """One request for the whole script; line timings are found from the pauses in the audio."""
-    workdir.mkdir(parents=True, exist_ok=True)
-    _flow_audio(lines, out, workdir)
-    total = _duration(out)
-    words_per_line = [[w for w in line.split() if any(c.isalnum() for c in w)] for line in lines]
-    weights = [sum(len(w) + 2 for w in ws) or 1 for ws in words_per_line]
-    cum, expected = 0, []
-    for k in weights[:-1]:
-        cum += k
-        expected.append(total * cum / sum(weights))
-    picked = pick_boundaries(_silences(out), expected, total)
+_MARKS = __import__("re").compile(r"[،,!؟?.:]+(?=\s)")
+
+
+SKIP = 0.8      # cost of a comma the voice read without pausing (rare)
+
+
+def align_slots(silences, slots, total, pause=0.42):
+    """slots: [(expected time, is_line_end)] in reading order (every comma, ! or ? inside a
+    line, and every line end but the last). Matches them, in order, to the real pauses; a pause
+    inside a line may be missing, a line end may not. Returns the pause chosen for each line end
+    as (start, end), or None."""
+    inner = [(a, b) for a, b in silences if a > 0.05 and b < total - 0.05]
+    m, big = len(inner), float("inf")
+    if sum(1 for _, end in slots if end) > m:
+        return None
+
+    def cost(k, i):
+        a, b = inner[i]
+        exp, end = slots[k]
+        return abs((a + b) / 2 - exp) * 0.6 - (1.5 if end else 1.0) * min(b - a, 0.6)
+
+    # f[i+1] = best cost with the last used pause i (f[0]: none used yet)
+    f, back = [0.0] + [big] * m, []
+    for k, (_, end) in enumerate(slots):
+        g, bk = [big] * (m + 1), [None] * (m + 1)
+        if not end:                                   # this pause may simply not be there
+            for i in range(m + 1):
+                if f[i] + SKIP < g[i]:
+                    g[i], bk[i] = f[i] + SKIP, (i, False)
+        best, arg = big, None
+        for i in range(m):                            # or it is pause i (after the last used)
+            if f[i] < best:
+                best, arg = f[i], i
+            if best < big:
+                c = best + cost(k, i)
+                if c < g[i + 1]:
+                    g[i + 1], bk[i + 1] = c, (arg, True)
+        f = g
+        back.append(bk)
+    i = min(range(m + 1), key=lambda q: f[q])
+    if f[i] == big:
+        return None
+    chosen = []
+    for k in range(len(slots) - 1, -1, -1):
+        prev, used = back[k][i]
+        if slots[k][1]:
+            chosen.append(inner[i - 1])
+        i = prev if not used else prev
+    return list(reversed(chosen))
+
+
+def flow_spans(lines: list[str], audio: Path) -> list[tuple[float, float]]:
+    """Where each line is spoken in a one-request reading: [(start, end), ...]. Every comma, !
+    or ? in the text is a pause the voice probably made and every line end is one it surely
+    made; they are matched in order to the real pauses in the audio."""
+    total = _duration(audio)
+    pause = 0.42
+    words = [_ends(line).split() for line in lines]
+    n_chars = sum(len(w) + 2 for ws in words for w in ws) or 1
+    n_marks = sum(1 for ws in words for w in ws if _MARKS.match(w[-1:] + " ")) - 1
+    rate = max(total - n_marks * pause, total * 0.5) / n_chars
+    slots, t = [], 0.0
+    for li, ws in enumerate(words):
+        for wi, w in enumerate(ws):
+            t += (len(w) + 2) * rate
+            last = wi == len(ws) - 1
+            if last and li == len(words) - 1:
+                break
+            if last or _MARKS.match(w[-1:] + " "):
+                slots.append((t + pause / 2, last))
+                t += pause
+    picked = align_slots(_silences(audio), slots, total, pause)
     if picked is None:
         print("[voice] few pauses in the audio; line timings estimated from the text")
-        picked = [(e, e) for e in expected]
+        picked = [(e, e) for e, end in slots if end]
     spans, start = [], 0.0
     for a, b in picked:
         spans.append((start, a))
         start = b
     spans.append((start, total))
+    return spans
+
+
+def synthesize_flow(lines: list[str], out: Path, workdir: Path):
+    """One request for the whole script; line timings are found from the pauses in the audio."""
+    workdir.mkdir(parents=True, exist_ok=True)
+    _flow_audio(lines, out, workdir)
+    words_per_line = [[w for w in line.split() if any(c.isalnum() for c in w)] for line in lines]
     timed = []
-    for words, (a, b) in zip(words_per_line, spans):
+    for words, (a, b) in zip(words_per_line, flow_spans(lines, out)):
         ws = [len(w) + 2 for w in words] or [1]
         cur, span = a + 0.03, max(b - a - 0.06, 0.1)
         for w, k in zip(words, ws):

@@ -371,9 +371,14 @@ def main() -> None:
         spans = [3.0] * len(headers)
         audio_path = None
     else:
-        narr = json.loads(Path(narr_path).read_text(encoding="utf-8"))
-        spans = spans_from(narr, len(headers))
+        from shorts.darijat import flow_spans
+        from shorts.spoken import bare_for_voice, speakable
         audio_path = Path(audio)
+        lines = [bare_for_voice(speakable(l)) for l in entry["lines"] + [entry["question"]]]
+        cuts = flow_spans(lines, audio_path)
+        starts = [0.0] + [a for a, _ in cuts[1:]]
+        ends = starts[1:] + [cuts[-1][1] + 1.0]
+        spans = [b - a for a, b in zip(starts, ends)]
     P.render(build(headers, spans), Path(out), audio=audio_path)
     print("[pixel] wrote", out, f"{sum(spans):.1f}s")
 

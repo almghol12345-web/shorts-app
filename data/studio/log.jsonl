@@ -202,3 +202,9 @@
 {"at": "2026-11-29T17:17:56+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "render", "by": "studio", "note": "run 46288418954"}
 {"at": "2026-11-29T17:17:57+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٤٤ ثانية، الكلام مطابق بويسبر (run 46288651551)"}
 {"at": "2026-11-29T18:54:05+00:00", "topic": "haramain worshippers", "event": "rework", "stage": "idea", "by": "owner", "note": "المالك رفض الفكرة ٢٩ نوفمبر", "blocked": false}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "added", "by": "idea-scout", "note": "المالك قال: غير زمزم، شوف فكرة ثانية. اخترت التمر (أنصح فيه) بستايل البكسل"}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٢ سطر بدون تشكيل وبدون قاف"}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد تعديل: التمر العادي. مصادر USDA وFDA وVirginia Tech بالوصف"}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٣ مشهد بكسل، مشهد لكل سطر"}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "render", "by": "studio", "note": "رندر محلي بالبكسل + صوت جسار (voice-sample run 46317882334)"}
+{"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 97/100، ٤٤.٦ ثانية"}

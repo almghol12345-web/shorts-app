@@ -167,8 +167,9 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{GW * SCALE}x{GH * SCALE}", "-r", str(FPS), "-i", "-"]
     if audio:
-        cmd += ["-i", str(audio), "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=44100",
-                "-c:a", "aac", "-b:a", "192k", "-shortest"]
+        total = sum(int(round(sh.seconds * FPS)) for sh in shots) / FPS
+        cmd += ["-i", str(audio), "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=44100,apad",
+                "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}"]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-tune", "animation", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)

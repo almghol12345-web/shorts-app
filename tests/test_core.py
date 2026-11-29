@@ -781,3 +781,12 @@ def test_flow_one_request_line_timing(monkeypatch, tmp_path):
     assert calls == ["أهلا وسهلا. كيف الحال."]           # one request for the whole script
     assert [w for w, _, _ in timed] == ["أهلا", "وسهلا", "كيف", "الحال"]
     assert 1.3 < timed[2][1] < 1.7                       # line two starts after the pause
+
+
+def test_flow_matches_commas_and_line_ends_in_order():
+    from shorts.darijat import align_slots
+    # line one: "a, b!" then "c" ; line two: "d, e". The voice paused after a, after c? no:
+    # pauses at 1.0 (comma), 2.0 (the "!"), 3.0 (line end), 4.0 (comma in line two)
+    silences = [(1.0, 1.2), (2.0, 2.4), (3.0, 3.5), (4.0, 4.2)]
+    slots = [(1.0, False), (1.9, False), (2.6, True), (4.2, False)]   # text guesses drift early
+    assert align_slots(silences, slots, 6.0) == [(3.0, 3.5)]
