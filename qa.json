@@ -1,0 +1,18 @@
+{
+ "video": "/home/runner/work/shorts-app/shorts-app/output/20261129-171435-haramain-worshippers.mp4",
+ "score": 100,
+ "passed": true,
+ "facts": {
+  "duration": 44.266667,
+  "size_bytes": 5535144,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "has_audio": true,
+  "black": [],
+  "silence": [],
+  "mean_db": -18.9,
+  "max_db": -1.5
+ },
+ "findings": []
+}
