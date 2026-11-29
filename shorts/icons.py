@@ -247,12 +247,31 @@ def _car(d, s):
         d.ellipse((s * (x - 0.045), s * 0.67, s * (x + 0.045), s * 0.77), fill=GREY)
 
 
+def _mosque(d, s):
+    # a plain mosque silhouette: dome, base and one minaret (respectful, no holy-site likeness)
+    green, green_d = (46, 150, 110), (30, 118, 86)
+    d.rectangle((s * 0.18, s * 0.52, s * 0.82, s * 0.9), fill=(238, 222, 196), outline=GREY_DARK, width=max(1, int(s * 0.012)))
+    d.pieslice((s * 0.3, s * 0.22, s * 0.7, s * 0.72), 180, 360, fill=green)
+    d.rectangle((s * 0.3, s * 0.46, s * 0.7, s * 0.53), fill=green_d)
+    d.line([(s * 0.5, s * 0.22), (s * 0.5, s * 0.12)], fill=GOLD_DARK, width=int(s * 0.02))
+    d.ellipse((s * 0.47, s * 0.08, s * 0.53, s * 0.14), fill=GOLD)
+    d.rectangle((s * 0.82, s * 0.24, s * 0.9, s * 0.9), fill=(238, 222, 196), outline=GREY_DARK, width=max(1, int(s * 0.012)))
+    d.polygon([(s * 0.81, s * 0.24), (s * 0.86, s * 0.1), (s * 0.91, s * 0.24)], fill=green)
+    d.rectangle((s * 0.8, s * 0.42, s * 0.92, s * 0.46), fill=green_d)
+    d.pieslice((s * 0.42, s * 0.66, s * 0.58, s * 0.98), 180, 360, fill=green_d)
+    d.rectangle((s * 0.42, s * 0.82, s * 0.58, s * 0.9), fill=green_d)
+    for x in (0.24, 0.66):
+        d.pieslice((s * x, s * 0.6, s * (x + 0.1), s * 0.8), 180, 360, fill=SKY)
+        d.rectangle((s * x, s * 0.7, s * (x + 0.1), s * 0.8), fill=SKY)
+    d.rectangle((s * 0.12, s * 0.88, s * 0.96, s * 0.92), fill=GREY_DARK)
+
+
 DRAW = {
     "gold": _bars, "coin": _coin, "coins": _coins, "money": _banknote, "clock": _clock,
     "hourglass": _hourglass, "people": _people, "house": _house, "school": _school,
     "hospital": _hospital, "road": _road, "chart": _chart, "calendar": _calendar, "cube": _cube,
     "ring": _ring, "globe": _globe, "gamepad": _gamepad, "phone": _phone, "star": _star,
-    "ball": _ball, "trophy": _trophy, "stadium": _stadium, "plane": _plane, "car": _car,
+    "mosque": _mosque, "ball": _ball, "trophy": _trophy, "stadium": _stadium, "plane": _plane, "car": _car,
 }
 
 

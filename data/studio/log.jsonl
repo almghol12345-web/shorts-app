@@ -195,3 +195,5 @@
 {"at": "2026-11-28T17:40:59+00:00", "topic": "ronaldo per second", "event": "advance", "stage": "render", "by": "producer", "note": "run 46170354813"}
 {"at": "2026-11-28T17:40:59+00:00", "topic": "ronaldo per second", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "QA 100/100، النطق نظيف"}
 {"at": "2026-11-28T17:40:59+00:00", "topic": "ronaldo per second", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: نزله (٢٨ نوفمبر)"}
+{"at": "2026-11-29T17:12:18+00:00", "topic": "haramain worshippers", "event": "added", "by": "idea-scout", "note": "ترند اليوم: الإحصاء نشرت ١٣٠.٦ مليون مصلي في الحرمين بالربع الثاني ٢٠٢٦، والمالك قال ورني"}
+{"at": "2026-11-29T17:12:18+00:00", "topic": "haramain worshippers", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٠ سطور بوصفة زمزم، بدون قاف، النهايات مثل ما تنقال"}

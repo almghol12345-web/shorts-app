@@ -372,8 +372,9 @@ def _free_frame(spec: dict, t: float) -> Image.Image:
             _big_text(d, cx, 400, spec["title"], 60, ink, name="NotoSansArabic-Black.ttf")
         top = max(float(v) for _, v in items) or 1
         n = len(items)
-        cw, gap, base, max_h = 230, 90, 1090, 470
+        cw, gap, base, max_h = 230, (150 if n == 2 else 90), 1090, 400
         x0 = cx + (n * cw + (n - 1) * gap) / 2
+        lab_w = cw + gap - 30
         colours = [PILL, ORANGE, RED, GREEN]
         for i, (label, v) in enumerate(items):
             grow = _ease((t - 0.15 - i * 0.25) / 0.8)
@@ -387,7 +388,9 @@ def _free_frame(spec: dict, t: float) -> Image.Image:
                 _text(d, (x + cw / 2, base - h - 60), val, 70, ink, name=TITLE_FONT)
             if i < len(names):
                 icons.paste(img, names[i], x + cw / 2, base - h - 170, 130, _pop((t - i * 0.25) / 0.4))
-            _text(d, (x + cw / 2, base + 48), label, 50, ink)
+            rows, size = _fit(label, 50, lab_w, 2, "NotoSansArabic-Black.ttf")
+            for r, row in enumerate(rows):
+                _text(d, (x + cw / 2, base + 48 + r * size * 1.15), row, size, ink)
 
     elif kind == "question":
         p = _pop(t / 0.4)
