@@ -768,10 +768,10 @@
   }
  },
  "haramain worshippers": {
-  "stage": "script",
+  "stage": "storyboard",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-11-29T17:12:18+00:00",
+  "updated": "2026-11-29T17:13:40+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -782,6 +782,16 @@
     "by": "script-writer",
     "note": "١٠ سطور بوصفة زمزم، بدون قاف، النهايات مثل ما تنقال",
     "at": "2026-11-29T17:12:18+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديلين: جاهم بدل دخل، ٨٦٢ ألف. الحساسية: الشريفين، مآذن للمكي والقبة الخضراء للنبوي بس. المصدر alsaudi.news + ahwal.sa (معتمرين 4,094,293)",
+    "at": "2026-11-29T17:13:40+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١٠ كروت بالتخطيط الحر = ١٠ سطور",
+    "at": "2026-11-29T17:13:40+00:00"
    }
   }
  }

@@ -266,12 +266,33 @@ def _mosque(d, s):
     d.rectangle((s * 0.12, s * 0.88, s * 0.96, s * 0.92), fill=GREY_DARK)
 
 
+def _minarets(d, s):
+    # generic white minarets with crescent tops over an arched wall (no likeness of the Kaaba)
+    wall, line, gold = (246, 240, 228), GREY_DARK, GOLD
+    lw = max(1, int(s * 0.012))
+    d.rectangle((s * 0.1, s * 0.62, s * 0.9, s * 0.92), fill=wall, outline=line, width=lw)
+    for k in range(4):
+        x = s * (0.16 + k * 0.18)
+        d.pieslice((x, s * 0.68, x + s * 0.12, s * 0.84), 180, 360, fill=(196, 170, 120))
+        d.rectangle((x, s * 0.76, x + s * 0.12, s * 0.9), fill=(196, 170, 120))
+    for cxf, top in ((0.22, 0.2), (0.5, 0.1), (0.78, 0.2)):
+        cx, w = s * cxf, s * 0.07
+        d.rectangle((cx - w / 2, s * top + s * 0.1, cx + w / 2, s * 0.62), fill=wall, outline=line, width=lw)
+        for band in (0.42, 0.52):
+            d.rectangle((cx - w * 0.75, s * band, cx + w * 0.75, s * band + s * 0.025), fill=(196, 170, 120))
+        d.polygon([(cx - w / 2, s * top + s * 0.1), (cx, s * top + s * 0.02), (cx + w / 2, s * top + s * 0.1)], fill=gold)
+        r = s * 0.028
+        d.ellipse((cx - r, s * top - r * 1.6, cx + r, s * top + r * 0.4), fill=gold)
+        d.ellipse((cx - r * 0.35, s * top - r * 1.9, cx + r * 1.2, s * top + r * 0.1), fill=(0, 0, 0, 0))
+    d.rectangle((s * 0.06, s * 0.9, s * 0.94, s * 0.94), fill=line)
+
+
 DRAW = {
     "gold": _bars, "coin": _coin, "coins": _coins, "money": _banknote, "clock": _clock,
     "hourglass": _hourglass, "people": _people, "house": _house, "school": _school,
     "hospital": _hospital, "road": _road, "chart": _chart, "calendar": _calendar, "cube": _cube,
     "ring": _ring, "globe": _globe, "gamepad": _gamepad, "phone": _phone, "star": _star,
-    "mosque": _mosque, "ball": _ball, "trophy": _trophy, "stadium": _stadium, "plane": _plane, "car": _car,
+    "mosque": _mosque, "minarets": _minarets, "ball": _ball, "trophy": _trophy, "stadium": _stadium, "plane": _plane, "car": _car,
 }
 
 
