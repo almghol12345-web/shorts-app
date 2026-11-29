@@ -19,7 +19,7 @@ from typing import Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GW, GH, SCALE = 180, 320, 6          # big, even pixels: crisp on phones and after YouTube
+GW, GH, SCALE = 135, 240, 8          # big, even pixels: crisp on phones and after YouTube
 TW, TH, TSCALE = 270, 480, 4         # the text layer: finer grid so Arabic reads, still pixel
 FPS = 30
 FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "NotoSansArabic-Black.ttf"
