@@ -152,7 +152,13 @@ def _silences(path: Path) -> list[tuple[float, float]]:
                           "-f", "null", "-"], capture_output=True, text=True)
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", res.stderr)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", res.stderr)]
-    return list(zip(starts, ends))
+    merged: list[list[float]] = []
+    for a, b in zip(starts, ends):                    # a pause split by a tiny click is one pause
+        if merged and a - merged[-1][1] < 0.1:
+            merged[-1][1] = b
+        else:
+            merged.append([a, b])
+    return [(a, b) for a, b in merged]
 
 
 def pick_boundaries(silences: list[tuple[float, float]], expected: list[float], total: float):
@@ -197,48 +203,76 @@ SKIP = 0.8      # cost of a comma the voice read without pausing (rare)
 
 
 def align_slots(silences, slots, total, pause=0.42):
-    """slots: [(expected time, is_line_end)] in reading order (every comma, ! or ? inside a
-    line, and every line end but the last). Matches them, in order, to the real pauses; a pause
-    inside a line may be missing, a line end may not. Returns the pause chosen for each line end
-    as (start, end), or None."""
+    """slots: [(speech time before it, is_line_end)] in reading order: every comma, ! or ?
+    inside a line and every line end but the last; the time counts letters only (no pauses).
+    Matches them, in order, to the real pauses: the talking between two chosen pauses should
+    last about what the letters between them need (judged piece by piece, so a voice that
+    speeds up or slows down does not throw it off), a comma may lack a pause, a line end may
+    not, and a long pause nothing explains is unlikely. Returns the pause chosen for each line
+    end as (start, end), or None."""
     inner = [(a, b) for a, b in silences if a > 0.05 and b < total - 0.05]
-    m, big = len(inner), float("inf")
+    m, K, big = len(inner), len(slots), float("inf")
     if sum(1 for _, end in slots if end) > m:
         return None
+    lost = [max(0.0, (b - a) - 0.22) * 4 for a, b in inner]
+    pre = [0.0]
+    for v in lost:
+        pre.append(pre[-1] + v)
+    sp = [s for s, _ in slots]
+    ends = [e for _, e in slots]
 
-    def cost(k, i):
-        a, b = inner[i]
-        exp, end = slots[k]
-        return abs((a + b) / 2 - exp) * 0.6 - (1.5 if end else 1.0) * min(b - a, 0.6)
+    def seg(exp, real):
+        return 2.0 * abs(real - exp) / max(exp, 0.4)
 
-    # f[i+1] = best cost with the last used pause i (f[0]: none used yet)
-    f, back = [0.0] + [big] * m, []
-    for k, (_, end) in enumerate(slots):
-        g, bk = [big] * (m + 1), [None] * (m + 1)
-        if not end:                                   # this pause may simply not be there
-            for i in range(m + 1):
-                if f[i] + SKIP < g[i]:
-                    g[i], bk[i] = f[i] + SKIP, (i, False)
-        best, arg = big, None
-        for i in range(m):                            # or it is pause i (after the last used)
-            if f[i] < best:
-                best, arg = f[i], i
-            if best < big:
-                c = best + cost(k, i)
-                if c < g[i + 1]:
-                    g[i + 1], bk[i + 1] = c, (arg, True)
-        f = g
-        back.append(bk)
-    i = min(range(m + 1), key=lambda q: f[q])
-    if f[i] == big:
+    def skippable(a, b):          # slots a..b-1 may all be skipped (none is a line end)
+        return not any(ends[a:b])
+
+    MAXSKIP = 4
+    best = [[big] * m for _ in range(K)]
+    back = [[None] * m for _ in range(K)]
+    for k in range(K):
+        for jj in range(m):
+            a, b = inner[jj]
+            reward = -(1.5 if ends[k] else 1.0) * min(b - a, 0.6)
+            cands = []
+            if k <= MAXSKIP and skippable(0, k):            # first chosen slot
+                cands.append((k * SKIP + seg(sp[k], a) + pre[jj], None))
+            for kp in range(max(0, k - MAXSKIP - 1), k):
+                if not skippable(kp + 1, k):
+                    continue
+                for jp in range(jj):
+                    v = best[kp][jp]
+                    if v == big:
+                        continue
+                    real = a - inner[jp][1]
+                    c = v + (k - kp - 1) * SKIP + seg(sp[k] - sp[kp], real) + (pre[jj] - pre[jp + 1])
+                    cands.append((c, (kp, jp)))
+            if cands:
+                c, arg = min(cands, key=lambda q: q[0])
+                best[k][jj], back[k][jj] = c + reward, arg
+    fin, arg = big, None                              # the best last chosen pause
+    for k in range(K):
+        if not skippable(k + 1, K) or K - k - 1 > MAXSKIP:
+            continue
+        for jj in range(m):
+            v = best[k][jj]
+            if v == big:
+                continue
+            c = v + (K - k - 1) * SKIP + (pre[m] - pre[jj + 1])
+            if c < fin:
+                fin, arg = c, (k, jj)
+    if arg is None:
         return None
-    chosen = []
-    for k in range(len(slots) - 1, -1, -1):
-        prev, used = back[k][i]
-        if slots[k][1]:
-            chosen.append(inner[i - 1])
-        i = prev if not used else prev
-    return list(reversed(chosen))
+    chosen = {}
+    k, jj = arg
+    while True:
+        chosen[k] = inner[jj]
+        prev = back[k][jj]
+        if prev is None:
+            break
+        k, jj = prev
+    return [chosen[k] for k in range(K) if ends[k] and k in chosen] if all(
+        k in chosen for k in range(K) if ends[k]) else None
 
 
 def flow_spans(lines: list[str], audio: Path) -> list[tuple[float, float]]:
@@ -259,12 +293,16 @@ def flow_spans(lines: list[str], audio: Path) -> list[tuple[float, float]]:
             if last and li == len(words) - 1:
                 break
             if last or _MARKS.match(w[-1:] + " "):
-                slots.append((t + pause / 2, last))
-                t += pause
+                slots.append((t, last))
     picked = align_slots(_silences(audio), slots, total, pause)
     if picked is None:
         print("[voice] few pauses in the audio; line timings estimated from the text")
-        picked = [(e, e) for e, end in slots if end]
+        acc = []
+        for k, (e, end) in enumerate(slots):
+            if end:
+                x = e + (k + 0.5) * pause
+                acc.append((x, x))
+        picked = acc
     spans, start = [], 0.0
     for a, b in picked:
         spans.append((start, a))

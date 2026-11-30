@@ -20,10 +20,10 @@ from typing import Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GW, GH = 135, 240                    # the drawing grid: big, even pixels
-# output = grid x SCALE. 16 gives 2160x3840 (4K): YouTube keeps a 4K upload sharp, a 1080 one
+GW, GH = 270, 480                    # the drawing grid (detailed sprites, see pixel_art.py)
+# output = grid x SCALE. 8 gives 2160x3840 (4K): YouTube keeps a 4K upload sharp, a 1080 one
 # it softens. Text is drawn smooth at the full output size, never pixelated (owner: "clear").
-SCALE = int(os.environ.get("PIXEL_SCALE", "16"))
+SCALE = int(os.environ.get("PIXEL_SCALE", "8"))
 TW, TH = 270, 480                    # layout units for the text layer (scaled to the output)
 GLOW = float(os.environ.get("PIXEL_GLOW", "0"))   # soft light read as blur to the owner: off
 FPS = 30

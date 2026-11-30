@@ -788,5 +788,5 @@ def test_flow_matches_commas_and_line_ends_in_order():
     # line one: "a, b!" then "c" ; line two: "d, e". The voice paused after a, after c? no:
     # pauses at 1.0 (comma), 2.0 (the "!"), 3.0 (line end), 4.0 (comma in line two)
     silences = [(1.0, 1.2), (2.0, 2.4), (3.0, 3.5), (4.0, 4.2)]
-    slots = [(1.0, False), (1.9, False), (2.6, True), (4.2, False)]   # text guesses drift early
+    slots = [(0.9, False), (1.7, False), (2.3, True), (3.1, False)]   # talking time before each
     assert align_slots(silences, slots, 6.0) == [(3.0, 3.5)]
