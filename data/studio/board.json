@@ -781,10 +781,10 @@
   }
  },
  "dates never spoil": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-11-29T22:31:50+00:00",
+  "updated": "2026-12-02T08:59:57+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -815,6 +815,11 @@
     "by": "quality-gate",
     "note": "qa 97/100، ٤٤.٦ ثانية",
     "at": "2026-11-29T22:31:50+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٢ ديسمبر: حلو نزله (النسخة ٣، 4K)",
+    "at": "2026-12-02T08:59:57+00:00"
    }
   }
  }
