@@ -209,3 +209,6 @@
 {"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "render", "by": "studio", "note": "رندر محلي بالبكسل + صوت جسار (voice-sample run 46317882334)"}
 {"at": "2026-11-29T22:31:50+00:00", "topic": "dates never spoil", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 97/100، ٤٤.٦ ثانية"}
 {"at": "2026-12-02T08:59:57+00:00", "topic": "dates never spoil", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك ٢ ديسمبر: حلو نزله (النسخة ٣، 4K)"}
+{"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "added", "by": "idea-scout", "note": "المالك اختارها: ابي حق كسوة الكعبه (٢ ديسمبر)"}
+{"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٣ سطر بدون تشكيل وبدون قاف"}
+{"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد ٤ تعديلات (حرير +٨٠٠، ٢٠٠ حرفي وإداري، حوالي ٦٢٢هـ، مصادر رسمية). الحساسية PASS بعد تعديل الخاتمة وتلاشي هادئ للألوان"}

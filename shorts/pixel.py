@@ -26,7 +26,7 @@ GW, GH = 270, 480                    # the drawing grid (detailed sprites, see p
 SCALE = int(os.environ.get("PIXEL_SCALE", "8"))
 TW, TH = 270, 480                    # layout units for the text layer (scaled to the output)
 GLOW = float(os.environ.get("PIXEL_GLOW", "0"))   # soft light read as blur to the owner: off
-FPS = 30
+FPS = int(os.environ.get("PIXEL_FPS", "60"))   # 60 frames a second: smooth motion (owner: "سلس")
 FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "NotoSansArabic-Black.ttf"
 
 BG = (12, 11, 29)
@@ -155,24 +155,39 @@ def _view(zoom: float, focus):
     return x0, y0, cw, ch
 
 
-def _camera(frame: Image.Image, zoom: float, focus) -> Image.Image:
-    """Zoom happens on the small grid, so the screen keeps one even pixel size everywhere."""
-    if abs(zoom - 1.0) > 1e-3:
-        x0, y0, cw, ch = _view(zoom, focus)
-        frame = frame.resize((GW, GH), Image.NEAREST, box=(x0, y0, x0 + cw, y0 + ch))
-    return frame.resize((GW * SCALE, GH * SCALE), Image.NEAREST)
+_BIG: dict = {}
+
+
+def _big_sprite(sprite: Image.Image) -> Image.Image:
+    key = id(sprite)
+    if key not in _BIG:
+        _BIG[key] = (sprite, sprite.resize((sprite.width * SCALE, sprite.height * SCALE), Image.NEAREST))
+    return _BIG[key][1]
+
+
+def _camera(big: Image.Image, zoom: float, focus) -> Image.Image:
+    """A smooth zoom on the full-size picture (sub-pixel), so the camera glides instead of
+    stepping one grid pixel at a time."""
+    if abs(zoom - 1.0) <= 1e-3:
+        return big
+    x0, y0, cw, ch = _view(zoom, focus)
+    return big.resize(big.size, Image.BILINEAR, box=(x0 * SCALE, y0 * SCALE, (x0 + cw) * SCALE, (y0 + ch) * SCALE))
 
 
 def frame_at(shot: Shot, t: float) -> Image.Image:
     img = Image.new("RGB", (GW, GH), BG)
     light = Light()
-    shot.draw(img, t, light)
+    actors = shot.draw(img, t, light) or []
     img = light.apply(img)
     if shot.extra.get("world"):            # crisp things that live in the scene (numbers, labels)
         shot.extra["world"](img, t)
+    big = img.resize((GW * SCALE, GH * SCALE), Image.NEAREST)
+    for sprite, x, y in actors:            # moving sprites: placed to the screen pixel, so motion is smooth
+        bs = _big_sprite(sprite)
+        big.paste(bs, (int(round((x - sprite.width / 2) * SCALE)), int(round((y - sprite.height / 2) * SCALE))), bs)
     p = t / max(shot.seconds, 1e-3)
     z = shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * (0.5 - 0.5 * math.cos(math.pi * min(1, p)))
-    big = _camera(img, z, shot.focus)
+    big = _camera(big, z, shot.focus)
     if shot.extra.get("overlay") or shot.extra.get("labels"):
         layer = Image.new("RGBA", big.size, (0, 0, 0, 0))
         if shot.extra.get("labels"):       # smooth numbers pinned to the drawing
@@ -187,9 +202,9 @@ def frame_at(shot: Shot, t: float) -> Image.Image:
         big = big.convert("RGBA")
         big.alpha_composite(layer)
         big = big.convert("RGB")
-    if shot.mosaic_in and t < 0.35:
+    if shot.mosaic_in and t < 0.25:
         small = big.resize((GW, GH), Image.BOX)
-        big = mosaic(small, int(2 + (1 - t / 0.35) * 22)).resize(big.size, Image.NEAREST)
+        big = mosaic(small, int(2 + (1 - t / 0.25) * 18)).resize(big.size, Image.NEAREST)
     return big
 
 
@@ -200,8 +215,8 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
         total = sum(int(round(sh.seconds * FPS)) for sh in shots) / FPS
         cmd += ["-i", str(audio), "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=44100,apad",
                 "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}"]
-    cmd += ["-c:v", "libx264", "-preset", "fast", "-tune", "animation", "-b:v", "6M", "-minrate", "6M",
-            "-maxrate", "6M", "-bufsize", "12M", "-x264-params", "nal-hrd=cbr", "-pix_fmt", "yuv420p",
+    cmd += ["-c:v", "libx264", "-preset", "fast", "-tune", "animation", "-b:v", "8M", "-minrate", "8M",
+            "-maxrate", "8M", "-bufsize", "16M", "-x264-params", "nal-hrd=cbr", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k, shot in enumerate(shots):
@@ -211,10 +226,10 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
             t = i / FPS
             img = frame_at(shot, t)
             # leaving through mosaic when the next shot arrives that way
-            if nxt is not None and nxt.mosaic_in and t > shot.seconds - 0.3:
-                q = (t - (shot.seconds - 0.3)) / 0.3
+            if nxt is not None and nxt.mosaic_in and t > shot.seconds - 0.2:
+                q = (t - (shot.seconds - 0.2)) / 0.2
                 small = img.resize((GW, GH), Image.BOX)
-                img = mosaic(small, int(2 + q * 22)).resize(img.size, Image.NEAREST)
+                img = mosaic(small, int(2 + q * 18)).resize(img.size, Image.NEAREST)
             proc.stdin.write(img.tobytes())
     proc.stdin.close()
     if proc.wait() != 0:

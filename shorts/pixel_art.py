@@ -358,3 +358,129 @@ def table(img: Image.Image, y0: int) -> None:
             a[y - 8:y - 6, x:x + 18] = (80, 50, 46)
     a[y0 + 4:y0 + 18, :] = np.clip(a[y0 + 4:y0 + 18, :].astype(int) + 10, 0, 255).astype(np.uint8)
     img.paste(Image.fromarray(a, "RGB"))
+
+
+# ------------------------------------------------------------------- the Kaaba (simple cube) --
+KISWA = {
+    "black": [(12, 11, 16), (20, 18, 25), (28, 26, 34), (38, 36, 46)],
+    "white": [(176, 170, 160), (204, 198, 188), (228, 224, 214), (246, 244, 236)],
+    "red": [(92, 18, 22), (128, 30, 34), (164, 44, 48), (196, 70, 70)],
+    "yellow": [(150, 110, 22), (190, 146, 34), (222, 182, 56), (244, 210, 96)],
+    "green": [(18, 70, 40), (28, 98, 56), (40, 126, 72), (70, 158, 98)],
+}
+GOLD = [(120, 84, 24), (170, 124, 36), (214, 168, 64), (246, 210, 112)]
+
+
+def _cloth(scheme: str, x: int, size: int):
+    if scheme == "stripes":
+        return KISWA["white"] if (x // max(2, 3 * size)) % 2 else KISWA["red"]
+    return KISWA.get(scheme, KISWA["black"])
+
+
+@lru_cache(maxsize=24)
+def kaaba(scheme: str = "black", size: int = 1, door: bool = True) -> Image.Image:
+    """A plain cube standing for the Kaaba: front face, a darker side, a thin top, a marble
+    base. 'black' carries the gold band and the gold door; 'stripes' is the striped Yemeni
+    cloth (white and red); other schemes are one plain colour. No writing, no people."""
+    fw, fh, sw, th = 70 * size, 76 * size, 26 * size, 9 * size
+    w, h = fw + sw + 6, fh + th + 10 * size
+    c = np.zeros((h, w, 4), np.uint8)
+    x0, y0 = 2, th + 2
+    for x in range(fw):                                                # front face, soft folds
+        ramp = _cloth(scheme, x, size)
+        k = 3 if x < 3 * size else (1 if x % (9 * size) == 0 else 2)
+        c[y0:y0 + fh, x0 + x] = (*ramp[k], 255)
+    for x in range(sw):                                                # side face, darker
+        ramp = _cloth(scheme, x, size)
+        lift = int(x * th / sw)
+        c[y0 - lift:y0 + fh - lift, x0 + fw + x] = (*ramp[1 if x % (8 * size) == 0 else 0], 255)
+    for y in range(th):                                                # top face
+        shift = int((th - y) * sw / th)
+        ramp = _cloth(scheme if scheme != "stripes" else "white", 0, size)
+        c[y0 - th + y, x0 + shift:x0 + fw + shift] = (*ramp[3], 255)
+    if scheme == "black":                                              # the gold band and the door
+        by, bh = y0 + int(fh * 0.24), max(5, 6 * size)
+        for y in range(by, by + bh):
+            for x in range(fw):
+                pat = (x + (y - by) * 2) % (8 * size) < 4 * size
+                c[y, x0 + x] = (*GOLD[2 if pat else 1], 255)
+            for x in range(sw):
+                c[y - int(x * th / sw), x0 + fw + x] = (*GOLD[1 if (x // 3) % 2 else 0], 255)
+        c[by, x0:x0 + fw] = (*GOLD[3], 255)
+        c[by + bh - 1, x0:x0 + fw] = (*GOLD[0], 255)
+        if door:
+            dx0, dx1 = x0 + int(fw * 0.62), x0 + int(fw * 0.84)
+            dy0, dy1 = y0 + int(fh * 0.40), y0 + fh - int(fh * 0.12)
+            for y in range(dy0, dy1):
+                for x in range(dx0, dx1):
+                    edge = x in (dx0, dx1 - 1) or y in (dy0, dy1 - 1)
+                    c[y, x] = (*(GOLD[0] if edge else GOLD[2 if (x + y) % 4 else 3]), 255)
+    base = y0 + fh                                                     # marble base
+    for y in range(base, base + 4 * size):
+        col = (196, 196, 206) if y == base else (160, 160, 172)
+        c[y, x0:x0 + fw + sw] = (*col, 255)
+    return _img(_outline(c))
+
+
+@lru_cache(maxsize=24)
+def banner(phase: int) -> Image.Image:
+    """A black banner on a pole, waving (phase 0..11)."""
+    w, h = 64, 70
+    c = np.zeros((h, w, 4), np.uint8)
+    c[2:h - 2, 3:6] = (150, 120, 70, 255)                              # pole
+    c[0:4, 2:7] = (*GOLD[3], 255)
+    for x in range(44):
+        dy = int(round(3 * math.sin(x / 7 + phase * math.pi / 6) * (x / 44)))
+        for y in range(28):
+            shade = 1 if math.sin(x / 7 + phase * math.pi / 6) > 0 else 0
+            c[6 + y + dy, 6 + x] = (*KISWA["black"][shade + (1 if y < 3 else 0)], 255)
+    return _img(_outline(c))
+
+
+@lru_cache(maxsize=8)
+def spool(kind: str = "gold") -> Image.Image:
+    """A thread spool: wooden ends and wound thread (gold / silver), or a black silk roll."""
+    ramps = {"gold": GOLD + [(255, 236, 170)], "silver": [(110, 112, 126), (150, 152, 168), (190, 192, 206), (226, 228, 238), (250, 250, 255)],
+             "silk": [(10, 9, 14), (20, 18, 26), (32, 30, 40), (48, 46, 58), (70, 68, 82)]}
+    ramp = ramps[kind]
+    w, h = 40, 46
+    c = np.zeros((h, w, 4), np.uint8)
+    for x in range(4, w - 4):
+        u = (x - 4) / (w - 9) * 2 - 1
+        l = u * LIGHT[0] + math.sqrt(max(0.0, 1 - u * u)) * LIGHT[2]
+        col = _pick(np.array([l]), ramp)[0]
+        for y in range(6, h - 6):
+            c[y, x] = (*(col if (y + (x // 6)) % 4 else tuple(max(0, v - 18) for v in col)), 255)
+    if kind != "silk":
+        for y in list(range(1, 6)) + list(range(h - 6, h - 1)):
+            c[y, 1:w - 1] = (150, 104, 60, 255)
+            c[y, 1:6] = (182, 132, 80, 255)
+    return _img(_outline(c))
+
+
+@lru_cache(maxsize=4)
+def worker() -> Image.Image:
+    """A craftsman seen from behind (no face): red-and-white shemagh, white thobe."""
+    rows = ["..RRR..", ".RWRWR.", "RWRWRWR", ".RRRRR.", ".WWWWW.", "WWWWWWW", "WWWWWWW",
+            ".WWWWW.", ".WWWWW.", ".WWWWW.", ".W...W."]
+    col = {"R": (206, 52, 70), "W": (240, 238, 250)}
+    c = np.zeros((len(rows) + 2, 9, 4), np.uint8)
+    for r, row in enumerate(rows):
+        for k, ch in enumerate(row):
+            if ch != ".":
+                c[r + 1, k + 1] = (*col[ch], 255)
+    return _img(_outline(c))
+
+
+@lru_cache(maxsize=12)
+def building(floors: int) -> Image.Image:
+    fh, w = 15, 50
+    h = floors * fh + 6
+    c = np.zeros((h + 4, w + 4, 4), np.uint8)
+    for f in range(floors):
+        y0 = h - (f + 1) * fh + 2
+        c[y0:y0 + fh, 2:w + 2] = (84, 76, 128, 255)
+        c[y0, 2:w + 2] = (120, 112, 170, 255)
+        for wx in (7, 19, 31, 41):
+            c[y0 + 4:y0 + 10, wx:wx + 6] = (255, 214, 110, 255) if (f + wx) % 3 else (40, 36, 72, 255)
+    return _img(_outline(c))
