@@ -212,3 +212,6 @@
 {"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "added", "by": "idea-scout", "note": "المالك اختارها: ابي حق كسوة الكعبه (٢ ديسمبر)"}
 {"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٣ سطر بدون تشكيل وبدون قاف"}
 {"at": "2026-12-02T09:10:55+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد ٤ تعديلات (حرير +٨٠٠، ٢٠٠ حرفي وإداري، حوالي ٦٢٢هـ، مصادر رسمية). الحساسية PASS بعد تعديل الخاتمة وتلاشي هادئ للألوان"}
+{"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٤ مشهد بكسل، مكعب بسيط بدون ناس ولا كتابة، تلاشي هادئ للألوان"}
+{"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "render", "by": "studio", "note": "رندر محلي 4K 60 إطار + صوت جسار (voice run 46848419109)"}
+{"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٥٨ ثانية"}

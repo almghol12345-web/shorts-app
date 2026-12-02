@@ -371,38 +371,39 @@ KISWA = {
 GOLD = [(120, 84, 24), (170, 124, 36), (214, 168, 64), (246, 210, 112)]
 
 
-def _cloth(scheme: str, x: int, size: int):
+def _cloth(scheme: str, x: int, size: float):
     if scheme == "stripes":
-        return KISWA["white"] if (x // max(2, 3 * size)) % 2 else KISWA["red"]
+        return KISWA["white"] if (x // max(2, int(3 * size))) % 2 else KISWA["red"]
     return KISWA.get(scheme, KISWA["black"])
 
 
 @lru_cache(maxsize=24)
-def kaaba(scheme: str = "black", size: int = 1, door: bool = True) -> Image.Image:
+def kaaba(scheme: str = "black", size: float = 1, door: bool = True) -> Image.Image:
     """A plain cube standing for the Kaaba: front face, a darker side, a thin top, a marble
     base. 'black' carries the gold band and the gold door; 'stripes' is the striped Yemeni
     cloth (white and red); other schemes are one plain colour. No writing, no people."""
-    fw, fh, sw, th = 70 * size, 76 * size, 26 * size, 9 * size
-    w, h = fw + sw + 6, fh + th + 10 * size
+    fw, fh, sw, th = int(70 * size), int(76 * size), int(26 * size), max(3, int(9 * size))
+    w, h = fw + sw + 6, fh + th + int(10 * size) + 4
     c = np.zeros((h, w, 4), np.uint8)
     x0, y0 = 2, th + 2
+    size = max(size, 0.34)
     for x in range(fw):                                                # front face, soft folds
         ramp = _cloth(scheme, x, size)
-        k = 3 if x < 3 * size else (1 if x % (9 * size) == 0 else 2)
+        k = 3 if x < 3 * size else (1 if x % max(3, int(9 * size)) == 0 else 2)
         c[y0:y0 + fh, x0 + x] = (*ramp[k], 255)
     for x in range(sw):                                                # side face, darker
         ramp = _cloth(scheme, x, size)
         lift = int(x * th / sw)
-        c[y0 - lift:y0 + fh - lift, x0 + fw + x] = (*ramp[1 if x % (8 * size) == 0 else 0], 255)
+        c[y0 - lift:y0 + fh - lift, x0 + fw + x] = (*ramp[1 if x % max(3, int(8 * size)) == 0 else 0], 255)
     for y in range(th):                                                # top face
         shift = int((th - y) * sw / th)
         ramp = _cloth(scheme if scheme != "stripes" else "white", 0, size)
         c[y0 - th + y, x0 + shift:x0 + fw + shift] = (*ramp[3], 255)
     if scheme == "black":                                              # the gold band and the door
-        by, bh = y0 + int(fh * 0.24), max(5, 6 * size)
+        by, bh = y0 + int(fh * 0.24), max(2, int(6 * size))
         for y in range(by, by + bh):
             for x in range(fw):
-                pat = (x + (y - by) * 2) % (8 * size) < 4 * size
+                pat = (x + (y - by) * 2) % max(2, int(8 * size)) < max(1, int(4 * size))
                 c[y, x0 + x] = (*GOLD[2 if pat else 1], 255)
             for x in range(sw):
                 c[y - int(x * th / sw), x0 + fw + x] = (*GOLD[1 if (x // 3) % 2 else 0], 255)
@@ -416,7 +417,7 @@ def kaaba(scheme: str = "black", size: int = 1, door: bool = True) -> Image.Imag
                     edge = x in (dx0, dx1 - 1) or y in (dy0, dy1 - 1)
                     c[y, x] = (*(GOLD[0] if edge else GOLD[2 if (x + y) % 4 else 3]), 255)
     base = y0 + fh                                                     # marble base
-    for y in range(base, base + 4 * size):
+    for y in range(base, base + max(2, int(4 * size))):
         col = (196, 196, 206) if y == base else (160, 160, 172)
         c[y, x0:x0 + fw + sw] = (*col, 255)
     return _img(_outline(c))
@@ -425,15 +426,17 @@ def kaaba(scheme: str = "black", size: int = 1, door: bool = True) -> Image.Imag
 @lru_cache(maxsize=24)
 def banner(phase: int) -> Image.Image:
     """A black banner on a pole, waving (phase 0..11)."""
-    w, h = 64, 70
+    w, h = 104, 130
     c = np.zeros((h, w, 4), np.uint8)
-    c[2:h - 2, 3:6] = (150, 120, 70, 255)                              # pole
-    c[0:4, 2:7] = (*GOLD[3], 255)
-    for x in range(44):
-        dy = int(round(3 * math.sin(x / 7 + phase * math.pi / 6) * (x / 44)))
-        for y in range(28):
-            shade = 1 if math.sin(x / 7 + phase * math.pi / 6) > 0 else 0
-            c[6 + y + dy, 6 + x] = (*KISWA["black"][shade + (1 if y < 3 else 0)], 255)
+    c[4:h - 2, 4:9] = (150, 120, 70, 255)                              # pole
+    c[4:h - 2, 4:5] = (196, 164, 104, 255)
+    c[0:6, 2:11] = (*GOLD[3], 255)
+    for x in range(78):
+        wave = math.sin(x / 10 + phase * math.pi / 6)
+        dy = int(round(5 * wave * (x / 78)))
+        for y in range(50):
+            shade = 1 if wave > 0 else 0
+            c[10 + y + dy, 9 + x] = (*KISWA["black"][shade + (1 if y < 4 else 0)], 255)
     return _img(_outline(c))
 
 
@@ -472,15 +475,14 @@ def worker() -> Image.Image:
     return _img(_outline(c))
 
 
-@lru_cache(maxsize=12)
-def building(floors: int) -> Image.Image:
-    fh, w = 15, 50
+@lru_cache(maxsize=24)
+def building(floors: int, fh: int = 15, w: int = 50) -> Image.Image:
     h = floors * fh + 6
     c = np.zeros((h + 4, w + 4, 4), np.uint8)
     for f in range(floors):
         y0 = h - (f + 1) * fh + 2
         c[y0:y0 + fh, 2:w + 2] = (84, 76, 128, 255)
         c[y0, 2:w + 2] = (120, 112, 170, 255)
-        for wx in (7, 19, 31, 41):
-            c[y0 + 4:y0 + 10, wx:wx + 6] = (255, 214, 110, 255) if (f + wx) % 3 else (40, 36, 72, 255)
+        for k, wx in enumerate(range(7, w - 4, 12)):
+            c[y0 + fh // 4:y0 + fh // 4 + max(4, fh // 2), wx:wx + 6] = (255, 214, 110, 255) if (f + k) % 3 else (40, 36, 72, 255)
     return _img(_outline(c))

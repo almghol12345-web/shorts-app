@@ -235,3 +235,44 @@ def render(shots: list[Shot], out: Path, audio: Path | None = None) -> Path:
     if proc.wait() != 0:
         raise RuntimeError("pixel render failed")
     return out
+
+
+# ------------------------------------------------------------- one script, one beat a line ----
+def build_shots(headers: list, spans: list[float], beats: list, zooms: list, focus=(GW / 2, GH / 2)) -> list:
+    """beats[i] = (draw(img, t, span) -> actors, labels(layer, t, at, span) or None, mosaic_in)."""
+    shots = []
+    for i, span in enumerate(spans):
+        draw, labels, mos = beats[min(i, len(beats) - 1)]
+        h1, h2 = headers[i]
+        extra = {"overlay": (lambda a, b: lambda layer, t: header(layer, a, b, reveal=t / 0.4))(h1, h2)}
+        if labels:
+            extra["labels"] = (lambda f, sp: lambda layer, t, at: f(layer, t, at, sp))(labels, span)
+        shots.append(Shot(span, (lambda f, sp: lambda img, t, light: f(img, t, sp))(draw, span),
+                          zoom=zooms[min(i, len(zooms) - 1)], focus=focus, mosaic_in=mos and i > 0, extra=extra))
+    return shots
+
+
+def spans_for(entry: dict, audio: Path | None) -> list[float]:
+    """Seconds each line is on screen: from the voice's pauses (or 3 s a line without voice)."""
+    n = len(entry["lines"]) + (1 if entry.get("question") else 0)
+    if audio is None:
+        return [3.0] * n
+    from .darijat import flow_spans
+    from .spoken import bare_for_voice, speakable
+    lines = [bare_for_voice(speakable(l)) for l in entry["lines"] + ([entry["question"]] if entry.get("question") else [])]
+    cuts = flow_spans(lines, audio)
+    starts = [0.0] + [a for a, _ in cuts[1:]]
+    ends = starts[1:] + [cuts[-1][1] + 1.0]
+    return [b - a for a, b in zip(starts, ends)]
+
+
+def make(topic: str, beats: list, zooms: list, out: Path, audio: Path | None = None, focus=(GW / 2, GH / 2)) -> Path:
+    import json
+    root = Path(__file__).resolve().parent.parent
+    entry = next(e for e in json.loads((root / "data" / "requests.json").read_text(encoding="utf-8"))
+                 if e["topic"] == topic)
+    headers = entry["headers"] + ([entry["question_header"]] if entry.get("question") else [])
+    spans = spans_for(entry, audio)
+    render(build_shots(headers, spans, beats, zooms, focus), out, audio=audio)
+    print(f"[pixel] wrote {out} {sum(spans):.1f}s")
+    return out
