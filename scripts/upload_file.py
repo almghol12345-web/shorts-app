@@ -32,12 +32,26 @@ def main() -> None:
         raise SystemExit("[upload] the quality gate blocked this video")
     if not cfg.can_upload:
         raise SystemExit("[upload] YouTube credentials are not configured")
-    from shorts.upload import EDUCATION, upload_plain
-    tags = entry.get("tags", [])
-    hashtags = " ".join("#" + t for t in tags[:4]) + " #shorts"
-    description = entry.get("description", "").strip() + "\n\n" + hashtags
+    from shorts import seo
+    from shorts.upload import EDUCATION, _client, upload_plain
+    # the same title and description shape as every video that did well (🤯 #topic #shorts in
+    # the title, a short description, ONE source link): the dates Short went out with a bare
+    # title and four links and the Shorts feed barely showed it (2 views from the feed)
+    import re
+    links = re.findall(r"https?://\S+", entry.get("description", ""))
+    try:
+        trending = seo.trending_hashtags(_client(cfg))
+    except Exception as exc:
+        print(f"[seo] trending hashtags skipped ({str(exc)[:120]})")
+        trending = []
+    title, description, tags = seo.build(entry["title"], plain(entry["lines"][0]), entry.get("tags", []), trending,
+                                         kind="news", source=links[0] if links else "",
+                                         question=plain(entry.get("question", "")))
+    description = description.replace(seo.AI_NOTE, "الرسومات مرسومة للتوضيح. المعلومة مأخوذة من مصادر موثوقة.")
+    print(f"[upload] title: {title}")
+    print(f"[upload] description:\n{description}")
     question = plain(entry.get("question", "")).strip()
-    video_id = upload_plain(cfg, entry["title"], description, [t.replace("_", " ") for t in tags], video,
+    video_id = upload_plain(cfg, title, description, tags, video,
                             comment=(question + " 👇") if question else "", category=EDUCATION)
     print(f"[upload] https://youtube.com/shorts/{video_id}")
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
