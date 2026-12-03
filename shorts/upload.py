@@ -121,17 +121,21 @@ def upload_long(cfg: Config, title: str, description: str, tags: list[str], vide
 
 
 def upload_plain(cfg: Config, title: str, description: str, tags: list[str], video: Path,
-                 comment: str = "", category: str = "24") -> str:
-    """A finished Short with a ready-made title, description and first comment (the quizzes)."""
+                 comment: str = "", category: str = "24", publish_at: str = "") -> str:
+    """A finished Short with a ready-made title, description and first comment (the quizzes).
+    publish_at (RFC 3339, e.g. 2026-12-04T17:00:00Z): uploaded private, YouTube makes it public
+    at that time (the audience's busy evening hours)."""
     from googleapiclient.http import MediaFileUpload
 
     yt = _client(cfg)
+    status = {"privacyStatus": cfg.privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
+    if publish_at:
+        status.update(privacyStatus="private", publishAt=publish_at)
     body = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
                     "categoryId": category, "defaultLanguage": cfg.language,
                     "defaultAudioLanguage": cfg.language},
-        "status": {"privacyStatus": cfg.privacy, "selfDeclaredMadeForKids": False,
-                   "containsSyntheticMedia": False},
+        "status": status,
     }
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     request = yt.videos().insert(part="snippet,status", body=body, media_body=media)

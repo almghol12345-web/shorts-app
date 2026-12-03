@@ -51,8 +51,19 @@ def main() -> None:
     print(f"[upload] title: {title}")
     print(f"[upload] description:\n{description}")
     question = plain(entry.get("question", "")).strip()
+    import os
+    publish_at = os.environ.get("PUBLISH_AT", "").strip()
     video_id = upload_plain(cfg, title, description, tags, video,
-                            comment=(question + " 👇") if question else "", category=EDUCATION)
+                            comment=(question + " 👇") if question else "", category=EDUCATION,
+                            publish_at=publish_at)
+    if publish_at:
+        print(f"[upload] goes public at {publish_at}")
+    old = os.environ.get("REPLACE_ID", "").strip()
+    if old:                      # the owner asked for a fixed re-upload: the old copy goes private
+        yt = _client(cfg)
+        yt.videos().update(part="status", body={"id": old, "status": {
+            "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+        print(f"[upload] old copy {old} is now private")
     print(f"[upload] https://youtube.com/shorts/{video_id}")
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
     history.record(cfg.history_file, topic, entry["title"], video_id, journal=cfg.output_dir / "published.jsonl")

@@ -14,6 +14,12 @@ on:
       privacy:
         description: "public / unlisted / private"
         default: "public"
+      publish_at:
+        description: "Optional time it goes public (RFC 3339 UTC, e.g. 2026-12-04T17:00:00Z)"
+        default: ""
+      replace:
+        description: "Optional id of an old copy to make private after this upload"
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +51,8 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           SHORTS_PRIVACY: ${{ inputs.privacy }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          REPLACE_ID: ${{ inputs.replace }}
         run: python scripts/upload_file.py "${{ inputs.topic }}" /tmp/approved.mp4
       - name: Save published-topics history
         if: always()

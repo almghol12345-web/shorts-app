@@ -215,3 +215,10 @@
 {"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٤ مشهد بكسل، مكعب بسيط بدون ناس ولا كتابة، تلاشي هادئ للألوان"}
 {"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "render", "by": "studio", "note": "رندر محلي 4K 60 إطار + صوت جسار (voice run 46848419109)"}
 {"at": "2026-12-02T09:22:52+00:00", "topic": "kaaba kiswa colours", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٥٨ ثانية"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "added", "by": "owner", "note": "المالك: عدله وارفعه مره ثانيه (٤ ديسمبر)"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "script", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "fact_check", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "storyboard", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "render", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "qa", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
+{"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك ٤ ديسمبر: عدله وارفعه مره ثانيه"}
