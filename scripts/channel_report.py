@@ -40,6 +40,21 @@ def main() -> None:
                 "comments": int(st.get("commentCount", 0)),
             }, ensure_ascii=False))
 
+    # health of the newest uploads: anything that keeps a Short out of the feed shows here
+    newest = [r["id"] for r in sorted(rows, key=lambda r: r["published"], reverse=True)[:3]]
+    try:
+        for v in yt.videos().list(part="status,contentDetails,processingDetails,snippet",
+                                  id=",".join(newest)).execute()["items"]:
+            print("STATUS", json.dumps({"id": v["id"], "status": v.get("status"),
+                                        "definition": v["contentDetails"].get("definition"),
+                                        "region": v["contentDetails"].get("regionRestriction"),
+                                        "rating": v["contentDetails"].get("contentRating"),
+                                        "processing": v.get("processingDetails", {}).get("processingStatus"),
+                                        "lang": v["snippet"].get("defaultAudioLanguage"),
+                                        "category": v["snippet"].get("categoryId")}, ensure_ascii=False))
+    except Exception as exc:
+        print("STATUS unavailable:", str(exc)[:200])
+
     # the newest uploads again at the very end, so a short tail of the log is enough
     for r in sorted(rows, key=lambda r: r["published"], reverse=True)[:12][::-1]:
         print("RECENT", json.dumps(r, ensure_ascii=False))
