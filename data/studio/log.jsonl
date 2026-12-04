@@ -228,3 +228,4 @@
 {"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٣ مشهد بكسل: بيت شعر ونار، ٤٠ يوم، بيت نجدي، نجوم الفجر، الكشاف، الليل والنهار، فروة ودلة"}
 {"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "render", "by": "studio", "note": "رندر 1080 و30 إطار + صوت جسار (voice run 47416319626)"}
 {"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٥٥ ثانية"}
+{"at": "2026-12-04T21:25:00+00:00", "topic": "kaaba kiswa colours", "event": "rework", "stage": "idea", "by": "owner", "note": "المالك ٥ ديسمبر: الكسوه ما عجبني", "blocked": false}
