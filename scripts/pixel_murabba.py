@@ -307,17 +307,17 @@ def b_sun(img, t, span):
 
 def _beam(img, tip, angle_deg, k_bright):
     """Light from the lens to the ground: straight down = a small bright spot; tilted = a long,
-    dim one (same light, bigger area)."""
+    dim one (the same light spread over a bigger area)."""
     lx, ly = tip
     a = math.radians(angle_deg)
-    gx = lx + math.tan(a) * (GROUND - 40 - ly)
-    half = 12 + 40 * (1 - math.cos(a)) / (1 - math.cos(math.radians(60)))
+    gy = GROUND - 40
+    gx = lx + math.tan(a) * (gy - ly)
+    half = 12 + 70 * (1 / math.cos(a) - 1)
     over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     g = ImageDraw.Draw(over)
-    alpha = int(150 * k_bright)
-    g.polygon([(lx - 5, ly), (lx + 5, ly), (gx + half, GROUND - 40), (gx - half, GROUND - 40)],
-              fill=(255, 236, 140, alpha // 3))
-    g.ellipse((gx - half, GROUND - 46, gx + half, GROUND - 34), fill=(255, 240, 150, alpha))
+    alpha = int(170 * k_bright)
+    g.polygon([(lx - 5, ly), (lx + 5, ly), (gx + half, gy), (gx - half, gy)], fill=(255, 236, 140, alpha // 3))
+    g.ellipse((gx - half, gy - 6, gx + half, gy + 6), fill=(255, 240, 150, alpha))
     img.paste(over, (0, 0), over)
 
 
@@ -328,20 +328,24 @@ def _night_ground(img, t):
     d.line((0, GROUND - 40, W, GROUND - 40), fill=(150, 116, 96))
 
 
+def _torch(cx, cy, ang):
+    a = math.radians(ang)
+    return (cx + 31 * math.sin(a), cy + 31 * math.cos(a))
+
+
 def b_torch_down(img, t, span):
     _night_ground(img, t)
-    _beam(img, (CX, 200), 0, 1.0)
-    return [(flashlight_at(180), CX, 166)]
+    _beam(img, _torch(CX, 166, 0), 0, 1.0)
+    return [(flashlight_at(0), CX, 166)]
 
 
 def b_torch_tilt(img, t, span):
     _night_ground(img, t)
     k = P.ease(t / 1.2)
-    ang = 60 * k
-    tipx = CX - 34 * math.sin(math.radians(ang))
-    tipy = 200 - 34 * (1 - math.cos(math.radians(ang)))
-    _beam(img, (tipx, tipy), ang, 1.0 - 0.55 * k)
-    return [(flashlight_at(int(round(180 - ang))), CX - 34 * math.sin(math.radians(ang)) / 2 - 8 * k, 166 + 4 * k)]
+    ang = 45 * k
+    cx = CX - (CX - 48) * k
+    _beam(img, _torch(cx, 166, ang), ang, 1.0 - 0.55 * k)
+    return [(flashlight_at(int(round(ang))), cx, 166)]
 
 
 def b_night(img, t, span):

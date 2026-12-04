@@ -222,3 +222,9 @@
 {"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "render", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
 {"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "qa", "by": "studio", "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100"}
 {"at": "2026-12-03T22:36:16+00:00", "topic": "dates never spoil v2", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك ٤ ديسمبر: عدله وارفعه مره ثانيه"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "added", "by": "idea-scout", "note": "ترند: المربعانية تبدأ ٧ ديسمبر. المالك قال ورني اشوف (٤ ديسمبر)"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٢ سطر بدون تشكيل وبدون قاف"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد ٤ تعديلات (حساب الأنواء، حساب سهيل ٣٠٠ سنة، أنواء مو نجوم، الموعد تقريبي)"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٣ مشهد بكسل: بيت شعر ونار، ٤٠ يوم، بيت نجدي، نجوم الفجر، الكشاف، الليل والنهار، فروة ودلة"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "render", "by": "studio", "note": "رندر 1080 و30 إطار + صوت جسار (voice run 47416319626)"}
+{"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٥٥ ثانية"}
