@@ -880,10 +880,10 @@
   }
  },
  "murabbaniyah winter": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-04T20:15:34+00:00",
+  "updated": "2026-12-04T21:27:04+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -914,6 +914,11 @@
     "by": "quality-gate",
     "note": "qa 100/100، ٥٥ ثانية",
     "at": "2026-12-04T20:15:34+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٥ ديسمبر: جدوله اليوم",
+    "at": "2026-12-04T21:27:04+00:00"
    }
   }
  }
