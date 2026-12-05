@@ -220,6 +220,8 @@ def b_acuity(img, t, span):
     k = P.ease((t - 0.3) / 1.2)
     for x, val, col in ((90, 1, (236, 236, 244)), (180, 2, P.PINK)):
         h = int(90 * val * k)
+        if h < 4:
+            continue
         d.rectangle((x - 22, 330 - h, x + 22, 330), fill=INK)
         d.rectangle((x - 20, 332 - h, x + 20, 330), fill=col)
     return []
@@ -230,8 +232,8 @@ def l_acuity(layer, t, at, span):
     P.label(layer, at(90, 352), "إحنا", 14, (30, 30, 50), shade=False)
     P.label(layer, at(180, 352), "الصقر", 14, (30, 30, 50), shade=False)
     if k > 0.6:
-        P.label(layer, at(90, 330 - 90 * k - 18), "×١", 18, (250, 250, 255))
-        P.label(layer, at(180, 330 - 180 * k - 18), "×٢", 22)
+        P.label(layer, at(90, 330 - 90 * k - 18), "مرة", 16, (250, 250, 255))
+        P.label(layer, at(180, 330 - 180 * k - 18), "مرتين", 20)
 
 
 def b_question(img, t, span):
@@ -257,7 +259,8 @@ def b_eye_falcon(img, t, span):
 def l_eye(name):
     def f(layer, t, at, span):
         P.label(layer, at(CX, 345), name, 20, (246, 246, 255))
-        P.label(layer, at(CX, 160), "← خلف العين.. وقدّام →", 11, (200, 196, 230), shade=False)
+        P.label(layer, at(70, 166), "خلف العين", 11, (200, 196, 230), shade=False)
+        P.label(layer, at(206, 166), "قدّام", 11, (200, 196, 230), shade=False)
     return f
 
 
@@ -330,7 +333,7 @@ def b_speed(img, t, span):
 
 def l_speed(layer, t, at, span):
     v = int(round(320 * P.ease((t - 0.2) / 1.4)))
-    P.label(layer, at(CX, 380), f"{arabic_amount(v)} كم/ساعة", 28)
+    P.label(layer, at(CX, 380), f"{arabic_amount(v)} كم بالساعة", 24)
 
 
 def b_car(img, t, span):
@@ -342,6 +345,8 @@ def b_car(img, t, span):
     k = P.ease((t - 0.3) / 1.2)
     for y, val, col in ((150, 120, (236, 236, 244)), (200, 320, P.PINK)):
         w = int(200 * val / 320 * k)
+        if w < 4:
+            continue
         d.rectangle((30, y - 12, 30 + w, y + 12), fill=INK)
         d.rectangle((31, y - 11, 29 + w, y + 11), fill=col)
     return [(car(), 80 + 20 * math.sin(t), 352), (falcon_dive().rotate(90, expand=True, resample=Image.NEAREST), 200 + 30 * math.sin(t * 2), 280)]
@@ -350,8 +355,8 @@ def b_car(img, t, span):
 def l_car(layer, t, at, span):
     k = P.ease((t - 0.3) / 1.2)
     if k > 0.5:
-        P.label(layer, at(245, 150), "١٢٠", 14, (250, 250, 255))
-        P.label(layer, at(245, 200), "٣٢٠", 16)
+        P.label(layer, at(30 + 200 * 120 / 320 + 22, 150), "١٢٠", 14, (250, 250, 255))
+        P.label(layer, at(120, 200), "٣٢٠", 16, (60, 20, 50), shade=False)
 
 
 def b_close(img, t, span):

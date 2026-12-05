@@ -230,3 +230,9 @@
 {"at": "2026-12-04T20:15:34+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٥٥ ثانية"}
 {"at": "2026-12-04T21:25:00+00:00", "topic": "kaaba kiswa colours", "event": "rework", "stage": "idea", "by": "owner", "note": "المالك ٥ ديسمبر: الكسوه ما عجبني", "blocked": false}
 {"at": "2026-12-04T21:27:04+00:00", "topic": "murabbaniyah winter", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك ٥ ديسمبر: جدوله اليوم"}
+{"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "added", "by": "idea-scout", "note": "المالك قال ورني (٥ ديسمبر)"}
+{"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٢ سطر بدون تشكيل وبدون قاف، الشاهين بدل الصقر بالكلام"}
+{"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد ٣ تعديلات (الجوارح بعضها مرتين، مسار منحني، حوالي ٣٢٠)"}
+{"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٣ مشهد بكسل"}
+{"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "advance", "stage": "render", "by": "studio", "note": "1080 و30 إطار + صوت جسار (voice run 47557699591)"}
+{"at": "2026-12-05T19:09:33+00:00", "topic": "falcon eyes", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٤٩ ثانية"}
