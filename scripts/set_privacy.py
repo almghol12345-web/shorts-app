@@ -1,7 +1,8 @@
 """Change channel videos' privacy: python scripts/set_privacy.py <ids comma-separated> <public|unlisted|private> [publish_at].
 
 With publish_at (RFC 3339 UTC) the video stays private and goes public at that time (a new schedule).
-Private without publish_at cancels any schedule."""
+Private without publish_at cancels any schedule (YouTube keeps publishAt on a plain private update,
+so the video passes through unlisted for a moment to clear it)."""
 import sys
 from pathlib import Path
 
@@ -20,6 +21,9 @@ def main() -> None:
         if publish_at:
             body["publishAt"] = publish_at
         try:
+            if status == "private" and not publish_at:            # clear an old schedule first
+                yt.videos().update(part="status", body={"id": video_id, "status": {
+                    "privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}).execute()
             got = yt.videos().update(part="status", body={"id": video_id, "status": body}).execute()
             when = got.get("status", {}).get("publishAt", "")
             print(f"{video_id} is now {got['status']['privacyStatus']}"

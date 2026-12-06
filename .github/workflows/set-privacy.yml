@@ -10,7 +10,7 @@ on:
         description: "public / unlisted / private"
         default: "public"
       publish_at:
-        description: "Optional new go-public time (RFC 3339 UTC); empty with private cancels a schedule"
+        description: "Optional new go-public time (RFC 3339 UTC); private with this empty cancels any schedule"
         default: ""
 
 jobs:
