@@ -240,3 +240,6 @@
 {"at": "2026-12-06T12:50:43+00:00", "topic": "riyadh season per second", "event": "added", "by": "idea-scout", "note": "ترند: موسم الرياض ١.٢ مليون زائر بإجازة الخريف (٣٠ نوفمبر). المالك: موسم الرياض ورني"}
 {"at": "2026-12-06T12:50:43+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "script", "by": "script-writer", "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة"}
 {"at": "2026-12-06T12:54:10+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد تعديل: أكثر من بالسطر الأول، بالمعدل بالسطر ٩، ساعات الفتح بالسطر ١٠. المصدر سبق 47mo1zy و9lewsyu"}
+{"at": "2026-12-06T13:03:18+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٢ مشهد بكسل، مشهد لكل سطر (scripts/pixel_riyadh.py)"}
+{"at": "2026-12-06T13:03:18+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "render", "by": "visual-director", "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47651857678)"}
+{"at": "2026-12-06T13:03:18+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100، بدون أخطاء. ٤٥ ثانية"}
