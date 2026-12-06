@@ -923,10 +923,10 @@
   }
  },
  "falcon eyes": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-05T19:09:33+00:00",
+  "updated": "2026-12-06T12:40:26+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -957,6 +957,11 @@
     "by": "quality-gate",
     "note": "qa 100/100، ٤٩ ثانية",
     "at": "2026-12-05T19:09:33+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٦ ديسمبر: جدوله اليوم",
+    "at": "2026-12-06T12:40:26+00:00"
    }
   }
  }
