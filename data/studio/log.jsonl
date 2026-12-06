@@ -258,3 +258,4 @@
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "render", "by": "visual-director", "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47667645698)"}
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100 بدون أخطاء، ٥٢ ثانية"}
 {"at": "2026-12-06T15:39:04+00:00", "topic": "jeddah tower", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)"}
+{"at": "2026-12-06T15:57:39+00:00", "topic": "falcon eyes", "event": "rework", "stage": "idea", "by": "owner", "note": "انحذف من القناة بطلب المالك (٦ ديسمبر): ما عجبه. لا ينرفع مرة ثانية.", "blocked": false}
