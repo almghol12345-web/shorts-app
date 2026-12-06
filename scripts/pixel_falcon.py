@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 from shorts import pixel as P  # noqa: E402
 from shorts import pixel_art as A  # noqa: E402
 from shorts.cards import arabic_amount  # noqa: E402
+from shorts import falcon_art as F  # noqa: E402
 
 INK = A.INK
 W, H = P.GW, P.GH
@@ -202,15 +203,28 @@ def dashed(d, a, b, colour, dash=6, gap=4, progress=1.0):
 
 
 # ---------------------------------------------------------------- beats -----------------
+def _cone(img, origin, target, half, colour=(255, 236, 140), alpha=110):
+    """A sight beam from the eye to a point (soft, so it reads as 'looking')."""
+    over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    g = ImageDraw.Draw(over)
+    (ox, oy), (tx, ty) = origin, target
+    dx, dy = tx - ox, ty - oy
+    L = math.hypot(dx, dy) or 1
+    nx, ny = -dy / L, dx / L
+    g.polygon([(ox, oy), (tx + nx * half, ty + ny * half), (tx - nx * half, ty - ny * half)], fill=(*colour, alpha))
+    img.paste(over, (0, 0), over)
+
+
 def b_hook(img, t, span):
     day_sky(img)
     desert_ground(img)
-    A.paste(img, houbara(1), 200, GROUND - 6)
-    fx = 40 + 70 * (t / max(span, 1))
+    A.paste(img, houbara(2), 205, GROUND - 14)
+    fx = 50 + 60 * (t / max(span, 1))
+    fy = 150 + 5 * math.sin(t * 2.5)
     k = P.ease((t - span * 0.4) / 0.8)
     if k > 0:
-        dashed(ImageDraw.Draw(img), (fx, 150), (200, GROUND - 10), P.PINK, progress=k)
-    return [(falcon_fly(int(t * 8) % 4), fx, 140 + 4 * math.sin(t * 3))]
+        dashed(ImageDraw.Draw(img), (fx, fy + 6), (205, GROUND - 26), P.PINK, progress=k)
+    return [(F.glide(2), fx, fy)]
 
 
 def b_acuity(img, t, span):
@@ -218,49 +232,56 @@ def b_acuity(img, t, span):
     desert_ground(img)
     d = ImageDraw.Draw(img)
     k = P.ease((t - 0.3) / 1.2)
-    for x, val, col in ((90, 1, (236, 236, 244)), (180, 2, P.PINK)):
-        h = int(90 * val * k)
+    for x, val, col in ((80, 1, (236, 236, 244)), (190, 2, P.PINK)):
+        h = int(80 * val * k)
         if h < 4:
             continue
-        d.rectangle((x - 22, 330 - h, x + 22, 330), fill=INK)
-        d.rectangle((x - 20, 332 - h, x + 20, 330), fill=col)
-    return []
+        d.rectangle((x - 24, 370 - h, x + 24, 370), fill=INK)
+        d.rectangle((x - 22, 372 - h, x + 22, 370), fill=col)
+    A.paste(img, F.human_eye(2), 80, 392 - 18)
+    return [(F.head(2), 190, 392 - 6)]
 
 
 def l_acuity(layer, t, at, span):
     k = P.ease((t - 0.3) / 1.2)
-    P.label(layer, at(90, 352), "إحنا", 14, (30, 30, 50), shade=False)
-    P.label(layer, at(180, 352), "الصقر", 14, (30, 30, 50), shade=False)
     if k > 0.6:
-        P.label(layer, at(90, 330 - 90 * k - 18), "مرة", 16, (250, 250, 255))
-        P.label(layer, at(180, 330 - 180 * k - 18), "مرتين", 20)
+        P.label(layer, at(80, 370 - 80 * k - 16), "مرة", 16, (250, 250, 255))
+        P.label(layer, at(190, 370 - 160 * k - 16), "مرتين", 20)
 
 
 def b_question(img, t, span):
-    A.night(img, t, bottom=300)
+    sunset(img)
     desert_ground(img)
-    return [(falcon_perched(), 200, GROUND - 44)]
+    return [(F.perched(3), 180, GROUND - 70)]
 
 
 def l_question(layer, t, at, span):
-    P.label(layer, at(90, 220), "؟", 80 + 3 * math.sin(t * 5))
+    P.label(layer, at(60, 200), "؟", 80 + 3 * math.sin(t * 5))
 
 
 def b_eye_human(img, t, span):
     A.night(img, t, bottom=420)
-    return [(eye_section("human"), CX, 250)]
+    k = P.ease((t - 0.2) / 0.8)
+    if k > 0:
+        _cone(img, (CX, 300), (CX, 300 - 170 * k), 14)
+    A.paste(img, F.human_eye(6), CX, 330)
+    return []
 
 
 def b_eye_falcon(img, t, span):
     A.night(img, t, bottom=420)
-    return [(eye_section("falcon"), CX, 250)]
+    k = P.ease((t - 0.2) / 0.8)
+    eye = (64, 236)                                       # the eye in the big head below
+    if k > 0:
+        _cone(img, eye, (eye[0] - 60 * k, eye[1] - 150 * k), 16)                  # forward
+        _cone(img, eye, (eye[0] + 150 * k, eye[1] - 90 * k), 16, (255, 150, 210))  # to the side
+    A.paste(img, F.head(5), CX + 2, 250)
+    return []
 
 
 def l_eye(name):
     def f(layer, t, at, span):
-        P.label(layer, at(CX, 345), name, 20, (246, 246, 255))
-        P.label(layer, at(70, 166), "خلف العين", 11, (200, 196, 230), shade=False)
-        P.label(layer, at(206, 166), "قدّام", 11, (200, 196, 230), shade=False)
+        P.label(layer, at(CX, 418), name, 18, (246, 246, 255))
     return f
 
 
@@ -268,17 +289,18 @@ def b_binoculars(img, t, span):
     A.night(img, t, bottom=420)
     d = ImageDraw.Draw(img)
     k = P.ease((t - 0.4) / 1.2)
-    d.ellipse((150, 200, 250, 300), fill=INK)                                   # magnifying circle
-    d.ellipse((152, 202, 248, 298), fill=(214, 172, 112))
-    actors = [(binoculars(), 70, 250), (houbara(1 if k < 0.33 else 2 if k < 0.66 else 3), 200, 250)]
-    return actors
+    d.ellipse((140, 170, 250, 280), fill=INK)                                   # magnified view
+    d.ellipse((142, 172, 248, 278), fill=(214, 172, 112))
+    A.paste(img, F.head(3), 80, 330)
+    return [(binoculars(), 70, 220), (houbara(1 if k < 0.33 else 2 if k < 0.66 else 3), 195, 225)]
 
 
 def b_head_turn(img, t, span):
     day_sky(img)
     desert_ground(img)
-    side = int(t * 1.6) % 2 == 1
-    return [(falcon_perched(False, side), CX, GROUND - 46)]
+    side = int(t * 1.4) % 2 == 1
+    A.paste(img, houbara(2), 236 if side else 30, GROUND - 14)
+    return [(F.perched(3, flip=side), CX, GROUND - 70)]
 
 
 SPIRAL_TOP, SPIRAL_BOTTOM = (CX, 110), (CX, GROUND - 14)
@@ -287,53 +309,53 @@ SPIRAL_TOP, SPIRAL_BOTTOM = (CX, 110), (CX, GROUND - 14)
 def _spiral(p):
     y = SPIRAL_TOP[1] + (SPIRAL_BOTTOM[1] - SPIRAL_TOP[1]) * p
     r = 70 * (1 - p) + 6
-    a = p * math.pi * 5
+    a = p * math.pi * 3
     return CX + r * math.cos(a), y + r * 0.25 * math.sin(a)
 
 
 def b_straight(img, t, span):
     day_sky(img)
     desert_ground(img)
-    A.paste(img, houbara(1), CX, GROUND - 6)
+    A.paste(img, houbara(2), CX, GROUND - 14)
     d = ImageDraw.Draw(img)
-    dashed(d, (CX, 110), (CX, GROUND - 20), (250, 250, 255), progress=P.ease(t / 1.0))
+    dashed(d, (CX, 140), (CX, GROUND - 32), (250, 250, 255), progress=P.ease(t / 1.0))
     k = P.ease((t - span * 0.6) / 0.25)
     if k > 0:
         L = int(30 * k)
         for o in range(-4, 5):
             col = (150, 20, 40) if abs(o) > 2 else (240, 56, 76)
-            d.line((CX - L + o, 250 - L, CX + L + o, 250 + L), fill=col)
-            d.line((CX + L + o, 250 - L, CX - L + o, 250 + L), fill=col)
-    return [(falcon_dive(), CX, 90)]
+            d.line((CX - L + o, 260 - L, CX + L + o, 260 + L), fill=col)
+            d.line((CX + L + o, 260 - L, CX - L + o, 260 + L), fill=col)
+    return [(F.stoop(2), CX, 100)]
 
 
 def b_spiral(img, t, span):
     day_sky(img)
     desert_ground(img)
-    A.paste(img, houbara(1), CX, GROUND - 6)
+    A.paste(img, houbara(2), CX, GROUND - 14)
     p = min(1.0, t / max(span - 0.3, 0.8))
     d = ImageDraw.Draw(img)
     pts = [_spiral(q / 100 * p) for q in range(101)]
     for a, b in zip(pts, pts[1:]):
         d.line((a, b), fill=P.PINK, width=2)
     x, y = _spiral(p)
-    return [(falcon_dive(), x, y - 20)]
+    return [(F.stoop(2), x, y - 30)]
 
 
 def b_speed(img, t, span):
     day_sky(img)
     desert_ground(img)
     d = ImageDraw.Draw(img)
-    for k in range(10):                                                         # speed streaks
-        x = 100 + (k * 17) % 70
+    for k in range(12):                                                         # speed streaks
+        x = 92 + (k * 17) % 90
         y = (k * 53 + t * 900) % 420
         d.line((x, y, x, y + 26), fill=(230, 240, 255))
-    return [(falcon_dive(), CX, 220 + 6 * math.sin(t * 9))]
+    return [(F.stoop(3), CX, 220 + 6 * math.sin(t * 9))]
 
 
 def l_speed(layer, t, at, span):
     v = int(round(320 * P.ease((t - 0.2) / 1.4)))
-    P.label(layer, at(CX, 380), f"{arabic_amount(v)} كم بالساعة", 24)
+    P.label(layer, at(CX, 360), f"{arabic_amount(v)} كم بالساعة", 24)
 
 
 def b_car(img, t, span):
@@ -349,7 +371,7 @@ def b_car(img, t, span):
             continue
         d.rectangle((30, y - 12, 30 + w, y + 12), fill=INK)
         d.rectangle((31, y - 11, 29 + w, y + 11), fill=col)
-    return [(car(), 80 + 20 * math.sin(t), 352), (falcon_dive().rotate(90, expand=True, resample=Image.NEAREST), 200 + 30 * math.sin(t * 2), 280)]
+    return [(car(), 80 + 20 * math.sin(t), 352), (F.glide(2), 190 + 30 * math.sin(t * 2), 270)]
 
 
 def l_car(layer, t, at, span):
@@ -362,11 +384,11 @@ def l_car(layer, t, at, span):
 def b_close(img, t, span):
     sunset(img)
     desert_ground(img)
-    return [(glove_arm(), 120, 330), (falcon_perched(True), 170, 282)]
+    return [(F.perched(3), 110, GROUND - 70)]
 
 
 BEATS = [(b_hook, None, False), (b_acuity, l_acuity, True), (b_question, l_question, True),
-         (b_eye_human, l_eye("إحنا: نقطة وحدة"), True), (b_eye_falcon, l_eye("الصقر: نقطتين"), False),
+         (b_eye_human, l_eye("إحنا: مكان واحد للنظر الحاد"), True), (b_eye_falcon, l_eye("الصقر: مكانين"), False),
          (b_binoculars, None, True), (b_head_turn, None, True), (b_straight, None, True),
          (b_spiral, None, False), (b_speed, l_speed, True), (b_car, l_car, True),
          (b_close, None, True), (b_close, None, False)]
