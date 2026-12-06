@@ -966,10 +966,10 @@
   }
  },
  "riyadh season per second": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-06T12:50:43+00:00",
+  "updated": "2026-12-06T12:54:10+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -980,6 +980,11 @@
     "by": "script-writer",
     "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة",
     "at": "2026-12-06T12:50:43+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: أكثر من بالسطر الأول، بالمعدل بالسطر ٩، ساعات الفتح بالسطر ١٠. المصدر سبق 47mo1zy و9lewsyu",
+    "at": "2026-12-06T12:54:10+00:00"
    }
   }
  }
