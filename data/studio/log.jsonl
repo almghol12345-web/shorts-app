@@ -251,3 +251,5 @@
 {"at": "2026-12-06T15:23:03+00:00", "topic": "asian cup 2027", "event": "advance", "stage": "render", "by": "visual-director", "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47666278351)"}
 {"at": "2026-12-06T15:23:03+00:00", "topic": "asian cup 2027", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100 بدون أخطاء، ٤٩ ثانية"}
 {"at": "2026-12-06T15:25:22+00:00", "topic": "asian cup 2027", "event": "rework", "stage": "idea", "by": "fact-checker", "note": "موقوف: الاتحاد الآسيوي أجّل البطولة رسمياً (٣ نوفمبر ٢٠٢٦) إلى ٢٣ ديسمبر ٢٠٢٧ - ٢١ يناير ٢٠٢٨. كل التواريخ في الفيديو غلط. ما ينرفع.", "blocked": false}
+{"at": "2026-12-06T15:29:48+00:00", "topic": "jeddah tower", "event": "added", "by": "idea-scout", "note": "برج جدة عدى الطابق ١٢١ (أكتوبر ٢٠٢٦). المالك: ورني (٦ ديسمبر)"}
+{"at": "2026-12-06T15:29:48+00:00", "topic": "jeddah tower", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة"}
