@@ -253,3 +253,4 @@
 {"at": "2026-12-06T15:25:22+00:00", "topic": "asian cup 2027", "event": "rework", "stage": "idea", "by": "fact-checker", "note": "موقوف: الاتحاد الآسيوي أجّل البطولة رسمياً (٣ نوفمبر ٢٠٢٦) إلى ٢٣ ديسمبر ٢٠٢٧ - ٢١ يناير ٢٠٢٨. كل التواريخ في الفيديو غلط. ما ينرفع.", "blocked": false}
 {"at": "2026-12-06T15:29:48+00:00", "topic": "jeddah tower", "event": "added", "by": "idea-scout", "note": "برج جدة عدى الطابق ١٢١ (أكتوبر ٢٠٢٦). المالك: ورني (٦ ديسمبر)"}
 {"at": "2026-12-06T15:29:48+00:00", "topic": "jeddah tower", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة"}
+{"at": "2026-12-06T15:33:22+00:00", "topic": "jeddah tower", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "PASS بعد تعديل: دور كل أسبوع (نيوزويك ٣٠ أكتوبر)، أطول عمود ١٠٥ متر، ١٨٠ متر وأكثر. برج المملكة ٣٠٢٫٣ متر (Skyscraper Center). المشروع ما توقف، الانتهاء آخر ٢٠٢٨"}
