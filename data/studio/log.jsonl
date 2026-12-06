@@ -257,3 +257,4 @@
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١٣ لقطة سكتش على ورق: البرج، الأساسات، الريح، المقارنة"}
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "render", "by": "visual-director", "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47667645698)"}
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100 بدون أخطاء، ٥٢ ثانية"}
+{"at": "2026-12-06T15:39:04+00:00", "topic": "jeddah tower", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)"}

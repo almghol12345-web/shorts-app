@@ -1022,10 +1022,10 @@
   }
  },
  "jeddah tower": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-06T15:37:35+00:00",
+  "updated": "2026-12-06T15:39:04+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1056,6 +1056,11 @@
     "by": "quality-gate",
     "note": "qa 100 بدون أخطاء، ٥٢ ثانية",
     "at": "2026-12-06T15:37:35+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)",
+    "at": "2026-12-06T15:39:04+00:00"
    }
   }
  }
