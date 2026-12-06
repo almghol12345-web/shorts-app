@@ -208,7 +208,7 @@ def s_hook(span):
         put_tower(over, W, GY, TH, TW, reveal=max(0.01, k))
         dimension(d, W + 420, GY - TH, GY, (t - 3.6) / 0.8)
         if t > 4.4:
-            K.write(over, W + 420, GY - TH - 140, "أكثر من كيلو", 110, (t - 4.4) / 0.5)
+            K.write(over, W + 720, 1900, "أكثر من كيلو", 105, (t - 4.4) / 0.5)
         K.write(over, W - 560, 1700, "؟", 600, (t - span + 1.1) / 0.4)
         d.line((200, GY, W * 2 - 200, GY), fill=INK, width=6)
         return K.finish(sheet(), over)
@@ -313,7 +313,7 @@ def s_piles(span):
         _piles(d, k)
         dimension(d, W + 760, GROUND, GROUND + DEPTH, k)
         if k >= 1:
-            K.write(over, W + 760, GROUND + DEPTH + 140, "أطولها ١٠٥ متر", 110, (t - span * 0.75) / 0.4)
+            K.write(over, W + 700, GROUND + DEPTH + 110, "أطولها ١٠٥ متر", 125, (t - span * 0.75) / 0.4)
         K.count(over, W - 760, GROUND + 1100, int(270 * min(1, M.ease(k))), 240)
         K.write(over, W - 760, GROUND + 1340, "عمود", 110, 1.0 if k > 0.1 else 0, INK)
         return K.finish(sheet(), over)
@@ -408,7 +408,7 @@ def s_compare(span):
             yk, yj = GY - 828 * PX_M, GY - TH
             M.stroke(d, [(W - 180, yk), (W + 860, yk)], (t - span * 0.6) / 0.4, 6, RED + (200,))
             dimension(d, W + 860, yj, yk, (t - span * 0.6 - 0.3) / 0.4)
-            K.write(over, W + 860, yj - 110, "١٨٠ متر وأكثر", 100, (t - span * 0.6 - 0.6) / 0.4)
+            K.write(over, W - 200, (yj + yk) / 2 - 60, "١٨٠ متر وأكثر", 120, (t - span * 0.6 - 0.6) / 0.4)
         K.write(over, W - 680, GY + 150, "برج المملكة", 80, (t - 0.5) / 0.4, INK)
         K.write(over, W - 180, GY + 150, "برج خليفة", 80, (t - 0.7) / 0.4, INK)
         K.write(over, W + 520, GY + 150, "برج جدة", 80, (t - 0.9) / 0.4, INK)
@@ -425,7 +425,7 @@ def s_stack(span):
             if k > 0:
                 drop = (1 - k) * 600
                 kingdom_centre(d, W - 420, GY - i * h - drop, h)
-                K.write(over, W - 820, GY - i * h - h / 2, arabic_amount(i + 1), 130, k)
+                K.write(over, W - 820, GY - i * h - h / 2, arabic_amount(i + 1), 170, k, font="number")
         put_tower(over, W + 450, GY, TH, TW, built=1.0)
         d.line((120, GY, W * 2 - 120, GY), fill=INK, width=6)
         if t > span * 0.7:
@@ -446,7 +446,7 @@ def s_night(span, end=False):
         d.line((120, GY, W * 2 - 120, GY), fill=GOLD, width=6)
         if not end:
             K.write(over, W, 1500, "ما شاء الله", 220, (t - 0.3) / 0.6, GOLD)
-            K.write(over, W + 560, GY - TH - 100, "١ كم", 130, (t - 0.9) / 0.5, GOLD)
+            K.write(over, W + 620, 2300, "١ كم", 150, (t - 0.9) / 0.5, GOLD)
         return K.finish(sheet(True), over)
     return f
 
