@@ -237,3 +237,5 @@
 {"at": "2026-12-05T19:09:32+00:00", "topic": "falcon eyes", "event": "advance", "stage": "render", "by": "studio", "note": "1080 و30 إطار + صوت جسار (voice run 47557699591)"}
 {"at": "2026-12-05T19:09:33+00:00", "topic": "falcon eyes", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100/100، ٤٩ ثانية"}
 {"at": "2026-12-06T12:40:26+00:00", "topic": "falcon eyes", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك ٦ ديسمبر: جدوله اليوم"}
+{"at": "2026-12-06T12:50:43+00:00", "topic": "riyadh season per second", "event": "added", "by": "idea-scout", "note": "ترند: موسم الرياض ١.٢ مليون زائر بإجازة الخريف (٣٠ نوفمبر). المالك: موسم الرياض ورني"}
+{"at": "2026-12-06T12:50:43+00:00", "topic": "riyadh season per second", "event": "advance", "stage": "script", "by": "script-writer", "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة"}
