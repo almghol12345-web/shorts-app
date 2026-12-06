@@ -1,4 +1,7 @@
-"""Change channel videos' privacy: python scripts/set_privacy.py <ids comma-separated> <public|unlisted|private>."""
+"""Change channel videos' privacy: python scripts/set_privacy.py <ids comma-separated> <public|unlisted|private> [publish_at].
+
+With publish_at (RFC 3339 UTC) the video stays private and goes public at that time (a new schedule).
+Private without publish_at cancels any schedule."""
 import sys
 from pathlib import Path
 
@@ -11,11 +14,16 @@ from shorts.upload import _client  # noqa: E402
 def main() -> None:
     yt = _client(Config())
     status = sys.argv[2]
+    publish_at = sys.argv[3].strip() if len(sys.argv) > 3 else ""
     for video_id in [v.strip() for v in sys.argv[1].split(",") if v.strip()]:
+        body = {"privacyStatus": "private" if publish_at else status, "selfDeclaredMadeForKids": False}
+        if publish_at:
+            body["publishAt"] = publish_at
         try:
-            yt.videos().update(part="status", body={"id": video_id, "status": {
-                "privacyStatus": status, "selfDeclaredMadeForKids": False}}).execute()
-            print(f"{video_id} is now {status}: https://youtube.com/shorts/{video_id}")
+            got = yt.videos().update(part="status", body={"id": video_id, "status": body}).execute()
+            when = got.get("status", {}).get("publishAt", "")
+            print(f"{video_id} is now {got['status']['privacyStatus']}"
+                  f"{' (goes public at ' + when + ')' if when else ''}: https://youtube.com/shorts/{video_id}")
         except Exception as exc:
             print(f"Could not update {video_id}: {exc}")
             raise
