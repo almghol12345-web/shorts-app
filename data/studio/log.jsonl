@@ -259,3 +259,7 @@
 {"at": "2026-12-06T15:37:35+00:00", "topic": "jeddah tower", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100 بدون أخطاء، ٥٢ ثانية"}
 {"at": "2026-12-06T15:39:04+00:00", "topic": "jeddah tower", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)"}
 {"at": "2026-12-06T15:57:39+00:00", "topic": "falcon eyes", "event": "rework", "stage": "idea", "by": "owner", "note": "انحذف من القناة بطلب المالك (٦ ديسمبر): ما عجبه. لا ينرفع مرة ثانية.", "blocked": false}
+{"at": "2026-12-07T19:44:12+00:00", "topic": "riyadh metro driverless", "event": "added", "by": "idea-scout", "note": "المالك: ابي حقت قطار الرياض (٧ ديسمبر)"}
+{"at": "2026-12-07T19:44:12+00:00", "topic": "riyadh metro driverless", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف"}
+{"at": "2026-12-07T19:44:12+00:00", "topic": "empty quarter", "event": "added", "by": "idea-scout", "note": "المالك: ابي حقت الربع الخالي (٧ ديسمبر)"}
+{"at": "2026-12-07T19:44:12+00:00", "topic": "empty quarter", "event": "advance", "stage": "script", "by": "script-writer", "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف"}
