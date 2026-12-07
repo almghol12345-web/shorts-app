@@ -490,7 +490,7 @@ def build(spans: list[float], headers: list) -> list[M.Shot]:
 def main() -> None:
     audio, out = sys.argv[1], sys.argv[2]
     entry = next(e for e in json.loads((ROOT / "data" / "requests.json").read_text()) if e["topic"] == TOPIC)
-    headers = entry["headers"] + [entry["question_header"]]
+    headers = entry["headers"] + ([entry["question_header"]] if entry.get("question_header") else [])
     if audio == "-":
         spans = [3.2] * len(headers)
         audio_path = None
