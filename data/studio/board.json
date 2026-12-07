@@ -1035,10 +1035,10 @@
   }
  },
  "riyadh metro driverless": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-07T19:44:12+00:00",
+  "updated": "2026-12-07T19:47:00+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1049,14 +1049,19 @@
     "by": "script-writer",
     "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
     "at": "2026-12-07T19:44:12+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: أكثر من ٣٣١ مليون، أبواب زجاج بأغلب المحطات (٦٩ من ٨٥). غينيس ١٧٦ كم",
+    "at": "2026-12-07T19:47:00+00:00"
    }
   }
  },
  "empty quarter": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-07T19:44:12+00:00",
+  "updated": "2026-12-07T19:47:00+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1067,6 +1072,11 @@
     "by": "script-writer",
     "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
     "at": "2026-12-07T19:44:12+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: كثبان تصل ٢٥٠ متر، بترول شيبة، البحيرات قبل آلاف السنين (ويكيبيديا، كاوست)",
+    "at": "2026-12-07T19:47:00+00:00"
    }
   }
  }
