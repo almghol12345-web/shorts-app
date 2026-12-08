@@ -48,6 +48,12 @@ def main() -> None:
                                          kind="news", source=links[0] if links else "",
                                          question=plain(entry.get("question", "")))
     description = description.replace(seo.AI_NOTE, "الرسومات مرسومة للتوضيح. المعلومة مأخوذة من مصادر موثوقة.")
+    credit = "الخريطة: © مساهمو OpenStreetMap"
+    if "OpenStreetMap" in entry.get("description", "") and credit not in description:   # the map licence asks for it
+        parts = description.split("\n")
+        at = next((i + 1 for i, ln in enumerate(parts) if "المصدر" in ln), len(parts))
+        parts.insert(at, credit)
+        description = "\n".join(parts)
     print(f"[upload] title: {title}")
     print(f"[upload] description:\n{description}")
     question = plain(entry.get("question", "")).strip()
