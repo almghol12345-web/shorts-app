@@ -1035,10 +1035,10 @@
   }
  },
  "riyadh metro driverless": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-07T19:52:25+00:00",
+  "updated": "2026-12-08T06:36:53+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1069,14 +1069,19 @@
     "by": "quality-gate",
     "note": "qa 100، ٥٢ ثانية، النهاية ترجع للبداية",
     "at": "2026-12-07T19:52:25+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
+    "at": "2026-12-08T06:36:53+00:00"
    }
   }
  },
  "empty quarter": {
-  "stage": "qa",
+  "stage": "approved",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-07T19:57:39+00:00",
+  "updated": "2026-12-08T06:36:53+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1107,6 +1112,11 @@
     "by": "quality-gate",
     "note": "qa 100، ٤٤ ثانية، النهاية ترجع للبداية",
     "at": "2026-12-07T19:57:39+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
+    "at": "2026-12-08T06:36:53+00:00"
    }
   }
  }

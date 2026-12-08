@@ -271,3 +271,5 @@
 {"at": "2026-12-07T19:57:39+00:00", "topic": "empty quarter", "event": "advance", "stage": "storyboard", "by": "visual-director", "note": "١١ لقطة: خريطة السعودية والربع الخالي مرسوم باليد، المشي، الكثبان، شيبة، البحيرات"}
 {"at": "2026-12-07T19:57:39+00:00", "topic": "empty quarter", "event": "advance", "stage": "render", "by": "visual-director", "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47903779947)"}
 {"at": "2026-12-07T19:57:39+00:00", "topic": "empty quarter", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "qa 100، ٤٤ ثانية، النهاية ترجع للبداية"}
+{"at": "2026-12-08T06:36:53+00:00", "topic": "riyadh metro driverless", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)"}
+{"at": "2026-12-08T06:36:53+00:00", "topic": "empty quarter", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)"}
