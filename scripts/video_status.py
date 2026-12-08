@@ -41,6 +41,12 @@ def main() -> None:
             "rejectionReason": st.get("rejectionReason"),
             "madeForKids": st.get("madeForKids"),
             "views": stats.get("viewCount"),
+            "likes": stats.get("likeCount"),
+            "comments": stats.get("commentCount"),
+            "publishAt": st.get("publishAt"),
+            "embeddable": st.get("embeddable"),
+            "publicStatsViewable": st.get("publicStatsViewable"),
+            "description": v["snippet"].get("description", "")[:300],
         }, ensure_ascii=False))
 
 
