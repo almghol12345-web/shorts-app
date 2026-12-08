@@ -7,8 +7,13 @@ on:
         description: "YouTube video id"
         required: true
       title:
-        description: "New title"
-        required: true
+        description: "New title (empty keeps the old one)"
+        required: false
+        default: ""
+      add_description:
+        description: "Optional line to add to the description once (e.g. the map credit)"
+        required: false
+        default: ""
 
 jobs:
   set:
@@ -24,4 +29,4 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/set_title.py "${{ inputs.video_id }}" "${{ inputs.title }}"
+        run: python scripts/set_title.py "${{ inputs.video_id }}" "${{ inputs.title }}" "${{ inputs.add_description }}"

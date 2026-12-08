@@ -1,6 +1,7 @@
 """Change the title of one published video, keeping everything else.
-Usage: python scripts/set_title.py <video id> "<new title>"
-Hashtags that followed the old title (e.g. #shorts) are kept at the end."""
+Usage: python scripts/set_title.py <video id> "<new title>" ["<line to add to the description>"]
+An empty title keeps the old one. Hashtags that followed the old title (e.g. #shorts) are kept at
+the end. A description line is added once, after the source line (e.g. the map credit)."""
 import sys
 from pathlib import Path
 
@@ -13,12 +14,20 @@ from shorts.upload import _client  # noqa: E402
 
 def main() -> None:
     vid, new = sys.argv[1].strip(), sys.argv[2].strip()
+    add = sys.argv[3].strip() if len(sys.argv) > 3 else ""
     yt = _client(Config())
     item = yt.videos().list(part="snippet", id=vid).execute()["items"][0]
     sn = item["snippet"]
     old = sn["title"]
-    tags = [w for w in old.split() if w.startswith("#") and w not in new]
-    sn["title"] = (new + (" " + " ".join(tags) if tags else ""))[:100]
+    if new:
+        tags = [w for w in old.split() if w.startswith("#") and w not in new]
+        sn["title"] = (new + (" " + " ".join(tags) if tags else ""))[:100]
+    if add and add not in sn.get("description", ""):
+        lines = sn.get("description", "").split("\n")
+        at = next((i + 1 for i, ln in enumerate(lines) if "المصدر" in ln), len(lines))
+        lines.insert(at, add)
+        sn["description"] = "\n".join(lines)[:5000]
+        print(f"{vid}: description += {add}")
     yt.videos().update(part="snippet", body={"id": vid, "snippet": {
         k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage") if k in sn}}).execute()
     print(f"{vid}: '{old}' -> '{sn['title']}'")
