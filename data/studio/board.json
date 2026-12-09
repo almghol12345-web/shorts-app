@@ -1121,10 +1121,10 @@
   }
  },
  "prophets mosque umbrellas": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-09T21:30:42+00:00",
+  "updated": "2026-12-09T21:34:55+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1135,14 +1135,19 @@
     "by": "script-writer",
     "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
     "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
    }
   }
  },
  "zamzam flow": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-09T21:30:42+00:00",
+  "updated": "2026-12-09T21:34:55+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1153,14 +1158,19 @@
     "by": "script-writer",
     "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
     "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
    }
   }
  },
  "edge of the world": {
-  "stage": "script",
+  "stage": "fact_check",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-09T21:30:42+00:00",
+  "updated": "2026-12-09T21:34:55+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1171,6 +1181,11 @@
     "by": "script-writer",
     "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
     "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
    }
   }
  }
