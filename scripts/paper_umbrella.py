@@ -112,8 +112,8 @@ def s_hook(span):
         k = M.ease((t - 0.4) / (span * 0.55))
         umbrella(d, W, GROUND, 1.6, k)
         ground(d)
-        K.write(over, W, 3330, "٤٠ طن", 260, (t - 0.8) / 0.5, font="number")
-        K.write(over, W + 760, 1000, "؟", 420, (t - span * 0.7) / 0.4)
+        K.write(over, W, 1000, "نحو ٤٠ طن", 240, (t - 0.8) / 0.5, font="number")
+        K.write(over, W + 820, 1000, "؟", 420, (t - span * 0.7) / 0.4)
         return K.finish(sheet(), over)
     return f
 
@@ -123,19 +123,20 @@ def s_row(span):
         over, d = K.canvas()
         k = M.ease(t / (span * 0.6))
         n = int(250 * k)
-        cols, cell, x0, y0 = 10, 150, W - 750, 820          # seen from above: 25 rows of 10 squares
+        cols, cell, x0, y0 = 10, 120, W - 600, 700          # seen from above: 25 rows of 10 squares
         for i in range(n):
             r_, c_ = divmod(i, cols)
             x, y = x0 + c_ * cell, y0 + r_ * cell * 0.62
             d.rectangle((x + 8, y + 6, x + cell - 8, y + cell * 0.62 - 6), fill=CLOTH + (255,), outline=INK, width=4)
             d.line((x + 8, y + 6, x + cell - 8, y + cell * 0.62 - 6), fill=INK, width=2)
             d.line((x + cell - 8, y + 6, x + 8, y + cell * 0.62 - 6), fill=INK, width=2)
-        K.count(over, W, 3020, n, 280)
-        K.write(over, W, 3270, "مظلة", 130, 1.0 if n else 0, INK)
         q = (t - span * 0.62) / (span * 0.3)
-        if q > 0:
-            M.stroke(d, M.wobble([(W + 980, 3460), (W - 980, 3460)], 7, 4), q, 26)
-            K.write(over, W, 3610, "أكثر من ٦ كيلو", 150, (q - 0.6) / 0.4)
+        if q <= 0:
+            K.count(over, W, 2740, n, 240)
+            K.write(over, W, 2940, "مظلة", 120, 1.0 if n else 0, INK)
+        else:                                               # then the same umbrellas in one line
+            M.stroke(d, M.wobble([(W + 980, 2720), (W - 980, 2720)], 7, 4), q, 26)
+            K.write(over, W, 2900, "أكثر من ٦ كيلو", 170, (q - 0.6) / 0.4)
         return K.finish(sheet(), over)
     return f
 
@@ -196,7 +197,7 @@ def s_three(span):
         if t > span * 0.55:
             x = 40 + cw - 340 - 2 * 680
             M.stroke(d, M.ring_path(x, 40 + 500, 380, 440, seed=12), (t - span * 0.55) / 0.4, 18)
-            K.write(im, 40 + cw / 2, 40 + 1170, "الثالث يبرّد عليك", 170, (t - span * 0.55 - 0.3) / 0.4)
+            K.write(im, 40 + cw / 2, 40 + 1170, "تحبه بعز الصيف", 170, (t - span * 0.55 - 0.3) / 0.4)
         return im
     return _card(make)
 
@@ -212,21 +213,21 @@ def _card(make, y=2060):
 
 def s_motor(span):
     def make(t):
-        cw, ch = K.CW, 2300
+        cw, ch = K.CW, 2200
         im = M.card(cw, ch, seed=45)
         d = ImageDraw.Draw(im)
-        cx = 40 + cw / 2 - 150
+        cx = 40 + cw / 2 - 300
         k = 0.5 + 0.5 * math.sin(t * 1.6 - 1.2)
-        umbrella(d, cx, 40 + 2200, 1.45, k)
-        y0 = 40 + 1250
+        umbrella(d, cx, 40 + 2120, 1.4, k)
+        y0 = 40 + 1200
         d.rectangle((cx - 210, y0, cx + 210, y0 + 600), fill=(250, 246, 236, 255), outline=RED, width=10)
         gear(d, cx - 50, y0 + 190, 120, t * 3)
         gear(d, cx + 85, y0 + 390, 90, -t * 4, teeth=8, colour=(190, 160, 90))
         d.line((cx, y0 - 420, cx, y0), fill=RED, width=10)              # the arm the motor pushes up
-        K.write(im, cx + 690, y0 + 300, "وحدة تشغيل", 150, (t - 0.4) / 0.4)
-        M.stroke(d, [(cx + 520, y0 + 300), (cx + 240, y0 + 300)], (t - 0.6) / 0.3, 12)
+        K.write(im, cx + 820, y0 + 300, "وحدة تشغيل", 150, (t - 0.4) / 0.4)
+        M.stroke(d, [(cx + 420, y0 + 300), (cx + 240, y0 + 300)], (t - 0.6) / 0.3, 12)
         return im
-    return _card(make, y=1980)
+    return _card(make, y=1900)
 
 
 @lru_cache(maxsize=1)
@@ -258,8 +259,8 @@ def s_worshippers(span):
         for x, y in _dots()[:n]:                             # one dot for each worshipper, seen from far
             d.ellipse((x0 + x - 15, y0 + y - 15, x0 + x + 15, y0 + y + 15), fill=(250, 250, 250, 255), outline=INK,
                       width=3)
-        K.count(over, W, 2700, n, 320)
-        K.write(over, W, 3000, "مصلي تحت مظلة وحدة", 150, 1.0 if n else 0, INK)
+        K.count(over, W, 2560, n, 300)
+        K.write(over, W, 2840, "مصلي تحت مظلة وحدة", 140, 1.0 if n else 0, INK)
         return K.finish(sheet(), over)
     return f
 
@@ -306,7 +307,7 @@ def s_scale(span):
             car(d, rx - 250 + c_ * 165, ry - 12 - r_ * 82, 1.25, [(200, 70, 60), (60, 120, 190), (80, 160, 90)][i % 3])
         K.count(im, 40 + cw - 330, 40 + 220, n, 240)
         K.write(im, 40 + cw - 330, 40 + 460, "سيارة", 140, 1.0 if n else 0, INK)
-        K.write(im, 40 + 400, 40 + 260, "٤٠ طن", 200, (t - 0.3) / 0.4, INK, font="number")
+        K.write(im, 40 + 480, 40 + 260, "نحو ٤٠ طن", 170, (t - 0.3) / 0.4, INK, font="number")
         return im
     return _card(make)
 
@@ -322,10 +323,10 @@ def s_night(span):
         for i in range(3):
             umbrella(d, W + (i - 1) * 780, GROUND, 0.75, 1.0, night=True, lit=True)
         ground(d, night=True)
-        K.write(over, W, 1000, "ما شاء الله", 260, (t - 0.3) / 0.6, GOLD)
+        K.write(over, W, 900, "ما شاء الله", 250, (t - 0.3) / 0.6, GOLD)
         k = M.ease((t - 0.6) / (span * 0.6))
-        K.write(over, W, 3300, f"+{arabic_amount(int(228 * k))} ألف", 230, 1.0 if k > 0.02 else 0, GOLD, font="number")
-        K.write(over, W, 3560, "مصلي تحت الظل", 150, 1.0 if k > 0.02 else 0, GOLD)
+        K.write(over, W, 1350, f"+{arabic_amount(int(228 * k))} ألف", 240, 1.0 if k > 0.02 else 0, GOLD, font="number")
+        K.write(over, W, 1620, "مصلي تحت الظل", 150, 1.0 if k > 0.02 else 0, GOLD)
         return K.finish(sheet(True), over)
     return f
 

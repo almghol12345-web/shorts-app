@@ -1121,10 +1121,10 @@
   }
  },
  "prophets mosque umbrellas": {
-  "stage": "fact_check",
+  "stage": "qa",
   "reworks": 0,
   "blocked": false,
-  "updated": "2026-12-09T21:34:55+00:00",
+  "updated": "2026-12-09T21:38:55+00:00",
   "evidence": {
    "idea": {
     "by": "idea-scout",
@@ -1140,6 +1140,21 @@
     "by": "fact-checker",
     "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
     "at": "2026-12-09T21:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:54+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:54+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:55+00:00"
    }
   }
  },
