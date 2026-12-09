@@ -285,3 +285,9 @@
 {"at": "2026-12-09T21:38:54+00:00", "topic": "prophets mosque umbrellas", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠"}
 {"at": "2026-12-09T21:38:54+00:00", "topic": "prophets mosque umbrellas", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠"}
 {"at": "2026-12-09T21:38:55+00:00", "topic": "prophets mosque umbrellas", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "zamzam flow", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "zamzam flow", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "zamzam flow", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "edge of the world", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "edge of the world", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
+{"at": "2026-12-09T21:48:22+00:00", "topic": "edge of the world", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
