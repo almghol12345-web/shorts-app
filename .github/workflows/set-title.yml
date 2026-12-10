@@ -14,6 +14,10 @@ on:
         description: "Optional line to add to the description once (e.g. the map credit)"
         required: false
         default: ""
+      remove_description:
+        description: "Optional words to take out of the description and tags, comma-separated (e.g. #رعب)"
+        required: false
+        default: ""
 
 jobs:
   set:
@@ -29,4 +33,4 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/set_title.py "${{ inputs.video_id }}" "${{ inputs.title }}" "${{ inputs.add_description }}"
+        run: python scripts/set_title.py "${{ inputs.video_id }}" "${{ inputs.title }}" "${{ inputs.add_description }}" "${{ inputs.remove_description }}"

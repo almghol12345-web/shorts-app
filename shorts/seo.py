@@ -13,7 +13,7 @@ import re
 from collections import Counter
 
 NICHE_WORDS = ("اكتشاف", "علوم", "علم", "تقنية", "اختراع", "ناسا", "لغز", "ألغاز", "الغاز", "غموض", "غامض", "غامضة", "قصص", "قصة", "قصه", "حقيقية",
-               "حقيقي", "اختفاء", "اختفت", "اختفى", "جريمة", "جرائم", "رعب", "مرعب", "غريب", "غرائب",
+               "حقيقي", "اختفاء", "اختفت", "اختفى", "غريب", "غرائب",
                "تاريخ", "فضاء", "حقائق", "هل_تعلم", "معلومات", "وثائقي", "اسرار", "أسرار",
                "mystery", "mysteries", "unsolved", "truestory", "documentary", "facts")
 EVERGREEN = ["ألغاز", "قصص_حقيقية", "غموض", "ألغاز_لم_تحل", "قصص_غامضة", "معلومات"]
@@ -27,7 +27,9 @@ HASHTAG = re.compile(r"#([\w؀-ۿ]+)")
 # gaming / off-topic words: a 'stories' hashtag about a game is not our audience
 OFF_TOPIC = ("روبلوكس", "roblox", "ماينكرافت", "minecraft", "فورتنايت", "fortnite", "ببجي", "pubg",
              "قيمز", "gaming", "game", "لعبة", "العاب", "ألعاب", "ماب", "سكن", "فري_فاير", "freefire",
-             "انمي", "anime", "مسلسل", "مسلسلات", "فلم", "فيلم", "محاكي", "simulator")
+             "انمي", "anime", "مسلسل", "مسلسلات", "فلم", "فيلم", "محاكي", "simulator",
+             # horror and crime trends: wrong audience, and never next to a sacred place
+             "رعب", "جريمة", "جرائم", "قتل", "horror", "crime")
 
 
 def _relevant(tag: str) -> bool:

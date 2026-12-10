@@ -1,7 +1,8 @@
 """Change the title of one published video, keeping everything else.
-Usage: python scripts/set_title.py <video id> "<new title>" ["<line to add to the description>"]
+Usage: python scripts/set_title.py <video id> "<new title>" ["<line to add>"] ["<words to remove>"]
 An empty title keeps the old one. Hashtags that followed the old title (e.g. #shorts) are kept at
-the end. A description line is added once, after the source line (e.g. the map credit)."""
+the end. A description line is added once, after the source line (e.g. the map credit). Words to
+remove (comma-separated, e.g. "#رعب") are taken out of the description and the tags."""
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from shorts.upload import _client  # noqa: E402
 def main() -> None:
     vid, new = sys.argv[1].strip(), sys.argv[2].strip()
     add = sys.argv[3].strip() if len(sys.argv) > 3 else ""
+    drop = [w.strip() for w in (sys.argv[4] if len(sys.argv) > 4 else "").split(",") if w.strip()]
     yt = _client(Config())
     item = yt.videos().list(part="snippet", id=vid).execute()["items"][0]
     sn = item["snippet"]
@@ -28,6 +30,14 @@ def main() -> None:
         lines.insert(at, add)
         sn["description"] = "\n".join(lines)[:5000]
         print(f"{vid}: description += {add}")
+    for w in drop:
+        desc = sn.get("description", "")
+        if w in desc:
+            desc = " ".join(t for t in desc.split(" ") if t.strip() != w)
+            sn["description"] = "\n".join(ln.rstrip() for ln in desc.split("\n"))
+            print(f"{vid}: description -= {w}")
+        if sn.get("tags"):
+            sn["tags"] = [t for t in sn["tags"] if t != w.lstrip("#")]
     yt.videos().update(part="snippet", body={"id": vid, "snippet": {
         k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage") if k in sn}}).execute()
     print(f"{vid}: '{old}' -> '{sn['title']}'")
