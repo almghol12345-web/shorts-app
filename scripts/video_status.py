@@ -46,7 +46,7 @@ def main() -> None:
             "publishAt": st.get("publishAt"),
             "embeddable": st.get("embeddable"),
             "publicStatsViewable": st.get("publicStatsViewable"),
-            "description": v["snippet"].get("description", "")[:300],
+            "description": v["snippet"].get("description", "")[:1500],
         }, ensure_ascii=False))
 
 
