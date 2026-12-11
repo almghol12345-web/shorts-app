@@ -292,3 +292,4 @@
 {"at": "2026-12-09T21:48:22+00:00", "topic": "edge of the world", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
 {"at": "2026-12-09T21:48:22+00:00", "topic": "edge of the world", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠"}
 {"at": "2026-12-10T11:35:04+00:00", "topic": "prophets mosque umbrellas", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: نزل حق المدينة اليوم جدوله (١٠ ديسمبر ٢:٣٤ الظهر)"}
+{"at": "2026-12-11T23:28:46+00:00", "topic": "edge of the world", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: جدول حق حافة العالم (١٢ ديسمبر ٢:٢٨ الفجر)"}
