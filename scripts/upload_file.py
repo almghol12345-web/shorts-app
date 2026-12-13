@@ -44,7 +44,11 @@ def main() -> None:
     except Exception as exc:
         print(f"[seo] trending hashtags skipped ({str(exc)[:120]})")
         trending = []
-    title, description, tags = seo.build(entry["title"], plain(entry["lines"][0]), entry.get("tags", []), trending,
+    # the voice lines are spelled as spoken (ه for ة); the description opens with the first on-screen
+    # header instead, which is in normal spelling
+    head = entry.get("headers") or []
+    hook = " .. ".join(h for h in head[0] if h) if head and head[0] else plain(entry["lines"][0])
+    title, description, tags = seo.build(entry["title"], hook, entry.get("tags", []), trending,
                                          kind="news", source=links[0] if links else "",
                                          question=plain(entry.get("question", "")))
     description = description.replace(seo.AI_NOTE, "الرسومات مرسومة للتوضيح. المعلومة مأخوذة من مصادر موثوقة.")

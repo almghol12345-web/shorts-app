@@ -2,7 +2,8 @@
 Usage: python scripts/set_title.py <video id> "<new title>" ["<line to add>"] ["<words to remove>"]
 An empty title keeps the old one. Hashtags that followed the old title (e.g. #shorts) are kept at
 the end. A description line is added once, after the source line (e.g. the map credit). Words to
-remove (comma-separated, e.g. "#رعب") are taken out of the description and the tags."""
+remove (comma-separated, e.g. "#رعب") are taken out of the description and the tags. A fifth
+argument replaces the first line of the description."""
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ def main() -> None:
     vid, new = sys.argv[1].strip(), sys.argv[2].strip()
     add = sys.argv[3].strip() if len(sys.argv) > 3 else ""
     drop = [w.strip() for w in (sys.argv[4] if len(sys.argv) > 4 else "").split(",") if w.strip()]
+    first = sys.argv[5].strip() if len(sys.argv) > 5 else ""
     yt = _client(Config())
     item = yt.videos().list(part="snippet", id=vid).execute()["items"][0]
     sn = item["snippet"]
@@ -38,6 +40,11 @@ def main() -> None:
             print(f"{vid}: description -= {w}")
         if sn.get("tags"):
             sn["tags"] = [t for t in sn["tags"] if t != w.lstrip("#")]
+    if first:                                          # e.g. the hook in normal spelling, not as spoken
+        lines = sn.get("description", "").split("\n")
+        print(f"{vid}: first line '{lines[0]}' -> '{first}'")
+        lines[0] = first
+        sn["description"] = "\n".join(lines)[:5000]
     yt.videos().update(part="snippet", body={"id": vid, "snippet": {
         k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage") if k in sn}}).execute()
     print(f"{vid}: '{old}' -> '{sn['title']}'")
