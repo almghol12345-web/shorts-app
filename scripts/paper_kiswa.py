@@ -49,6 +49,8 @@ def _card(make, y=2000):
 
 def pattern(d, x0, y0, x1, y1, step=70, colour=GOLDT, width=5):
     """Abstract gold embroidery: a row of linked arches and diamonds (no letters)."""
+    if x1 - x0 < 4:
+        return
     h = y1 - y0
     d.rectangle((x0, y0, x1, y1), outline=colour, width=width)
     n = max(1, int((x1 - x0) // step))
@@ -231,16 +233,17 @@ def s_belt(span):
         xl = xr - 1860 * k
         if k > 0:
             d.rectangle((xl, y0, xr, y1), fill=SILK + (255,), outline=INK, width=6)
-            pattern(d, xl + 10, y0 + 30, xr - 10, y1 - 30, step=90)
+            if xr - xl > 60:
+                pattern(d, xl + 10, y0 + 30, xr - 10, y1 - 30, step=90)
             d.ellipse((xl - 70, y0 - 20, xl + 70, y1 + 20), fill=SILK_LIGHT + (255,), outline=INK, width=6)
         K.write(over, W, 1150, f"{arabic_amount(int(47 * k))} متر", 240, 1.0 if k > 0 else 0, font="number")
         q = M.ease((t - span * 0.55) / (span * 0.35))
         if q > 0:                                                  # the 16 pieces it is made of
             n = int(16 * q)
             for i in range(1, n + 1):
-                x = xr - i * (xr - 150) / 16 + 150 * 0
-                x = 2010 - i * 1860 / 16
-                d.line((x, y0 - 40, x, y1 + 40), fill=RED, width=8)
+                x = 2010 - i * 1860 / 16                           # ticks beside the cloth, never across it
+                d.line((x, y0 - 70, x, y0 - 15), fill=RED, width=8)
+                d.line((x, y1 + 15, x, y1 + 70), fill=RED, width=8)
             K.count(over, W, 2250, n, 280)
             K.write(over, W, 2520, "قطعة", 150, 1.0 if n else 0, INK)
         return K.finish(sheet(), over)

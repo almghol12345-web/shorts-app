@@ -296,3 +296,6 @@
 {"at": "2026-12-13T11:36:02+00:00", "topic": "kaaba kiswa", "event": "added", "by": "idea-scout", "note": "المالك اختار كسوة الكعبة (١٣ ديسمبر). أماكن مقدسة = أقوى فئة"}
 {"at": "2026-12-13T11:36:02+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "script", "by": "script-writer", "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، سؤال: ليش يرفعونها ٣ أمتار بالحج"}
 {"at": "2026-12-13T11:40:28+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "تعديلات المدقق ومراجع الحساسية: لموسم الحج، ١٠٠ كيلو وأكثر فضة مطلية، ١٦ قطعة بدل شهرين، حذف إحرام الكعبة، كسوة بدل ثوب، بدون لوم ولا تلف بالرسم"}
+{"at": "2026-12-13T11:46:48+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-13T11:46:48+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-13T11:46:48+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
