@@ -303,3 +303,6 @@
 {"at": "2026-12-16T17:58:23+00:00", "topic": "makkah clock", "event": "added", "by": "idea-scout", "note": "المالك: جيب فكرة زي الناس ونسوي عنها فيديو وننزل (١٦ ديسمبر). مكة + هندسة عملاقة مثل برج جدة (٦.٧ ألف)"}
 {"at": "2026-12-16T17:58:23+00:00", "topic": "makkah clock", "event": "advance", "stage": "script", "by": "script-writer", "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، ليش على ارتفاع ٤٠٠ متر"}
 {"at": "2026-12-16T18:00:32+00:00", "topic": "makkah clock", "event": "advance", "stage": "fact_check", "by": "fact-checker", "note": "تعديلات المدقق والحساسية: أكبر وجه ٤٣ م عرض، ٦ أضعاف عرض بيغ بن، أكثر من ٤٠٠ م، ٣٠ كيلو حسب المصادر السعودية، جنب المسجد الحرام، الضو يعلن الأذان"}
+{"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
