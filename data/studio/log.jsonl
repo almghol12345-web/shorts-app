@@ -300,3 +300,5 @@
 {"at": "2026-12-13T11:46:48+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-13T11:46:48+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-13T17:49:19+00:00", "topic": "kaaba kiswa", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: جدوله واهم شي تاكد من المعلومات (١٣ ديسمبر ٨:٤٨ م). تحقق أخير: كل الأرقام مطابقة للمصادر ولا فيه تغيير ٢٠٢٦"}
+{"at": "2026-12-16T17:58:23+00:00", "topic": "makkah clock", "event": "added", "by": "idea-scout", "note": "المالك: جيب فكرة زي الناس ونسوي عنها فيديو وننزل (١٦ ديسمبر). مكة + هندسة عملاقة مثل برج جدة (٦.٧ ألف)"}
+{"at": "2026-12-16T17:58:23+00:00", "topic": "makkah clock", "event": "advance", "stage": "script", "by": "script-writer", "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، ليش على ارتفاع ٤٠٠ متر"}
