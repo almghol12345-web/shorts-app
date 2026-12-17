@@ -1,49 +1,65 @@
 {
- "at": "2026-12-15T13:24:21+00:00",
+ "at": "2026-12-17T16:17:35+00:00",
  "channel": {
-  "viewCount": "204480",
-  "subscriberCount": "404",
+  "viewCount": "211688",
+  "subscriberCount": "409",
   "hiddenSubscriberCount": false,
-  "videoCount": "82"
+  "videoCount": "83"
  },
  "videos": [
+  {
+   "id": "mAWCY2blGqs",
+   "title": "ساعة مكة.. من بعيد صغيرة، بس كم كبرها؟ 🤯 #ساعة_مكة #shorts",
+   "published": "2026-12-17T13:30:21Z",
+   "views": 696,
+   "likes": 11,
+   "duration": "PT58S"
+  },
+  {
+   "id": "-Ine2Phj0W0",
+   "title": "ساعة مكة.. من بعيد صغيرة، بس كم كبرها؟ 🤯 #ساعة_مكة #shorts",
+   "published": "2026-12-17T12:33:33Z",
+   "views": 0,
+   "likes": 0,
+   "duration": "PT59S"
+  },
   {
    "id": "sOpbhq3um_I",
    "title": "كسوة الكعبة.. ليش يرفعونها ٣ أمتار كل سنة؟ 🤯 #كسوة_الكعبة #s",
    "published": "2026-12-14T13:30:16Z",
-   "views": 3296,
-   "likes": 62,
+   "views": 7690,
+   "likes": 135,
    "duration": "PT50S"
   },
   {
    "id": "eMU8It78ny0",
    "title": "حافة العالم.. لو تمشي عليها وش تلقى تحت رجولك؟ 🤯 #حافة_العال",
    "published": "2026-12-12T13:30:10Z",
-   "views": 1320,
-   "likes": 18,
+   "views": 1371,
+   "likes": 19,
    "duration": "PT46S"
   },
   {
    "id": "b4zDhO-lvWU",
    "title": "مظلات المسجد النبوي.. كيف تنفتح لحالها؟ 🤯 #المسجد_النبوي #sh",
    "published": "2026-12-10T13:30:33Z",
-   "views": 3971,
-   "likes": 44,
+   "views": 3983,
+   "likes": 45,
    "duration": "PT50S"
   },
   {
    "id": "Pk_Ni_ztPcs",
    "title": "الربع الخالي.. لو تمشيه كم يوم تبي؟ 🤯 #الربع_الخالي #shorts",
    "published": "2026-12-09T17:00:32Z",
-   "views": 47955,
-   "likes": 367,
+   "views": 48477,
+   "likes": 368,
    "duration": "PT43S"
   },
   {
    "id": "ZHaBc5FCM98",
    "title": "مترو الرياض بدون سواق.. طيب مين يسوقه؟ 🤯 #مترو_الرياض #short",
    "published": "2026-12-08T17:00:24Z",
-   "views": 1018,
+   "views": 1025,
    "likes": 5,
    "duration": "PT48S"
   },
@@ -51,15 +67,15 @@
    "id": "qqRcHuteGJ8",
    "title": "برج جدة أكثر من كيلو.. كيف ما يطيح؟ 🤯 #برج_جدة #shorts",
    "published": "2026-12-07T17:00:39Z",
-   "views": 6731,
-   "likes": 76,
+   "views": 7482,
+   "likes": 82,
    "duration": "PT52S"
   },
   {
    "id": "ixtlTksqzr8",
    "title": "موسم الرياض: كم زائر يدخل كل ثانية؟ 🤯 #موسم_الرياض #shorts",
    "published": "2026-12-06T17:00:03Z",
-   "views": 1417,
+   "views": 1422,
    "likes": 40,
    "duration": "PT46S"
   },
@@ -67,7 +83,7 @@
    "id": "fCNkgavJO7c",
    "title": "ليش سموها المربعانية؟ 🤯 #المربعانية #shorts",
    "published": "2026-12-05T17:00:25Z",
-   "views": 1529,
+   "views": 1536,
    "likes": 16,
    "duration": "PT56S"
   },
@@ -91,8 +107,8 @@
    "id": "pFuie26mQTA",
    "title": "ميزانية السعودية الجديدة.. لو وزعناها علينا كم ياخذ كل واحد؟",
    "published": "2026-11-27T13:19:43Z",
-   "views": 5242,
-   "likes": 65,
+   "views": 5243,
+   "likes": 63,
    "duration": "PT49S"
   },
   {
@@ -139,7 +155,7 @@
    "id": "RHJdrugnp2I",
    "title": "تحدّي العين: وين الرقم الغريب؟ 🔢 #تحدي #shorts",
    "published": "2026-11-16T19:54:44Z",
-   "views": 2657,
+   "views": 2658,
    "likes": 33,
    "duration": "PT49S"
   },
@@ -171,7 +187,7 @@
    "id": "liOCFg-zCBI",
    "title": "ليش الصحرا حارّة بالنهار وباردة بالليل؟ 🤯 #الصحراء #shorts",
    "published": "2026-11-14T20:44:11Z",
-   "views": 1127,
+   "views": 1128,
    "likes": 22,
    "duration": "PT53S"
   },
@@ -187,7 +203,7 @@
    "id": "5BQAXImPWFs",
    "title": "البترول تحت الأرض.. بحيرة؟ 🤯 #البترول #shorts",
    "published": "2026-11-13T17:13:37Z",
-   "views": 5394,
+   "views": 5400,
    "likes": 83,
    "duration": "PT1M"
   },
@@ -203,7 +219,7 @@
    "id": "Ud0AIlx60f0",
    "title": "قمر تحت ثلجه محيط أكبر من بحار الأرض! 🤯 🤯 #فضاء #shorts",
    "published": "2026-11-12T17:37:03Z",
-   "views": 784,
+   "views": 786,
    "likes": 13,
    "duration": "PT51S"
   },
@@ -211,7 +227,7 @@
    "id": "QcOWE5mS9nM",
    "title": "ليش بير زمزم ما يخلص؟ 🤯 #زمزم #shorts",
    "published": "2026-11-12T14:15:49Z",
-   "views": 17373,
+   "views": 17379,
    "likes": 375,
    "duration": "PT1M1S"
   },
@@ -219,7 +235,7 @@
    "id": "CWAFQoV8s3Y",
    "title": "فوهة ضخمة في السعودية.. أرضها بيضا زي الثلج! 🤯 #السعودية #sh",
    "published": "2026-11-12T13:21:23Z",
-   "views": 5263,
+   "views": 5264,
    "likes": 117,
    "duration": "PT48S"
   },
@@ -587,7 +603,7 @@
    "id": "8Baeu09-X2g",
    "title": "كتاب عمره 600 سنة.. لا أحد يستطيع قراءته.. #shorts",
    "published": "2026-10-26T18:06:05Z",
-   "views": 413,
+   "views": 414,
    "likes": 11,
    "duration": "PT39S"
   },
