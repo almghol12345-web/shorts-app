@@ -306,3 +306,4 @@
 {"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-16T18:06:02+00:00", "topic": "makkah clock", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-17T12:32:08+00:00", "topic": "makkah clock", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: تمام جدوله اليوم، أهم شي تأكد من المعلومات (١٧ ديسمبر ٣:٣١ م). تحقق أخير: كل الأرقام مطابقة للمصادر"}
