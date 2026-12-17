@@ -258,7 +258,7 @@ def s_mosaic(span):
                    fill=(110, 80, 50), width=44)
         k = M.ease((t - 0.4) / (span * 0.6))
         K.write(over, W, 900, f"+{arabic_amount(int(90 * k))} مليون", 220, 1.0 if k > 0 else 0, font="number")
-        K.write(over, W, 1170, "حبة موزاييك", 140, 1.0 if k > 0 else 0, INK)
+        K.write(over, W, 1170, "قطعة فسيفساء", 140, 1.0 if k > 0 else 0, INK)
         return K.finish(sheet(), over)
     return f
 
