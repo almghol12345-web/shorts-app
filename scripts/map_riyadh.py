@@ -86,9 +86,9 @@ def canvas() -> tuple[Image.Image, ImageDraw.ImageDraw]:
 
 
 def finish(base: Image.Image, over: Image.Image) -> Image.Image:
-    img = base.convert("RGBA")
-    img.alpha_composite(over.reduce(SS))
-    return img
+    """Paper + drawn layer, with the hand-made feel (boil, wash, shadow, desk props): shorts/soul.py."""
+    from shorts import soul
+    return soul.finish(base, over.reduce(SS))
 
 
 @lru_cache(maxsize=64)

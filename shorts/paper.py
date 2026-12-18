@@ -403,7 +403,8 @@ class Shot:
 
 
 def compose(shot: Shot, t: float) -> Image.Image:
-    img = shot.frame(t).convert("RGBA")
+    from shorts import soul
+    img = soul.push_in(shot.frame(t).convert("RGBA"), t / max(shot.seconds, 0.1))
     img.alpha_composite(vignette())
     if shot.line1:
         put_caption(img, shot.line1, shot.line2, t)
