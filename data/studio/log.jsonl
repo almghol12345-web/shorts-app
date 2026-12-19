@@ -319,3 +319,4 @@
 {"at": "2026-12-18T17:21:13+00:00", "topic": "camel water", "event": "advance", "stage": "storyboard", "by": "quality-gate", "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-18T17:21:13+00:00", "topic": "camel water", "event": "advance", "stage": "render", "by": "quality-gate", "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
 {"at": "2026-12-18T17:21:13+00:00", "topic": "camel water", "event": "advance", "stage": "qa", "by": "quality-gate", "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف"}
+{"at": "2026-12-19T19:40:24+00:00", "topic": "camel water", "event": "advance", "stage": "approved", "by": "owner", "note": "موافقة المالك: نزلنا هذا أول (١٩ ديسمبر ١٠:٣٩ م). المهرجان شغال لين ٩ يناير"}
