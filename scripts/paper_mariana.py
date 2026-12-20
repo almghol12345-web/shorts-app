@@ -47,7 +47,7 @@ def mix(a, b, q):
     return tuple(int(a[i] + (b[i] - a[i]) * q) for i in range(3))
 
 
-def water(d, top, t, bottom=3840, dark_at=None, seed=0, waves=True):
+def water(over, d, top, t, bottom=3840, dark_at=None, seed=0, waves=True):
     """Water from `top` down, getting darker with depth, with marine snow drifting down."""
     dark_at = dark_at or bottom
     n = 48
@@ -60,12 +60,14 @@ def water(d, top, t, bottom=3840, dark_at=None, seed=0, waves=True):
         d.polygon(pts + [(W * 2 + 80, top + 30), (-40, top + 30)], fill=S.SEA_B + (255,))
         d.line(pts, fill=INK, width=5, joint="curve")
     rng = np.random.default_rng(60 + seed)
+    L, d = lay()
     for i in range(90):                                          # marine snow
         x0, y0 = rng.uniform(0, W * 2), rng.uniform(top + 200, bottom)
         y = top + 200 + (y0 - top - 200 + t * 30) % max(1, bottom - top - 200)
         x = x0 + 12 * math.sin(t + i)
         r = rng.uniform(2, 5)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(220, 230, 240, int(90 + 80 * ((y - top) / (bottom - top)))))
+    over.alpha_composite(L)
 
 
 def sky(d, t, y1):
@@ -77,15 +79,16 @@ def sky(d, t, y1):
 
 def seabed(over, d, rim, bottom, x_rim=(520, 1640), x_bot=(860, 1300), t=0.0):
     """The ocean floor with the trench cut into it, sketched rock with hatching."""
+    low = max(bottom + 900, 3900)
     left = [(-40, rim), (x_rim[0] - 120, rim + 10), (x_rim[0], rim + 40), (x_rim[0] + 120, rim + 400),
-            (x_bot[0], bottom - 60), (x_bot[0] + 40, bottom), (-40, bottom + 900)]
+            (x_bot[0], bottom - 60), (x_bot[0] + 60, bottom), (W, bottom + 12), (W, low), (-40, low)]
     right = [(W * 2 + 40, rim), (x_rim[1] + 120, rim + 10), (x_rim[1], rim + 40), (x_rim[1] - 120, rim + 420),
-             (x_bot[1], bottom - 60), (x_bot[1] - 40, bottom), (W * 2 + 40, bottom + 900)]
-    floor = [(x_bot[0], bottom), (x_bot[1], bottom), (x_bot[1], bottom + 900), (x_bot[0], bottom + 900)]
-    for poly, col in ((floor, ROCK_D), (left, ROCK), (right, ROCK_D)):
+             (x_bot[1], bottom - 60), (x_bot[1] - 60, bottom), (W, bottom + 12), (W, low), (W * 2 + 40, low)]
+    for poly, col in ((left, ROCK), (right, ROCK_D)):
         d.polygon(poly, fill=col + (255,))
         S.hatch(over, poly, spacing=30, angle=-0.8, colour=(40, 30, 24, 90), width=3)
-        d.line(poly[:-1], fill=INK, width=7, joint="curve")
+        d.line(poly[:7], fill=INK, width=7, joint="curve")
+    d.rectangle((x_bot[0] + 60, bottom + 4, x_bot[1] - 60, bottom + 40), fill=(150, 140, 120, 255))     # the soft ooze
 
 
 def ruler(d, x, y_top, y_bot, km_top, km_bot, every=2, colour=INK, side=1):
@@ -124,6 +127,17 @@ def bracket(d, x, y0, y1, k=1.0, colour=RED, w=10):
         d.line((x - 40, y, x + 40, y), fill=colour + (240,), width=w)
 
 
+def canvas():
+    return K.canvas()
+
+
+def lay():
+    """A clear layer for see-through things (light, snow, the bag, the fish); composite it onto the overlay.
+    Pillow replaces RGBA pixels instead of blending them, so translucent shapes need their own layer."""
+    im = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
+    return im, ImageDraw.Draw(im)
+
+
 # ------------------------------------------------------------------ shots ------------------
 SURF, PXKM = 1150, 165                      # the to-scale cross-section: surface y and px per km
 BOTTOM = SURF + 10.935 * PXKM
@@ -131,9 +145,9 @@ BOTTOM = SURF + 10.935 * PXKM
 
 def s_hook(span):
     def f(t):
-        over, d = K.canvas()
+        over, d = canvas()
         sky(d, t, SURF)
-        water(d, SURF, t, bottom=3400)
+        water(over, d, SURF, t, bottom=3400)
         k = M.ease((t - 0.2) / (span * 0.5))
         drop = (1 - k) * 2100
         h = 8.849 * PXKM
@@ -214,7 +228,7 @@ def globe(lon0: float = 140.0, lat0: float = 14.0, R: int = 760) -> Image.Image:
 
 def s_globe(span):
     def f(t):
-        over, d = K.canvas()
+        over, d = canvas()
         R = 760
         g = globe(140.0, 14.0, R)
         gx, gy = W - g.width // 2, 1650 - g.height // 2
@@ -224,7 +238,7 @@ def s_globe(span):
         M.stroke(d, M.wobble(pts, 4, 3), (t - 0.2) / 0.9, 22)
         px, py = pts[0]
         M.pin(d, px, py, (t - 0.9) / 0.5, s=1.8)
-        K.write(over, px - 420, py + 120, "ماريانا", 150, (t - 1.0) / 0.4)
+        K.write(over, px + 330, py + 150, "ماريانا", 150, (t - 1.0) / 0.4)
         k = M.ease((t - 0.6) / (span * 0.7))
         K.write(over, W, 2780, f"{arabic_amount(int(10935 * k)).replace('،', '')} متر", 200, 1.0 if k > 0 else 0, RED,
                 font="number")
@@ -249,14 +263,14 @@ def jet(d, x, y, s, colour=(236, 238, 242), facing=1, line=INK):
 
 def s_plane(span):
     def f(t):
-        over, d = K.canvas()
+        over, d = canvas()
         px = 110                                                  # px per km here: 10 km up and 11 km down
         surf = 700 + 10 * px
         bot = surf + 10.935 * px
         d.rectangle((0, 0, W * 2, surf), fill=(222, 234, 240, 255))
         S.cloud(d, 400 + 20 * t, 1200, 0.9)
         S.cloud(d, 1500 + 12 * t, 1450, 0.7)
-        water(d, surf, t, bottom=3400)
+        water(over, d, surf, t, bottom=3400)
         seabed(over, d, surf + 6.0 * px, bot, x_rim=(700, 1700), x_bot=(1000, 1360), t=t)
         jet(d, 1180 + 30 * math.sin(t), 760, 520)
         ruler(d, 320, 760, surf, -10, 0, every=5)
@@ -269,8 +283,8 @@ def s_plane(span):
             jet(d, 1180, gy, 520, colour=(236, 238, 242), line=RED)
         q = (t - span * 0.75) / 0.4
         bracket(d, 1560, gy, bot, q)
-        K.write(over, 1800, (gy + bot) / 2 - 120, "ما يوصل!", 120, (q - 0.3) / 0.5)
-        K.write(over, 1700, 640, "١٠ كيلو", 120, (t - 0.2) / 0.4, INK, font="number")
+        K.write(over, 640, bot - 40, "ما يوصل!", 140, (q - 0.3) / 0.5)
+        K.write(over, 640, 900, "١٠ كيلو", 130, (t - 0.2) / 0.4, INK, font="number")
         return K.finish(sheet(), over)
     return f
 
@@ -292,13 +306,15 @@ def fridge(d, x, y, s, k):
 
 def s_cold(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3200, dark_at=1500, waves=False)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3200, dark_at=1500, waves=False)
         k = M.ease((t - 0.1) / (span * 0.6))
+        lyr, dl = lay()
         for i in range(7):                                       # sunbeams that die out
             x = 300 + i * 260 + 40 * math.sin(t + i)
             L = 300 + 900 * (1 - k)
-            d.polygon([(x - 40, 560), (x + 40, 560), (x + 90, 560 + L), (x - 10, 560 + L)], fill=(255, 250, 220, int(70 * (1 - k * 0.8))))
+            dl.polygon([(x - 40, 560), (x + 40, 560), (x + 90, 560 + L), (x - 10, 560 + L)], fill=(255, 250, 220, int(70 * (1 - k * 0.8))))
+        over.alpha_composite(lyr)
         K.write(over, W, 1200, "ظلام", 230, (t - 0.3) / 0.4, (235, 235, 240))
         fridge(d, 760, 2250, 900, k)
         tx, ty0, ty1 = 1560, 1750, 2650                          # thermometer down to 4
@@ -313,8 +329,8 @@ def s_cold(span):
 
 def s_pressure(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=1200, waves=False)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=1200, waves=False)
         base = 2820
         cx = W
         d.ellipse((cx - 120, base - 120, cx + 120, base + 120), fill=(240, 240, 236, 255), outline=INK, width=10)  # a little sphere
@@ -325,16 +341,16 @@ def s_pressure(span):
             x = cx - 640 + c_ * 320 + (r_ % 2) * 60
             y = base - 200 - r_ * 140
             jet(d, x, y, 300, facing=1 if r_ % 2 else -1)
-        K.count(over, 420, 1100, n, 240, (255, 236, 160))
-        K.write(over, 420, 1360, "جامبو", 130, 1.0 if n else 0, (235, 235, 240))
+        K.count(over, 1700, 900, n, 240, (255, 236, 160))
+        K.write(over, 1100, 900, "جامبو", 190, 1.0 if n else 0, (235, 235, 240))
         return K.finish(sheet(True), over)
     return f
 
 
 def s_myth(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=900, waves=False, seed=2)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=900, waves=False, seed=2)
         K.write(over, W, 1500, "مستحيل؟", 220, (t - 0.2) / 0.4, (235, 235, 240))
         q = (t - span * 0.5) / 0.35
         if q > 0:
@@ -346,15 +362,20 @@ def s_myth(span):
             a = int(255 * max(0.0, math.sin(t * 2 + i * 2)))
             x, y = 400 + i * 640, 2700 + 80 * math.sin(i)
             for dx in (-22, 22):
-                d.ellipse((x + dx - 9, y - 9, x + dx + 9, y + 9), fill=(255, 250, 200, a))
+                d.ellipse((x + dx - 9, y - 9, x + dx + 9, y + 9), fill=mix(DEEP, (255, 250, 200), a / 255) + (255,))
         return K.finish(sheet(True), over)
     return f
 
 
-def lamp(d, x, y, ang, L=1600, spread=0.28, a=70):
-    p1 = (x + L * math.cos(ang - spread), y + L * math.sin(ang - spread))
-    p2 = (x + L * math.cos(ang + spread), y + L * math.sin(ang + spread))
-    d.polygon([(x, y), p1, p2], fill=(255, 250, 210, a))
+def lamp(over, x, y, ang, L=1600, spread=0.28, a=70):
+    """A soft cone of light, brighter near the lamp (two see-through cones, one inside the other)."""
+    for q in (1.0, 0.5):
+        lyr, d = lay()
+        Lq = L * q
+        p1 = (x + Lq * math.cos(ang - spread * q), y + Lq * math.sin(ang - spread * q))
+        p2 = (x + Lq * math.cos(ang + spread * q), y + Lq * math.sin(ang + spread * q))
+        d.polygon([(x, y), p1, p2], fill=(255, 248, 200, int(a * 0.8)))
+        over.alpha_composite(lyr)
 
 
 def trieste(d, x, y, s, t=0.0):
@@ -389,16 +410,18 @@ def clock(hours: float) -> Image.Image:
 
 def s_dive(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=2400, waves=False, seed=3)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=2400, waves=False, seed=3)
         k = M.ease((t - 0.2) / (span * 0.85))
         y = 1000 + 1500 * k
-        lamp(d, W, y + 200, math.pi / 2, 900, 0.35, 60)
+        lamp(over, W, y + 200, math.pi / 2, 900, 0.35, 60)
         trieste(d, W, y, 620, t)
         hours = 4 + 47 / 60
         c = clock(hours * k).rotate(-5, expand=True, resample=Image.BICUBIC)
         over.alpha_composite(c, (1460, 900))
-        K.write(over, 1740, 1560, f"{arabic_amount(int(hours * k))} ساعات", 120, 1.0 if k > 0 else 0, (255, 236, 160), font="number")
+        mins = int(round(hours * 60 * k))
+        hm = f"{mins // 60}:{mins % 60:02d}".translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+        K.write(over, 1740, 1580, hm, 150, 1.0 if k > 0 else 0, (255, 236, 160), font="number")
         K.write(over, 430, 1050, "١٩٦٠", 200, (t - 0.2) / 0.4, (255, 236, 160), font="number")
         return K.finish(sheet(True), over)
     return f
@@ -422,15 +445,17 @@ def snailfish(d, x, y, s, t, facing=-1):
 
 def s_fish(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=1000, waves=False, seed=4)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=1000, waves=False, seed=4)
         d.rectangle((0, 2780, W * 2, 3840), fill=(60, 58, 64, 255))
         d.line([(x, 2780 + 14 * math.sin(x / 120)) for x in range(0, W * 2 + 40, 40)], fill=(150, 150, 150), width=5)
-        lamp(d, 200, 700, 0.9, 2600, 0.3, 50)
+        lamp(over, 200, 700, 0.9, 2600, 0.3, 50)
+        lyr, dl = lay()
         for i in range(5):
             x = 2300 - ((t * (120 + 30 * i) + i * 520) % 2700)
             y = 1600 + i * 230 + 30 * math.sin(t + i)
-            snailfish(d, x, y, 260 - i * 20, t)
+            snailfish(dl, x, y, 440 - i * 40, t)
+        over.alpha_composite(lyr)
         rng = np.random.default_rng(8)
         for i in range(12):                                      # little shrimp-like amphipods on the floor
             x = rng.uniform(100, 2060) + 20 * math.sin(t * 2 + i)
@@ -444,27 +469,36 @@ def s_fish(span):
     return f
 
 
-def plastic_bag(d, x, y, s, t):
-    sway = 0.06 * s * math.sin(t * 1.4)
-    body = [(x - 0.32 * s, y - 0.2 * s), (x - 0.2 * s + sway, y - 0.45 * s), (x - 0.08 * s, y - 0.22 * s),
-            (x + 0.08 * s, y - 0.22 * s), (x + 0.22 * s + sway, y - 0.48 * s), (x + 0.34 * s, y - 0.18 * s),
-            (x + 0.4 * s, y + 0.3 * s), (x + 0.1 * s, y + 0.42 * s), (x - 0.38 * s, y + 0.34 * s)]
-    pts = S.smooth(body, 2)
-    d.polygon(pts, fill=(238, 240, 246, 190))
-    d.line(pts + [pts[0]], fill=(200, 206, 220, 255), width=6, joint="curve")
-    for i in range(5):                                           # crinkles
-        a = x - 0.25 * s + i * 0.12 * s
-        d.line((a, y - 0.05 * s, a + 0.08 * s + sway * 0.3, y + 0.25 * s), fill=(190, 196, 214, 200), width=4)
+def plastic_bag(over, x, y, s, t):
+    """A thin grocery bag drifting and tilted: tall see-through body, two thin loop handles, crinkles."""
+    w, h = int(0.9 * s), int(1.1 * s)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = w / 2
+    top, bot = 0.30 * h, 0.95 * h
+    for hx in (-0.13, 0.13):                                      # thin loop handles
+        hc = cx + hx * s
+        d.ellipse((hc - 0.07 * s, 0.06 * h, hc + 0.07 * s, top + 0.06 * h), outline=(214, 220, 234, 235), width=int(0.018 * s))
+    body = S.smooth([(cx - 0.24 * s, top), (cx - 0.08 * s, top + 0.03 * h), (cx + 0.08 * s, top + 0.03 * h),
+                     (cx + 0.24 * s, top), (cx + 0.30 * s, bot - 0.1 * h), (cx + 0.18 * s, bot), (cx - 0.20 * s, bot),
+                     (cx - 0.31 * s, bot - 0.08 * h)], 2)
+    d.polygon(body, fill=(236, 240, 248, 170))
+    d.line(body + [body[0]], fill=(196, 204, 222, 255), width=6, joint="curve")
+    for i in range(6):                                            # crinkles
+        a = cx - 0.2 * s + i * 0.08 * s
+        d.line((a, top + 0.12 * h, a + 0.04 * s, bot - 0.08 * h), fill=(176, 186, 210, 190), width=4)
+    im = im.rotate(18 + 6 * math.sin(t * 1.2), expand=True, resample=Image.BICUBIC)
+    over.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
 
 
 def s_bag(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=900, waves=False, seed=5)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=900, waves=False, seed=5)
         d.rectangle((0, 2600, W * 2, 3840), fill=(72, 66, 64, 255))
         d.line([(x, 2600 + 18 * math.sin(x / 150)) for x in range(0, W * 2 + 40, 40)], fill=(150, 146, 140), width=6)
-        lamp(d, 1900, 600, 2.0, 2400, 0.25, 70)
-        plastic_bag(d, 1050, 2300 + 30 * math.sin(t), 700, t)
+        lamp(over, 1900, 600, 2.0, 2400, 0.25, 70)
+        plastic_bag(over, 1050, 2300 + 30 * math.sin(t), 700, t)
         bubble = (t - span * 0.45) / 0.8
         pts = M.ring_path(1050, 2300, 480, 420, seed=6)
         M.stroke(d, pts, bubble, 22)
@@ -476,10 +510,10 @@ def s_bag(span):
 
 def s_end(span):
     def f(t):
-        over, d = K.canvas()
+        over, d = canvas()
         surf = 1500
         d.ellipse((1640, 760, 1880, 1000), fill=(246, 238, 206, 255))
-        water(d, surf, t, bottom=3600, dark_at=2600, seed=6)
+        water(over, d, surf, t, bottom=3600, dark_at=2600, seed=6)
         seabed(over, d, surf + 6.0 * 120, surf + 10.935 * 120, x_rim=(620, 1540), x_bot=(980, 1180), t=t)
         jet(d, 600 + 60 * t, 1150, 300, colour=(200, 204, 214))
         x0 = 1080
@@ -498,9 +532,9 @@ MAKERS = [s_hook, s_globe, s_plane, s_cold, s_pressure, s_myth, s_question if Fa
 
 def s_question(span):
     def f(t):
-        over, d = K.canvas()
-        water(d, 560, t, bottom=3300, dark_at=900, waves=False, seed=7)
-        lamp(d, 300, 900, 0.5 + 0.5 * math.sin(t * 0.9), 2200, 0.22, 80)
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=900, waves=False, seed=7)
+        lamp(over, 300, 900, 0.5 + 0.5 * math.sin(t * 0.9), 2200, 0.22, 80)
         trieste(d, 300, 760, 340, t)
         K.write(over, W + 200, 1900, "؟", 520, (t - 0.1) / 0.3, (255, 236, 160))
         return K.finish(sheet(True), over)
