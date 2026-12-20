@@ -24,7 +24,7 @@ from shorts import paper as M  # noqa: E402
 from shorts import sketch as S  # noqa: E402
 from shorts.cards import arabic_amount  # noqa: E402
 
-TOPIC = "mariana trench"
+TOPIC = "mariana trench 2"
 W, H, SS = M.W, M.H, M.SS
 RED, INK = M.RED, M.INK
 DEEP = (14, 22, 46)
