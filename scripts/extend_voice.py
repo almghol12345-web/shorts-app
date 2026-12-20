@@ -1,7 +1,8 @@
 """Keep the first lines of an approved narration and append freshly voiced lines after them, when a script
 grows or its ending is rewritten (the approved part stays exactly as it was).
 usage: extend_voice.py orig.m4a orig.json keep_lines lines_dir out.m4a out_spans.json
-lines_dir holds line_<n>.<ext> for every line from keep_lines on (0-based over the new script)."""
+lines_dir holds line_<n>.<ext> for every line from keep_lines on (0-based over the new script); a file for a
+line before keep_lines replaces that one line in place, with the same pauses around it."""
 import glob
 import json
 import os
@@ -35,12 +36,18 @@ def main():
     for n in sizes:
         starts.append(w[i][1]); ends.append(w[i + n - 1][2]); i += n
     b = [0.0] + [(ends[k - 1] + starts[k]) / 2 for k in range(1, len(sizes))]
+    files = {int(os.path.basename(f).split('_')[1].split('.')[0]): f for f in glob.glob(os.path.join(lines_dir, 'line_*'))}
     out, spans = [], []
-    for k in range(keep):                                  # the approved lines, untouched
-        seg = orig[int(b[k] * SR):int(b[k + 1] * SR)]
+    for k in range(keep):                                  # the approved lines, untouched unless re-voiced
+        if k in files:
+            lead, trail = starts[k] - b[k], b[k + 1] - ends[k]
+            seg = np.concatenate([np.zeros(int(lead * SR)), trim(load(files[k])), np.zeros(int(trail * SR))])
+            print(f'line {k}: re-voiced in place')
+        else:
+            seg = orig[int(b[k] * SR):int(b[k + 1] * SR)]
         out.append(seg); spans.append(len(seg) / SR)
     gap = (starts[keep] - ends[keep - 1]) / 2              # the same pause the voice used there
-    new = sorted(glob.glob(os.path.join(lines_dir, 'line_*')), key=lambda f: int(os.path.basename(f).split('_')[1].split('.')[0]))
+    new = [files[k] for k in sorted(files) if k >= keep]
     for j, f in enumerate(new):
         a = trim(load(f))
         tail = 0.6 if j == len(new) - 1 else gap
