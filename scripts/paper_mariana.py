@@ -469,41 +469,67 @@ def s_fish(span):
     return f
 
 
-def plastic_bag(over, x, y, s, t):
-    """A thin grocery bag drifting and tilted: tall see-through body, two thin loop handles, crinkles."""
-    w, h = int(0.9 * s), int(1.1 * s)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    cx = w / 2
-    top, bot = 0.30 * h, 0.95 * h
-    for hx in (-0.13, 0.13):                                      # thin loop handles
-        hc = cx + hx * s
-        d.ellipse((hc - 0.07 * s, 0.06 * h, hc + 0.07 * s, top + 0.06 * h), outline=(214, 220, 234, 235), width=int(0.018 * s))
-    body = S.smooth([(cx - 0.24 * s, top), (cx - 0.08 * s, top + 0.03 * h), (cx + 0.08 * s, top + 0.03 * h),
-                     (cx + 0.24 * s, top), (cx + 0.30 * s, bot - 0.1 * h), (cx + 0.18 * s, bot), (cx - 0.20 * s, bot),
-                     (cx - 0.31 * s, bot - 0.08 * h)], 2)
-    d.polygon(body, fill=(236, 240, 248, 170))
-    d.line(body + [body[0]], fill=(196, 204, 222, 255), width=6, joint="curve")
-    for i in range(6):                                            # crinkles
-        a = cx - 0.2 * s + i * 0.08 * s
-        d.line((a, top + 0.12 * h, a + 0.04 * s, bot - 0.08 * h), fill=(176, 186, 210, 190), width=4)
-    im = im.rotate(18 + 6 * math.sin(t * 1.2), expand=True, resample=Image.BICUBIC)
-    over.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+METAL = (172, 182, 196)
+SHINE = (238, 242, 248)
 
 
-def s_bag(span):
+def amphipod(d, x, y, s, t, walk=True):
+    """Hirondellea gigas in side view: a curled shrimp-like body of shell plates with a silver aluminium
+    sheen, two antennae, little legs; s ~ body length in px."""
+    cx, cy, R = x, y + 0.30 * s, 0.42 * s
+    n = 11
+    pts = []
+    for i in range(n):                                            # head (i=0) on the left, tail on the right
+        a = math.radians(205 + 130 * i / (n - 1))
+        pts.append((cx + R * math.cos(a), cy + R * math.sin(a) * 0.8))
+    for i in range(n):                                            # legs under the body
+        px, py = pts[i]
+        sw = 0.03 * s * math.sin(t * 9 + i) if walk else 0
+        d.line((px, py + 0.05 * s, px - 0.03 * s + sw, py + 0.22 * s), fill=(150, 156, 168, 255), width=max(3, int(0.012 * s)))
+    hx, hy = pts[0]
+    for k, ang in enumerate((-2.6, -2.9)):                        # antennae
+        wig = 0.06 * math.sin(t * 4 + k)
+        L = 0.55 * s
+        d.line([(hx, hy), (hx + L * 0.5 * math.cos(ang + wig), hy + L * 0.5 * math.sin(ang + wig) - 0.05 * s),
+                (hx + L * math.cos(ang + wig * 2), hy + L * math.sin(ang + wig * 2))], fill=(150, 156, 168, 255),
+               width=max(3, int(0.012 * s)), joint="curve")
+    tx, ty = pts[-1]
+    for sgn in (-1, 1):                                           # tail forks
+        d.line((tx, ty, tx + 0.12 * s, ty + sgn * 0.07 * s + 0.08 * s), fill=METAL + (255,), width=max(3, int(0.02 * s)))
+    for i in reversed(range(n)):                                  # shell plates, tail first
+        px, py = pts[i]
+        r = (0.10 - 0.045 * i / (n - 1)) * s
+        d.ellipse((px - r, py - r * 1.05, px + r, py + r * 1.05), fill=METAL + (255,), outline=INK, width=max(2, int(0.008 * s)))
+        d.arc((px - r * 0.7, py - r * 0.9, px + r * 0.7, py + r * 0.3), 200, 330, fill=SHINE + (255,), width=max(2, int(0.014 * s)))
+    r0 = 0.12 * s
+    d.ellipse((hx - r0, hy - r0, hx + r0, hy + r0), fill=METAL + (255,), outline=INK, width=max(2, int(0.008 * s)))
+    d.ellipse((hx - 0.05 * s, hy - 0.05 * s, hx + 0.01 * s, hy + 0.01 * s), fill=(30, 26, 30, 255))
+    k = int(t * 3) % n                                            # a glint running along the shell
+    gx, gy = pts[k]
+    g = 0.05 * s
+    d.line((gx - g, gy - 0.06 * s, gx + g, gy - 0.06 * s), fill=(255, 255, 255, 255), width=max(2, int(0.01 * s)))
+    d.line((gx, gy - 0.06 * s - g, gx, gy - 0.06 * s + g), fill=(255, 255, 255, 255), width=max(2, int(0.01 * s)))
+
+
+def s_armor(span):
     def f(t):
         over, d = canvas()
         water(over, d, 560, t, bottom=3300, dark_at=900, waves=False, seed=5)
-        d.rectangle((0, 2600, W * 2, 3840), fill=(72, 66, 64, 255))
-        d.line([(x, 2600 + 18 * math.sin(x / 150)) for x in range(0, W * 2 + 40, 40)], fill=(150, 146, 140), width=6)
-        lamp(over, 1900, 600, 2.0, 2400, 0.25, 70)
-        plastic_bag(over, 1050, 2300 + 30 * math.sin(t), 700, t)
-        bubble = (t - span * 0.45) / 0.8
-        pts = M.ring_path(1050, 2300, 480, 420, seed=6)
-        M.stroke(d, pts, bubble, 22)
-        K.write(over, 1080, 1500, "كيس بلاستيك!", 200, (bubble - 0.5) / 0.5)
-        K.write(over, 560, 2850, "١٠٨٩٨ متر", 120, (t - 0.4) / 0.4, (255, 236, 160), font="number")
+        d.rectangle((0, 2650, W * 2, 3840), fill=(72, 66, 64, 255))
+        d.line([(x, 2650 + 18 * math.sin(x / 150)) for x in range(0, W * 2 + 40, 40)], fill=(150, 146, 140), width=6)
+        for i in range(4):                                        # little ones walking on the floor
+            x = 2300 - ((t * (90 + 20 * i) + i * 640) % 2700)
+            amphipod(d, x, 2560, 150, t + i)
+        lamp(over, 1950, 600, 2.05, 2300, 0.26, 60)
+        cx, cy, R = 1060, 1780, 600                               # the lens
+        q = M.ease((t - 0.2) / 0.5)
+        if q > 0:
+            d.line((cx + R * 0.72, cy + R * 0.72, cx + R * 1.15, cy + R * 1.2), fill=(110, 80, 50, 255), width=60)
+            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=mix(DEEP, (120, 150, 190), 0.55 * q) + (255,), outline=INK, width=18)
+            amphipod(d, cx + 40, cy - 120, 1000 * q, t, walk=False)
+            d.arc((cx - R + 50, cy - R + 50, cx + R - 50, cy + R - 50), 200, 250, fill=(255, 255, 255, 255), width=14)
+        K.write(over, W, 980, "درع ألمنيوم!", 200, (t - span * 0.45) / 0.5)
+        K.write(over, 560, 2850, "٣ سنتي", 130, (t - 0.6) / 0.4, (255, 236, 160), font="number")
         return K.finish(sheet(True), over)
     return f
 
@@ -519,15 +545,14 @@ def s_end(span):
         x0 = 1080
         trieste(d, x0 - 300, surf - 10 - 40 * math.sin(t), 260, t)
         by = surf + 10.935 * 120 - 40
-        a = int(255 * (0.6 + 0.4 * math.sin(t * 3)))
-        d.ellipse((x0 - 40, by - 40, x0 + 40, by + 40), fill=(250, 250, 255, a))
-        M.stroke(d, M.ring_path(x0, by, 110, 90, seed=2), (t - 0.8) / 0.6, 14)
+        amphipod(d, x0, by - 20, 110, t)
+        M.stroke(d, M.ring_path(x0, by - 10, 120, 95, seed=2), (t - 0.8) / 0.6, 14)
         K.write(over, W, 1200, "سبحان الله", 240, (t - 0.3) / 0.6, M.GOLD, font="number")
         return K.finish(sheet(True), over)
     return f
 
 
-MAKERS = [s_hook, s_globe, s_plane, s_cold, s_pressure, s_myth, s_question if False else None, s_fish, s_dive, s_bag, s_end]
+MAKERS = [s_hook, s_globe, s_plane, s_cold, s_pressure, s_myth, None, s_fish, s_dive, s_armor, s_end]
 
 
 def s_question(span):
