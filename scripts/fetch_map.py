@@ -75,7 +75,10 @@ def saudi() -> None:
     url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
     data = json.loads(get(url))
     keep = {"SAU", "YEM", "OMN", "ARE", "QAT", "BHR", "KWT", "IRQ", "JOR", "EGY", "ISR", "PSX", "SYR", "IRN",
-            "SDN", "ERI"}
+            "SDN", "ERI",
+            # the rest of the land inside the region frame, so no land shows as sea (Red Sea, 20 Dec)
+            "ETH", "DJI", "SOM", "SOL", "SSD", "LBY", "TCD", "KEN", "UGA", "CAF", "LBN", "TUR", "CYP",
+            "PAK", "AFG", "TKM", "AZE", "ARM", "GEO", "UZB"}
     feats = [f for f in data["features"] if f["properties"].get("ADM0_A3") in keep]
     (OUT / "saudi.json").write_text(json.dumps({"type": "FeatureCollection", "features": [
         {"type": "Feature", "properties": {"a3": f["properties"]["ADM0_A3"]}, "geometry": f["geometry"]}
