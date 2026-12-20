@@ -392,41 +392,6 @@ def trieste(d, x, y, s, t=0.0):
               outline=INK, width=5)
 
 
-def clock(hours: float) -> Image.Image:
-    im = M.card(520, 520, seed=150)
-    d = ImageDraw.Draw(im)
-    cx, cy, R = 300, 300, 200
-    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(252, 250, 244, 255), outline=INK, width=10)
-    for i in range(12):
-        a = i * math.pi / 6
-        d.line((cx + (R - 30) * math.sin(a), cy - (R - 30) * math.cos(a), cx + (R - 8) * math.sin(a), cy - (R - 8) * math.cos(a)),
-               fill=INK, width=6)
-    ah, am = hours / 12 * 2 * math.pi, (hours % 1) * 2 * math.pi
-    d.line((cx, cy, cx + 100 * math.sin(ah), cy - 100 * math.cos(ah)), fill=INK, width=14)
-    d.line((cx, cy, cx + 160 * math.sin(am), cy - 160 * math.cos(am)), fill=RED, width=8)
-    d.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), fill=INK)
-    return im
-
-
-def s_dive(span):
-    def f(t):
-        over, d = canvas()
-        water(over, d, 560, t, bottom=3300, dark_at=2400, waves=False, seed=3)
-        k = M.ease((t - 0.2) / (span * 0.85))
-        y = 1000 + 1500 * k
-        lamp(over, W, y + 200, math.pi / 2, 900, 0.35, 60)
-        trieste(d, W, y, 620, t)
-        hours = 4 + 47 / 60
-        c = clock(hours * k).rotate(-5, expand=True, resample=Image.BICUBIC)
-        over.alpha_composite(c, (1460, 900))
-        mins = int(round(hours * 60 * k))
-        hm = f"{mins // 60}:{mins % 60:02d}".translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
-        K.write(over, 1740, 1580, hm, 150, 1.0 if k > 0 else 0, (255, 236, 160), font="number")
-        K.write(over, 430, 1050, "١٩٦٠", 200, (t - 0.2) / 0.4, (255, 236, 160), font="number")
-        return K.finish(sheet(True), over)
-    return f
-
-
 def snailfish(d, x, y, s, t, facing=-1):
     """The Mariana snailfish: small, pale pink and see-through, a soft tadpole body."""
     fx = facing
@@ -469,67 +434,199 @@ def s_fish(span):
     return f
 
 
-METAL = (172, 182, 196)
-SHINE = (238, 242, 248)
+GLOW = (150, 240, 255)
 
 
-def amphipod(d, x, y, s, t, walk=True):
-    """Hirondellea gigas in side view: a curled shrimp-like body of shell plates with a silver aluminium
-    sheen, two antennae, little legs; s ~ body length in px."""
-    cx, cy, R = x, y + 0.30 * s, 0.42 * s
-    n = 11
-    pts = []
-    for i in range(n):                                            # head (i=0) on the left, tail on the right
-        a = math.radians(205 + 130 * i / (n - 1))
-        pts.append((cx + R * math.cos(a), cy + R * math.sin(a) * 0.8))
-    for i in range(n):                                            # legs under the body
-        px, py = pts[i]
-        sw = 0.03 * s * math.sin(t * 9 + i) if walk else 0
-        d.line((px, py + 0.05 * s, px - 0.03 * s + sw, py + 0.22 * s), fill=(150, 156, 168, 255), width=max(3, int(0.012 * s)))
-    hx, hy = pts[0]
-    for k, ang in enumerate((-2.6, -2.9)):                        # antennae
-        wig = 0.06 * math.sin(t * 4 + k)
-        L = 0.55 * s
-        d.line([(hx, hy), (hx + L * 0.5 * math.cos(ang + wig), hy + L * 0.5 * math.sin(ang + wig) - 0.05 * s),
-                (hx + L * math.cos(ang + wig * 2), hy + L * math.sin(ang + wig * 2))], fill=(150, 156, 168, 255),
-               width=max(3, int(0.012 * s)), joint="curve")
-    tx, ty = pts[-1]
-    for sgn in (-1, 1):                                           # tail forks
-        d.line((tx, ty, tx + 0.12 * s, ty + sgn * 0.07 * s + 0.08 * s), fill=METAL + (255,), width=max(3, int(0.02 * s)))
-    for i in reversed(range(n)):                                  # shell plates, tail first
-        px, py = pts[i]
-        r = (0.10 - 0.045 * i / (n - 1)) * s
-        d.ellipse((px - r, py - r * 1.05, px + r, py + r * 1.05), fill=METAL + (255,), outline=INK, width=max(2, int(0.008 * s)))
-        d.arc((px - r * 0.7, py - r * 0.9, px + r * 0.7, py + r * 0.3), 200, 330, fill=SHINE + (255,), width=max(2, int(0.014 * s)))
-    r0 = 0.12 * s
-    d.ellipse((hx - r0, hy - r0, hx + r0, hy + r0), fill=METAL + (255,), outline=INK, width=max(2, int(0.008 * s)))
-    d.ellipse((hx - 0.05 * s, hy - 0.05 * s, hx + 0.01 * s, hy + 0.01 * s), fill=(30, 26, 30, 255))
-    k = int(t * 3) % n                                            # a glint running along the shell
-    gx, gy = pts[k]
-    g = 0.05 * s
-    d.line((gx - g, gy - 0.06 * s, gx + g, gy - 0.06 * s), fill=(255, 255, 255, 255), width=max(2, int(0.01 * s)))
-    d.line((gx, gy - 0.06 * s - g, gx, gy - 0.06 * s + g), fill=(255, 255, 255, 255), width=max(2, int(0.01 * s)))
+def halo(over, blobs, blur=10):
+    """Soft light: bright blobs drawn at quarter size, blurred, scaled up and laid over the scene."""
+    q = 4
+    im = Image.new("RGBA", (W * SS // q, H * SS // q), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for x, y, r, col, a in blobs:
+        d.ellipse(((x - r) / q, (y - r) / q, (x + r) / q, (y + r) / q), fill=col + (int(max(0, min(255, a))),))
+    im = im.filter(ImageFilter.GaussianBlur(blur)).resize((W * SS, H * SS), Image.BILINEAR)
+    over.alpha_composite(im)
 
 
-def s_armor(span):
+def jelly(d, x, y, s, t, col=GLOW):
+    """A see-through jellyfish: a pulsing bell and wavy trailing threads (draw on a lay() layer)."""
+    p = 1 + 0.08 * math.sin(t * 3 + x)
+    d.chord((x - 0.5 * s * p, y - 0.4 * s, x + 0.5 * s * p, y + 0.4 * s), 180, 360, fill=col + (110,), outline=col + (230,), width=5)
+    for i in range(7):
+        x0 = x - 0.4 * s + i * 0.133 * s
+        pts = [(x0 + 0.06 * s * math.sin(t * 2 + i + u * 3), y + u * s * 1.4) for u in np.linspace(0, 1, 8)]
+        d.line(pts, fill=col + (170,), width=4, joint="curve")
+
+
+def fishshape(d, x, y, s, col, facing=-1, line=None):
+    fx = facing
+    d.polygon([(x - fx * 0.4 * s, y), (x - fx * 0.75 * s, y - 0.25 * s), (x - fx * 0.75 * s, y + 0.25 * s)], fill=col + (255,))
+    d.ellipse((x - 0.5 * s, y - 0.22 * s, x + 0.5 * s, y + 0.22 * s), fill=col + (255,), outline=line)
+    ex = x + fx * 0.28 * s
+    d.ellipse((ex - 0.05 * s, y - 0.08 * s, ex + 0.05 * s, y + 0.02 * s), fill=(250, 250, 250, 255))
+
+
+def s_glow(span):
     def f(t):
         over, d = canvas()
-        water(over, d, 560, t, bottom=3300, dark_at=900, waves=False, seed=5)
-        d.rectangle((0, 2650, W * 2, 3840), fill=(72, 66, 64, 255))
-        d.line([(x, 2650 + 18 * math.sin(x / 150)) for x in range(0, W * 2 + 40, 40)], fill=(150, 146, 140), width=6)
-        for i in range(4):                                        # little ones walking on the floor
-            x = 2300 - ((t * (90 + 20 * i) + i * 640) % 2700)
-            amphipod(d, x, 2560, 150, t + i)
-        lamp(over, 1950, 600, 2.05, 2300, 0.26, 60)
-        cx, cy, R = 1060, 1780, 600                               # the lens
-        q = M.ease((t - 0.2) / 0.5)
-        if q > 0:
-            d.line((cx + R * 0.72, cy + R * 0.72, cx + R * 1.15, cy + R * 1.2), fill=(110, 80, 50, 255), width=60)
-            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=mix(DEEP, (120, 150, 190), 0.55 * q) + (255,), outline=INK, width=18)
-            amphipod(d, cx + 40, cy - 120, 1000 * q, t, walk=False)
-            d.arc((cx - R + 50, cy - R + 50, cx + R - 50, cy + R - 50), 200, 250, fill=(255, 255, 255, 255), width=14)
-        K.write(over, W, 980, "درع ألمنيوم!", 200, (t - span * 0.45) / 0.5)
-        K.write(over, 560, 2850, "٣ سنتي", 130, (t - 0.6) / 0.4, (255, 236, 160), font="number")
+        water(over, d, 560, t, bottom=3300, dark_at=800, waves=False, seed=8)
+        lyr, dl = lay()
+        rng = np.random.default_rng(21)
+        spots = []
+        for i in range(7):                                        # jellyfish drifting, glowing
+            x, y = rng.uniform(150, 2000), rng.uniform(1600, 2800) - 40 * t
+            col = [GLOW, (120, 255, 170), (200, 160, 255)][i % 3]
+            jelly(dl, x, y, rng.uniform(120, 220), t + i, col)
+            spots.append((x, y, 140, col, 120 + 80 * math.sin(t * 3 + i)))
+        for k in range(4):                                        # little bursts, like fireworks
+            ph = (t * 0.7 + k * 0.25) % 1
+            cx, cy = 300 + k * 520, 1600 + (k % 2) * 900
+            for j in range(12):
+                a = j * math.pi / 6
+                r = 40 + 220 * ph
+                spots.append((cx + r * math.cos(a), cy + r * math.sin(a), 18, (255, 240, 160), 255 * (1 - ph)))
+        over.alpha_composite(lyr)
+        halo(over, spots, 8)
+        n_lit = min(3, int(max(0.0, t - 0.4) / 0.5))              # four fish: three light up, one stays dark
+        lit_spots = []
+        for i in range(4):
+            x = 1680 - i * 400
+            lit = i < n_lit
+            if lit:
+                lit_spots.append((x, 1000, 200, (255, 240, 150), 160))
+            fishshape(d, x, 1000, 300, (255, 246, 190) if lit else (40, 44, 60), line=(90, 96, 120))
+        if lit_spots:
+            halo(over, lit_spots, 10)
+        K.write(over, W, 1330, "٣ من ٤", 170, (t - 1.8) / 0.4, (255, 236, 160), font="number")
+        return K.finish(sheet(True), over)
+    return f
+
+
+def angler(d, x, y, s, t, mouth=0.3):
+    """A deep-sea anglerfish facing left: a dark lumpy body, a wide toothy mouth, a rod with a bulb."""
+    body = S.smooth([(x - 0.42 * s, y - 0.05 * s), (x - 0.30 * s, y - 0.36 * s), (x + 0.05 * s, y - 0.42 * s),
+                     (x + 0.40 * s, y - 0.22 * s), (x + 0.50 * s, y + 0.05 * s), (x + 0.35 * s, y + 0.32 * s),
+                     (x - 0.05 * s, y + 0.40 * s), (x - 0.38 * s, y + 0.25 * s)], 2)
+    d.polygon([(x + 0.48 * s, y), (x + 0.75 * s, y - 0.25 * s), (x + 0.72 * s, y + 0.25 * s)], fill=(52, 46, 52, 255),
+              outline=(110, 100, 110))
+    d.polygon(body, fill=(52, 46, 52, 255))
+    d.line(body + [body[0]], fill=(110, 100, 110), width=6, joint="curve")
+    m = 0.08 + 0.22 * mouth                                         # the mouth opens and shuts
+    up, lo = y - m * s, y + m * s + 0.05 * s
+    d.polygon([(x - 0.46 * s, up), (x - 0.05 * s, y - 0.02 * s), (x - 0.46 * s, lo)], fill=(18, 14, 20, 255))
+    for i in range(7):                                             # needle teeth along both jaws
+        u = i / 7
+        tx = x - 0.44 * s + 0.34 * s * u
+        yu = up + (y - 0.02 * s - up) * u
+        yl = lo + (y - 0.02 * s - lo) * u
+        d.polygon([(tx, yu), (tx + 0.025 * s, yu), (tx + 0.012 * s, yu + 0.08 * s)], fill=(240, 236, 220, 255))
+        d.polygon([(tx, yl), (tx + 0.025 * s, yl), (tx + 0.012 * s, yl - 0.08 * s)], fill=(240, 236, 220, 255))
+    ex, ey = x - 0.18 * s, y - 0.2 * s
+    d.ellipse((ex - 0.05 * s, ey - 0.05 * s, ex + 0.05 * s, ey + 0.05 * s), fill=(230, 230, 210, 255))
+    d.ellipse((ex - 0.02 * s, ey - 0.02 * s, ex + 0.02 * s, ey + 0.02 * s), fill=(10, 10, 10, 255))
+    sway = 0.04 * s * math.sin(t * 2)
+    rod = [(x - 0.10 * s, y - 0.40 * s), (x - 0.25 * s, y - 0.72 * s), (x - 0.55 * s + sway, y - 0.62 * s)]
+    d.line(rod, fill=(110, 100, 110), width=max(4, int(0.015 * s)), joint="curve")
+    return rod[-1]
+
+
+def s_angler(span):
+    def f(t):
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=700, waves=False, seed=9)
+        k = (t - 0.2) / (span * 0.7)
+        snap = k > 0.85
+        bx, by = angler(d, 1350, 2150, 1300, t, mouth=0.9 if snap else 0.25)
+        a = 0.75 + 0.25 * math.sin(t * 5)
+        halo(over, [(bx, by, 170, GLOW, 200 * a), (bx, by, 60, (240, 255, 255), 255)], 9)
+        d.ellipse((bx - 30, by - 30, bx + 30, by + 30), fill=(230, 255, 255, 255))
+        if not snap:                                               # a small fish swims to the light
+            fx = 200 + (bx - 300) * M.ease(max(0.0, k))
+            fishshape(d, fx, by + 40 + 20 * math.sin(t * 4), 150, (200, 170, 120), facing=1, line=(90, 80, 60))
+        K.write(over, 560, 1000, "لمبة!", 210, (t - 0.4) / 0.4, (255, 236, 160))
+        return K.finish(sheet(True), over)
+    return f
+
+
+def squid(d, x, y, s, t, col=(226, 120, 110)):
+    """A squid swimming up and to the right: mantle with fins, big eye, eight arms and two long tentacles."""
+    ang = -0.7
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def P(u, v):                                                   # u along the body, v across
+        return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+
+    for i in range(10):                                            # arms trail behind
+        v0 = -0.06 + i * 0.013
+        L = 0.75 if i in (3, 6) else 0.42
+        pts = [P(-0.05 - L * w, v0 * 1.5 + 0.05 * math.sin(t * 3 + i + w * 4) * w) for w in np.linspace(0, 1, 7)]
+        d.line(pts, fill=col + (255,), width=max(4, int(0.025 * s * (1 if L < 0.5 else 0.6))), joint="curve")
+    mantle = [P(-0.05, -0.12), P(0.4, -0.10), P(0.62, 0.0), P(0.4, 0.10), P(-0.05, 0.12)]
+    d.polygon(S.smooth(mantle, 2), fill=col + (255,), outline=(120, 50, 50, 255))
+    d.polygon([P(0.42, -0.08), P(0.6, -0.22), P(0.6, 0.0)], fill=col + (255,), outline=(120, 50, 50, 255))
+    d.polygon([P(0.42, 0.08), P(0.6, 0.22), P(0.6, 0.0)], fill=col + (255,), outline=(120, 50, 50, 255))
+    ex, ey = P(0.02, -0.03)
+    d.ellipse((ex - 0.05 * s, ey - 0.05 * s, ex + 0.05 * s, ey + 0.05 * s), fill=(250, 250, 240, 255), outline=(60, 30, 30))
+    d.ellipse((ex - 0.025 * s, ey - 0.025 * s, ex + 0.025 * s, ey + 0.025 * s), fill=(10, 10, 10, 255))
+    for i in range(8):                                             # spots
+        sx, sy = P(0.1 + i * 0.06, (-1) ** i * 0.04)
+        d.ellipse((sx - 6, sy - 6, sx + 6, sy + 6), fill=(170, 60, 60, 255))
+
+
+def s_squid(span):
+    def f(t):
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=700, waves=False, seed=10)
+        k = (t - 0.3) / (span * 0.55)
+        burst = max(0.0, k - 0.45)
+        sx, sy = 1050 + 700 * M.ease(burst * 1.5), 2050 - 600 * M.ease(burst * 1.5)
+        fishshape(d, 300 + 500 * min(1.0, max(0.0, k)) - 300 * M.ease(burst * 2), 2400, 520, (70, 74, 90), facing=1,
+                  line=(120, 126, 150))
+        if burst > 0:                                               # a cloud of light instead of ink
+            rng = np.random.default_rng(4)
+            blobs = []
+            for i in range(40):
+                a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0, 1) * 420 * min(1.0, burst * 2)
+                blobs.append((1000 + r * math.cos(a), 2150 + r * math.sin(a) * 0.8, rng.uniform(30, 80), GLOW, 230 * (1 - burst * 0.5)))
+            halo(over, blobs, 7)
+        squid(d, sx, sy, 900, t)
+        K.write(over, W, 1050, "بدل الحبر.. نور!", 180, (t - span * 0.45) / 0.5, (255, 236, 160))
+        return K.finish(sheet(True), over)
+    return f
+
+
+def shrimp(d, x, y, s, t, col):
+    for i in range(6):
+        px = x - i * 0.12 * s
+        py = y + 0.02 * s * i * i * 0.4
+        r = (0.11 - i * 0.012) * s
+        d.ellipse((px - r, py - r * 0.9, px + r, py + r * 0.9), fill=col + (255,))
+    for i in range(5):
+        lx = x - 0.05 * s - i * 0.1 * s
+        d.line((lx, y + 0.06 * s, lx - 0.03 * s + 0.02 * s * math.sin(t * 8 + i), y + 0.2 * s), fill=col + (255,), width=4)
+    d.line((x + 0.08 * s, y - 0.04 * s, x + 0.6 * s, y - 0.25 * s), fill=col + (255,), width=4)
+    d.line((x + 0.08 * s, y - 0.02 * s, x + 0.55 * s, y - 0.1 * s), fill=col + (255,), width=4)
+    d.ellipse((x + 0.02 * s, y - 0.06 * s, x + 0.07 * s, y - 0.01 * s), fill=(10, 10, 10, 255))
+
+
+def s_red(span):
+    def f(t):
+        over, d = canvas()
+        water(over, d, 560, t, bottom=3300, dark_at=700, waves=False, seed=11)
+        off = M.ease((t - span * 0.5) / 0.5)                       # the white light goes out: red turns black
+        if off < 1:
+            lyr, dl = lay()
+            dl.polygon([(2100, 600), (200, 2900), (1600, 3000)], fill=(255, 250, 230, int(70 * (1 - off))))
+            over.alpha_composite(lyr)
+        red = mix((214, 40, 40), (24, 22, 30), off)
+        red2 = mix((236, 80, 70), (26, 24, 34), off)
+        shrimp(d, 1400 + 30 * math.sin(t), 1700, 800, t, red)
+        lyr, dl = lay()
+        jelly(dl, 600, 2000, 380, t, red2)
+        over.alpha_composite(lyr)
+        fishshape(d, 1500 - 40 * t, 2600, 420, red, line=mix((120, 30, 30), (20, 20, 26), off) + (255,))
+        K.write(over, 560, 1100, "أحمر", 200, (t - 0.3) / 0.4, (240, 80, 70))
+        K.write(over, 1600, 1100, "اختفى!", 200, (off - 0.4) / 0.5, (255, 236, 160))
         return K.finish(sheet(True), over)
     return f
 
@@ -545,14 +642,16 @@ def s_end(span):
         x0 = 1080
         trieste(d, x0 - 300, surf - 10 - 40 * math.sin(t), 260, t)
         by = surf + 10.935 * 120 - 40
-        amphipod(d, x0, by - 20, 110, t)
-        M.stroke(d, M.ring_path(x0, by - 10, 120, 95, seed=2), (t - 0.8) / 0.6, 14)
+        halo(over, [(x0, by - 30, 70, GLOW, 200 + 50 * math.sin(t * 4))], 6)
+        d.ellipse((x0 - 14, by - 44, x0 + 14, by - 16), fill=(230, 255, 255, 255))
+        M.stroke(d, M.ring_path(x0, by - 30, 120, 95, seed=2), (t - 0.8) / 0.6, 14)
+        K.write(over, x0, by - 640, "جزء ٢؟", 220, (t - span * 0.55) / 0.5, RED, font="number")
         K.write(over, W, 1200, "سبحان الله", 240, (t - 0.3) / 0.6, M.GOLD, font="number")
         return K.finish(sheet(True), over)
     return f
 
 
-MAKERS = [s_hook, s_globe, s_plane, s_cold, s_pressure, s_myth, None, s_fish, s_dive, s_armor, s_end]
+MAKERS = [s_hook, s_globe, s_plane, s_cold, s_pressure, s_myth, None, s_glow, s_angler, s_squid, s_red, s_fish, s_end]
 
 
 def s_question(span):
