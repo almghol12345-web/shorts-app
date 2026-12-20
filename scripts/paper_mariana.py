@@ -515,14 +515,14 @@ def s_end(span):
         d.ellipse((1640, 760, 1880, 1000), fill=(246, 238, 206, 255))
         water(over, d, surf, t, bottom=3600, dark_at=2600, seed=6)
         seabed(over, d, surf + 6.0 * 120, surf + 10.935 * 120, x_rim=(620, 1540), x_bot=(980, 1180), t=t)
-        jet(d, 600 + 60 * t, 1150, 300, colour=(200, 204, 214))
+        jet(d, 300 + 60 * t, 820, 260, colour=(200, 204, 214))
         x0 = 1080
         trieste(d, x0 - 300, surf - 10 - 40 * math.sin(t), 260, t)
         by = surf + 10.935 * 120 - 40
         a = int(255 * (0.6 + 0.4 * math.sin(t * 3)))
         d.ellipse((x0 - 40, by - 40, x0 + 40, by + 40), fill=(250, 250, 255, a))
         M.stroke(d, M.ring_path(x0, by, 110, 90, seed=2), (t - 0.8) / 0.6, 14)
-        K.write(over, W, 1150, "سبحان الله", 240, (t - 0.3) / 0.6, M.GOLD, font="number")
+        K.write(over, W, 1200, "سبحان الله", 240, (t - 0.3) / 0.6, M.GOLD, font="number")
         return K.finish(sheet(True), over)
     return f
 
