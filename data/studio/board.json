@@ -1,1465 +1,1483 @@
 {
-  "zamzam well": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-13T01:09:05+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "question explainer",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "entry in data/requests.json",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "claims verified with sources in the description",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "one doodle prompt per line",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 43233961873",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "qa": {
-        "by": "producer",
-        "note": "published as QcOWE5mS9nM",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "approved": {
-        "by": "producer",
-        "note": "approved before the committee existed (owner liked the format)",
-        "at": "2026-11-13T01:09:05+00:00"
-      }
-    }
-  },
-  "haram marble": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-13T01:09:05+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "question explainer",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "entry in data/requests.json",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "claims verified with sources in the description",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "one doodle prompt per line",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 126",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "qa": {
-        "by": "producer",
-        "note": "sheet reviewed: 13 drawings in house style, no people",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "approved": {
-        "by": "producer",
-        "note": "approved before the committee existed (owner liked the format)",
-        "at": "2026-11-13T01:09:05+00:00"
-      }
-    }
-  },
-  "oil not a lake": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-13T01:09:05+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "question explainer",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "entry in data/requests.json",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "claims verified with sources in the description",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "one doodle prompt per line",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 128",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "qa": {
-        "by": "producer",
-        "note": "sheet reviewed after redrawing scenes 1-2",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "approved": {
-        "by": "producer",
-        "note": "approved before the committee existed (owner liked the format)",
-        "at": "2026-11-13T01:09:05+00:00"
-      }
-    }
-  },
-  "earth stops spinning": {
-    "stage": "approved",
-    "reworks": 3,
-    "blocked": false,
-    "updated": "2026-11-14T01:01:00+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "question explainer",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "entry in data/requests.json",
-        "at": "2026-11-13T01:09:05+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "One negation respelled (مو → ما هو); no claim changed since the fact-checker agent's PASS on this rework round.",
-        "at": "2026-11-14T00:47:36+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "Scene prompts unchanged; all shots come from the cache (coordinator note).",
-        "at": "2026-11-14T00:47:36+00:00"
-      },
-      "render": {
-        "by": "coordinator",
-        "note": "run 43536531288 (upload=false, quality=video), all shots from the cache, voice only.",
-        "at": "2026-11-14T00:59:15+00:00"
-      },
-      "qa": {
-        "by": "saudi-talk-coach",
-        "note": "Automatic gate 100/100, 61.3s. Preview sheet 157 read by the coordinator: no people, no digits, captions now show ة (الطيارة، السيارة، ستة). Speech check run 43537489865 (large-v3), compared by the coordinator: the negation in line 6 is now heard ('ما هم ثبت' for 'ما هو مثبت'), no other slip, no كده.",
-        "at": "2026-11-14T00:59:15+00:00"
-      },
-      "approved": {
-        "by": "final-judge",
-        "note": "Committee run as three separate agents. critical-reviewer: 2 major (negation lost in line 6, captions with ه) + 4 minor. After the fix and re-render (run 43536531288), quality-defender dropped all six with reasons. final-judge: APPROVED, score 100, no critical finding.",
-        "at": "2026-11-14T01:01:00+00:00"
-      }
-    }
-  },
-  "red sea color": {
-    "stage": "approved",
-    "reworks": 5,
-    "blocked": false,
-    "updated": "2026-11-14T19:41:41+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ليش البحر الأحمر اسمه أحمر وهو يبين أزرق؟ سؤال فضول علمي، نفس قالب زمزم/الرخام اللي ضرب بالمشاهدات",
-        "at": "2026-11-13T13:41:07+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "11 سطر + سطر اضافي = 12، تشكيل كامل، عامي سعودي، بدون قاف إلا لضرورة؛ hook-doctor راجع العنوان والسطر الأول؛ retention-editor تأكد من إعادة شد وسط المقطع (ومو بس كذا)؛ pronunciation-coach دقق النطق؛ أضيف لـ data/requests.json",
-        "at": "2026-11-13T13:43:20+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "fact-checker agent: PASS. Line 7 'تفرش على وجه الموية.. لون أحمر واسع' means the same as the approved 'تغطي'.",
-        "at": "2026-11-14T19:34:55+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "Scene prompts unchanged; all shots from the cache (coordinator note).",
-        "at": "2026-11-14T19:34:55+00:00"
-      },
-      "render": {
-        "by": "coordinator",
-        "note": "run 43631030802 (upload=false, quality=video), all shots cached, voice only.",
-        "at": "2026-11-14T19:34:55+00:00"
-      },
-      "qa": {
-        "by": "saudi-talk-coach",
-        "note": "Automatic gate 100/100. Pictures unchanged (sheet 155 read earlier: no people, no digits). Speech check run 43631834406 (large-v3), compared by the coordinator: every line matches, غطا is gone, أزرق read correctly, no slip.",
-        "at": "2026-11-14T19:34:55+00:00"
-      },
-      "approved": {
-        "by": "final-judge",
-        "note": "Committee, three separate agents. critical-reviewer raised 2 critical + 4 major + 4 minor; the two criticals came from an old preview sheet the coordinator supplied by mistake and were dropped against the real render's sheet. quality-defender kept one minor (algae drawn red from the start). final-judge: APPROVED, score 97, no critical.",
-        "at": "2026-11-14T19:41:41+00:00"
-      }
-    }
-  },
-  "sand dune shape": {
-    "stage": "storyboard",
-    "reworks": 7,
-    "blocked": false,
-    "updated": "2026-11-16T15:59:47+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ليش الكثيب الرملي يتحرك كله بس يحافظ على شكله؟ سؤال فضول علمي سعودي (صحراء)، نفس قالب الأفضل أداء",
-        "at": "2026-11-13T13:41:07+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "12 سطر، تشكيل كامل، عامي سعودي، استبدلنا قفزات/القفزات بـ طفرات/الطفرات لتفادي القاف؛ hook-doctor/retention-editor/pronunciation-coach راجعوا؛ أضيف لـ data/requests.json",
-        "at": "2026-11-13T13:43:20+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "fact-checker agent failed line 12 (thousands of years + never changed was stronger than the sources) and asked for clearer wording in lines 4 and 9; all three corrected. Line 2 'دايم' and lines 1, 3, 7, 10 passed.",
-        "at": "2026-11-14T19:34:55+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "Coordinator rewrote two prompts after reading sheet 163: scene 9 (the two horns) was a round ball, scene 11 (a grain's path) an unreadable dark shape. New sheet 164: scene 9 is a C-shaped dune seen from above, scene 11 a clean side view; no people, no digits. Other scenes unchanged.",
-        "at": "2026-11-14T19:34:55+00:00"
-      }
-    }
-  },
-  "desert temperature swing": {
-    "stage": "approved",
-    "reworks": 4,
-    "blocked": false,
-    "updated": "2026-11-14T01:16:37+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ليش الصحراء حارة بالنهار وبارِدة جدًا بالليل؟ فضول سعودي/صحراوي، نسخة إضافية على فورمات زمزم/الفوهة اللي يعطي أداء أعلى من قصص إسلامية",
-        "at": "2026-11-13T20:59:15+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "entry added to data/requests.json: 11 lines, عامي سعودي بتشكيل كامل، راجعها دكتور البداية ومحرر الشد ومدقق النطق",
-        "at": "2026-11-13T20:59:15+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "المعلومات نفسها بدون تغيير (NASA عبر Live Science). safe. نفّذته جلسة المنتج",
-        "at": "2026-11-13T21:31:13+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "12 مشهد = 12 سطر، النصوص ما تغيّرت (كاش)؛ ورقة المعاينة للرندر السابق نظيفة. نفّذته جلسة المنتج",
-        "at": "2026-11-13T21:31:13+00:00"
-      },
-      "render": {
-        "by": "coordinator",
-        "note": "run 43538774493 (upload=false, quality=video). Only scene 9 was redrawn; the other shots came from the cache. Voice only.",
-        "at": "2026-11-14T01:15:37+00:00"
-      },
-      "qa": {
-        "by": "saudi-talk-coach",
-        "note": "Automatic gate 100/100. Preview sheet 159 read by the coordinator: scene 9 is now a full-frame humid landscape with one cloud layer and arrows curving back down; no people, no digits. Speech check run 43539290565 (large-v3), compared by the coordinator: every line matches the script, no slip.",
-        "at": "2026-11-14T01:15:37+00:00"
-      },
-      "approved": {
-        "by": "final-judge",
-        "note": "First independent committee pass, three separate agents. critical-reviewer: facts verified, no critical, 3 major + 5 minor on pictures. quality-defender kept one major (scene 9), then dropped it after the redraw (run 43538774493). final-judge: APPROVED, score 100, no kept findings.",
-        "at": "2026-11-14T01:16:37+00:00"
-      }
-    }
-  },
-  "Al-Ahsa oasis": {
-    "stage": "storyboard",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-16T16:27:11+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ليش وسط الصحرا أكبر واحة نخيل بالعالم؟ عيون طبيعية تحت الأرض + قنوات. مصدر: اليونسكو واحة الأحساء + هيئة التراث",
-        "at": "2026-11-16T16:16:10+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "writer+hook+retention+talk+pronunciation passes done, 8 lines",
-        "at": "2026-11-16T16:26:26+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "passes after edits: line 7 for farms and palms, line 8 Guinness largest self-contained oasis, UNESCO 2.5 million palms, sources UNESCO and Guinness only",
-        "at": "2026-11-16T16:26:26+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 scenes for 8 lines, scene 3 reworked",
-        "at": "2026-11-16T16:27:11+00:00"
-      }
-    }
-  },
-  "jeddah roshan": {
-    "stage": "storyboard",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-16T16:27:11+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ليش بيوت جدة البلد فيها الروشان؟ تظليل وهواء وخصوصية. مصدر: اليونسكو جدة التاريخية + هيئة التراث. المدقق يتأكد من أثر التبريد",
-        "at": "2026-11-16T16:16:10+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "writer+hook+retention+talk+pronunciation passes done, 8 lines",
-        "at": "2026-11-16T16:26:37+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "passes after edits: roshan one of the answers to hot humid climate, air exits roof openings in some houses, hard to be seen from outside, most walls coral stone",
-        "at": "2026-11-16T16:26:37+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 scenes for 8 lines, scene 2 reworked; culture-reviewer passed",
-        "at": "2026-11-16T16:27:11+00:00"
-      }
-    }
-  },
-  "Boiling river Amazon": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-17T16:50:04+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "اقتراح يوتيوب ستوديو: نهر يغلي تحت غابات الأمازون (شاناي تيمبيشكا)",
-        "at": "2026-11-16T19:38:48+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "script reviewed by fact-check pass; line 2 changed to average temp",
-        "at": "2026-11-16T19:40:55+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "MOSTLY TRUE: 86C is average not max (fixed line 2); ~700km nearest active volcanic center (Ruzo/NatGeo); small animal cooked in seconds (NatGeo); fault-fed hydrothermal, rain water heated deep (NatGeo, TheWorld); locals/shamans knew. Sources: nationalgeographic.com adventure article, theworld.org 2016/04/13 story",
-        "at": "2026-11-16T19:40:55+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 مشاهد طبيعة/فضاء بسيطة تطابق 8 أسطر",
-        "at": "2026-11-16T19:41:05+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 44129446022",
-        "at": "2026-11-17T16:50:04+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100, sheet reviewed, speech check 44128703176 clean",
-        "at": "2026-11-17T16:50:04+00:00"
-      },
-      "approved": {
-        "by": "final-judge",
-        "note": "97 APPROVED: QA 100, minus 3 for kept minor (يغلي wording)",
-        "at": "2026-11-17T16:50:04+00:00"
-      }
-    }
-  },
-  "Diamond rain": {
-    "stage": "storyboard",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-11-17T20:20:04+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "اقتراح يوتيوب ستوديو: كوكب تمطر سماؤه ألماس (نبتون/أورانوس، فرضية علمية مو حقيقة مثبتة)",
-        "at": "2026-11-16T19:38:48+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "script reviewed by fact-check pass; line 2 changed to average temp",
-        "at": "2026-11-16T19:40:55+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "TRUE: hedged wording ok; 2017 hydrocarbon plastic lasers (SLAC), 2022 PET He et al Science Advances, nanodiamonds few nm, oxygen helps. Nature Astronomy 2017 not opened (not allowlisted), confirmed only via search listing. Source: slac.stanford.edu 2022-09-02 news",
-        "at": "2026-11-16T19:40:55+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 مشاهد طبيعة/فضاء بسيطة تطابق 8 أسطر",
-        "at": "2026-11-16T19:41:05+00:00"
-      }
-    }
-  },
-  "camel hump": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-19T21:22:09+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
-        "at": "2026-11-17T20:25:46+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "فصحى 8 أسطر",
-        "at": "2026-11-17T21:30:31+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "صحيح بعد تعديل بسيط؛ المصادر بالوصف (بريتانيكا/كليفلاند، USGS/عرب نيوز)؛ المدينة: مراجع الحساسية وافق",
-        "at": "2026-11-17T21:30:31+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 مشاهد طبيعة بسيطة بدون وجوه",
-        "at": "2026-11-17T21:30:31+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 44563013791",
-        "at": "2026-11-19T21:22:08+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، إطارات البداية والنهاية مفحوصة",
-        "at": "2026-11-19T21:22:08+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزله (٢٠ نوفمبر)",
-        "at": "2026-11-19T21:22:09+00:00"
-      }
-    }
-  },
-  "empty quarter red sand": {
-    "stage": "idea",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-17T20:25:46+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
-        "at": "2026-11-17T20:25:46+00:00"
-      }
-    }
-  },
-  "madinah volcano": {
-    "stage": "storyboard",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-17T21:30:31+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
-        "at": "2026-11-17T20:25:46+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "فصحى 8 أسطر",
-        "at": "2026-11-17T21:30:31+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "صحيح بعد تعديل بسيط؛ المصادر بالوصف (بريتانيكا/كليفلاند، USGS/عرب نيوز)؛ المدينة: مراجع الحساسية وافق",
-        "at": "2026-11-17T21:30:31+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "8 مشاهد طبيعة بسيطة بدون وجوه",
-        "at": "2026-11-17T21:30:31+00:00"
-      }
-    }
-  },
-  "gta 6 sales": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-20T22:46:53+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند: GTA 6 نزلت ١٩ نوفمبر وكسرت رقم ٣.٧٩ مليار بيوم",
-        "at": "2026-11-20T21:23:16+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
-        "at": "2026-11-20T21:23:41+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
-        "at": "2026-11-20T21:23:41+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
-        "at": "2026-11-20T21:23:41+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 44821694235",
-        "at": "2026-11-20T22:46:52+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، الصور بدون شعارات",
-        "at": "2026-11-20T22:46:53+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: تمام نزله (٢١ نوفمبر)",
-        "at": "2026-11-20T22:46:53+00:00"
-      }
-    }
-  },
-  "gta 6 surprises": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-21T20:22:25+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "أمر المالك: ٣ معلومات مؤكدة عن قراند 6",
-        "at": "2026-11-21T16:31:35+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
-        "at": "2026-11-21T16:31:35+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
-        "at": "2026-11-21T16:31:35+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
-        "at": "2026-11-21T16:31:35+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 44945122418",
-        "at": "2026-11-21T20:22:25+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، الناقد راجع، النطق مصحح",
-        "at": "2026-11-21T20:22:25+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزل الفديو (٢١ نوفمبر)",
-        "at": "2026-11-21T20:22:25+00:00"
-      }
-    }
-  },
-  "gta 6 part 2": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-22T12:43:39+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "جزء ٢ قراند: ميتاكرتك ٩٩، الحجم، بدون ديسك، السعر",
-        "at": "2026-11-22T11:33:21+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
-        "at": "2026-11-22T11:33:21+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
-        "at": "2026-11-22T11:33:21+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
-        "at": "2026-11-22T11:33:21+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 45022791283",
-        "at": "2026-11-22T12:43:39+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، صور مراجعة، النطق نظيف",
-        "at": "2026-11-22T12:43:39+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزله (٢٢ نوفمبر)",
-        "at": "2026-11-22T12:43:39+00:00"
-      }
-    }
-  },
-  "black friday name": {
-    "stage": "storyboard",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-23T10:06:56+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند ٢٧ نوفمبر + الراتب ٢٦",
-        "at": "2026-11-23T10:06:56+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
-        "at": "2026-11-23T10:06:56+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
-        "at": "2026-11-23T10:06:56+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
-        "at": "2026-11-23T10:06:56+00:00"
-      }
-    }
-  },
-  "saudi budget 2027": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-27T13:15:11+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند اليوم: إقرار الميزانية ٢٤ نوفمبر؛ المالك قال ورني",
-        "at": "2026-11-24T18:04:49+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
-        "at": "2026-11-24T18:04:49+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
-        "at": "2026-11-24T18:04:49+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
-        "at": "2026-11-24T18:04:49+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 45910685463",
-        "at": "2026-11-27T13:15:11+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، النطق نظيف",
-        "at": "2026-11-27T13:15:11+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزل هذي (٢٧ نوفمبر)",
-        "at": "2026-11-27T13:15:11+00:00"
-      }
-    }
-  },
-  "gold 10 years": {
-    "stage": "storyboard",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-28T16:03:15+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند أسعار الذهب؛ المالك قال ورني",
-        "at": "2026-11-28T16:03:15+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
-        "at": "2026-11-28T16:03:15+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
-        "at": "2026-11-28T16:03:15+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
-        "at": "2026-11-28T16:03:15+00:00"
-      }
-    }
-  },
-  "ronaldo per second": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-11-28T17:40:59+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "فكرة جديدة؛ المالك قال المجاني ورني الفيديو",
-        "at": "2026-11-28T16:32:22+00:00"
-      },
-      "script": {
-        "by": "fact-checker",
-        "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
-        "at": "2026-11-28T16:32:22+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
-        "at": "2026-11-28T16:32:22+00:00"
-      },
-      "storyboard": {
-        "by": "fact-checker",
-        "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
-        "at": "2026-11-28T16:32:22+00:00"
-      },
-      "render": {
-        "by": "producer",
-        "note": "run 46170354813",
-        "at": "2026-11-28T17:40:59+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "QA 100/100، النطق نظيف",
-        "at": "2026-11-28T17:40:59+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزله (٢٨ نوفمبر)",
-        "at": "2026-11-28T17:40:59+00:00"
-      }
-    }
-  },
-  "haramain worshippers": {
-    "stage": "idea",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-11-29T18:54:05+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند اليوم: الإحصاء نشرت ١٣٠.٦ مليون مصلي في الحرمين بالربع الثاني ٢٠٢٦، والمالك قال ورني",
-        "at": "2026-11-29T17:12:18+00:00"
-      }
-    }
-  },
-  "dates never spoil": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-02T08:59:57+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك قال: غير زمزم، شوف فكرة ثانية. اخترت التمر (أنصح فيه) بستايل البكسل",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٢ سطر بدون تشكيل وبدون قاف",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد تعديل: التمر العادي. مصادر USDA وFDA وVirginia Tech بالوصف",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١٣ مشهد بكسل، مشهد لكل سطر",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "render": {
-        "by": "studio",
-        "note": "رندر محلي بالبكسل + صوت جسار (voice-sample run 46317882334)",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 97/100، ٤٤.٦ ثانية",
-        "at": "2026-11-29T22:31:50+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك ٢ ديسمبر: حلو نزله (النسخة ٣، 4K)",
-        "at": "2026-12-02T08:59:57+00:00"
-      }
-    }
-  },
-  "kaaba kiswa colours": {
-    "stage": "idea",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-12-04T21:25:00+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك اختارها: ابي حق كسوة الكعبه (٢ ديسمبر)",
-        "at": "2026-12-02T09:10:55+00:00"
-      }
-    }
-  },
-  "dates never spoil v2": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-03T22:36:16+00:00",
-    "evidence": {
-      "idea": {
-        "by": "owner",
-        "note": "المالك: عدله وارفعه مره ثانيه (٤ ديسمبر)",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "script": {
-        "by": "studio",
-        "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "fact_check": {
-        "by": "studio",
-        "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "storyboard": {
-        "by": "studio",
-        "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "render": {
-        "by": "studio",
-        "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "qa": {
-        "by": "studio",
-        "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
-        "at": "2026-12-03T22:36:16+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك ٤ ديسمبر: عدله وارفعه مره ثانيه",
-        "at": "2026-12-03T22:36:16+00:00"
-      }
-    }
-  },
-  "murabbaniyah winter": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-04T21:27:04+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند: المربعانية تبدأ ٧ ديسمبر. المالك قال ورني اشوف (٤ ديسمبر)",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٢ سطر بدون تشكيل وبدون قاف",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد ٤ تعديلات (حساب الأنواء، حساب سهيل ٣٠٠ سنة، أنواء مو نجوم، الموعد تقريبي)",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١٣ مشهد بكسل: بيت شعر ونار، ٤٠ يوم، بيت نجدي، نجوم الفجر، الكشاف، الليل والنهار، فروة ودلة",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "render": {
-        "by": "studio",
-        "note": "رندر 1080 و30 إطار + صوت جسار (voice run 47416319626)",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 100/100، ٥٥ ثانية",
-        "at": "2026-12-04T20:15:34+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك ٥ ديسمبر: جدوله اليوم",
-        "at": "2026-12-04T21:27:04+00:00"
-      }
-    }
-  },
-  "falcon eyes": {
-    "stage": "idea",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-12-06T15:57:39+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك قال ورني (٥ ديسمبر)",
-        "at": "2026-12-05T19:09:32+00:00"
-      }
-    }
-  },
-  "riyadh season per second": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-06T15:11:16+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند: موسم الرياض ١.٢ مليون زائر بإجازة الخريف (٣٠ نوفمبر). المالك: موسم الرياض ورني",
-        "at": "2026-12-06T12:50:43+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة",
-        "at": "2026-12-06T12:50:43+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد تعديل: أكثر من بالسطر الأول، بالمعدل بالسطر ٩، ساعات الفتح بالسطر ١٠. المصدر سبق 47mo1zy و9lewsyu",
-        "at": "2026-12-06T12:54:10+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١٢ مشهد بكسل، مشهد لكل سطر (scripts/pixel_riyadh.py)",
-        "at": "2026-12-06T13:03:18+00:00"
-      },
-      "render": {
-        "by": "visual-director",
-        "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47651857678)",
-        "at": "2026-12-06T13:03:18+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 100، بدون أخطاء. ٤٥ ثانية",
-        "at": "2026-12-06T13:03:18+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: جدوله (٦ ديسمبر ١٨:١٠). ستايل الخريطة الورقية",
-        "at": "2026-12-06T15:11:16+00:00"
-      }
-    }
-  },
-  "asian cup 2027": {
-    "stage": "idea",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-12-06T15:25:22+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "ترند: كأس آسيا في السعودية بعد شهر. المالك: ورني اشوف (٦ ديسمبر)",
-        "at": "2026-12-06T15:16:15+00:00"
-      }
-    }
-  },
-  "jeddah tower": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-06T15:39:04+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "برج جدة عدى الطابق ١٢١ (أكتوبر ٢٠٢٦). المالك: ورني (٦ ديسمبر)",
-        "at": "2026-12-06T15:29:48+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة",
-        "at": "2026-12-06T15:29:48+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد تعديل: دور كل أسبوع (نيوزويك ٣٠ أكتوبر)، أطول عمود ١٠٥ متر، ١٨٠ متر وأكثر. برج المملكة ٣٠٢٫٣ متر (Skyscraper Center). المشروع ما توقف، الانتهاء آخر ٢٠٢٨",
-        "at": "2026-12-06T15:33:22+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١٣ لقطة سكتش على ورق: البرج، الأساسات، الريح، المقارنة",
-        "at": "2026-12-06T15:37:35+00:00"
-      },
-      "render": {
-        "by": "visual-director",
-        "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47667645698)",
-        "at": "2026-12-06T15:37:35+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 100 بدون أخطاء، ٥٢ ثانية",
-        "at": "2026-12-06T15:37:35+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)",
-        "at": "2026-12-06T15:39:04+00:00"
-      }
-    }
-  },
-  "riyadh metro driverless": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-08T06:36:53+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: ابي حقت قطار الرياض (٧ ديسمبر)",
-        "at": "2026-12-07T19:44:12+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
-        "at": "2026-12-07T19:44:12+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد تعديل: أكثر من ٣٣١ مليون، أبواب زجاج بأغلب المحطات (٦٩ من ٨٥). غينيس ١٧٦ كم",
-        "at": "2026-12-07T19:47:00+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١١ لقطة: خطوط المترو الحقيقية على خريطة الرياض، كروت الأسرار الثلاثة",
-        "at": "2026-12-07T19:52:25+00:00"
-      },
-      "render": {
-        "by": "visual-director",
-        "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47903356428)",
-        "at": "2026-12-07T19:52:25+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 100، ٥٢ ثانية، النهاية ترجع للبداية",
-        "at": "2026-12-07T19:52:25+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
-        "at": "2026-12-08T06:36:53+00:00"
-      }
-    }
-  },
-  "empty quarter": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-08T06:36:53+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: ابي حقت الربع الخالي (٧ ديسمبر)",
-        "at": "2026-12-07T19:44:12+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
-        "at": "2026-12-07T19:44:12+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "PASS بعد تعديل: كثبان تصل ٢٥٠ متر، بترول شيبة، البحيرات قبل آلاف السنين (ويكيبيديا، كاوست)",
-        "at": "2026-12-07T19:47:00+00:00"
-      },
-      "storyboard": {
-        "by": "visual-director",
-        "note": "١١ لقطة: خريطة السعودية والربع الخالي مرسوم باليد، المشي، الكثبان، شيبة، البحيرات",
-        "at": "2026-12-07T19:57:39+00:00"
-      },
-      "render": {
-        "by": "visual-director",
-        "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47903779947)",
-        "at": "2026-12-07T19:57:39+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "qa 100، ٤٤ ثانية، النهاية ترجع للبداية",
-        "at": "2026-12-07T19:57:39+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
-        "at": "2026-12-08T06:36:53+00:00"
-      }
-    }
-  },
-  "prophets mosque umbrellas": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-10T11:35:04+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
-        "at": "2026-12-09T21:34:55+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:38:54+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:38:54+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:38:55+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: نزل حق المدينة اليوم جدوله (١٠ ديسمبر ٢:٣٤ الظهر)",
-        "at": "2026-12-10T11:35:04+00:00"
-      }
-    }
-  },
-  "zamzam flow": {
-    "stage": "qa",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-09T21:48:22+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
-        "at": "2026-12-09T21:34:55+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      }
-    }
-  },
-  "edge of the world": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-11T23:28:46+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
-        "at": "2026-12-09T21:30:42+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
-        "at": "2026-12-09T21:34:55+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
-        "at": "2026-12-09T21:48:22+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: جدول حق حافة العالم (١٢ ديسمبر ٢:٢٨ الفجر)",
-        "at": "2026-12-11T23:28:46+00:00"
-      }
-    }
-  },
-  "kaaba kiswa": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-13T17:49:19+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك اختار كسوة الكعبة (١٣ ديسمبر). أماكن مقدسة = أقوى فئة",
-        "at": "2026-12-13T11:36:02+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، سؤال: ليش يرفعونها ٣ أمتار بالحج",
-        "at": "2026-12-13T11:36:02+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق ومراجع الحساسية: لموسم الحج، ١٠٠ كيلو وأكثر فضة مطلية، ١٦ قطعة بدل شهرين، حذف إحرام الكعبة، كسوة بدل ثوب، بدون لوم ولا تلف بالرسم",
-        "at": "2026-12-13T11:40:28+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-13T11:46:48+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-13T11:46:48+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-13T11:46:48+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: جدوله واهم شي تاكد من المعلومات (١٣ ديسمبر ٨:٤٨ م). تحقق أخير: كل الأرقام مطابقة للمصادر ولا فيه تغيير ٢٠٢٦",
-        "at": "2026-12-13T17:49:19+00:00"
-      }
-    }
-  },
-  "makkah clock": {
-    "stage": "approved",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-17T12:32:08+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: جيب فكرة زي الناس ونسوي عنها فيديو وننزل (١٦ ديسمبر). مكة + هندسة عملاقة مثل برج جدة (٦.٧ ألف)",
-        "at": "2026-12-16T17:58:23+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، ليش على ارتفاع ٤٠٠ متر",
-        "at": "2026-12-16T17:58:23+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق والحساسية: أكبر وجه ٤٣ م عرض، ٦ أضعاف عرض بيغ بن، أكثر من ٤٠٠ م، ٣٠ كيلو حسب المصادر السعودية، جنب المسجد الحرام، الضو يعلن الأذان",
-        "at": "2026-12-16T18:00:32+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-16T18:06:02+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-16T18:06:02+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-16T18:06:02+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: تمام جدوله اليوم، أهم شي تأكد من المعلومات (١٧ ديسمبر ٣:٣١ م). تحقق أخير: كل الأرقام مطابقة للمصادر",
-        "at": "2026-12-17T12:32:08+00:00"
-      }
-    }
-  },
-  "jamarat pebbles": {
-    "stage": "qa",
-    "reworks": 0,
-    "blocked": false,
-    "updated": "2026-12-17T16:29:40+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: وش اللي بعده (١٧ ديسمبر) والاتفاق: أختار وأبدأ وأرسله جاهز. مقدس + هندسة (الكسوة ٧.٧ ألف، برج جدة ٧.٥ ألف)",
-        "at": "2026-12-17T16:18:54+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة، سؤال: وين تروح الحصى",
-        "at": "2026-12-17T16:18:54+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق والحساسية: بدال ١٠٠٠ طن (أرقام متضاربة) صار ٨٠ مليون حصاة من ١٫٧ مليون حاج × ٤٩، لين ٧٠، حوالي ٢٩ درجة، بعد الحج لأماكن معتمدة، أكثر من مليون من ضيوف الرحمن، بدون تنشال",
-        "at": "2026-12-17T16:22:10+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-17T16:29:40+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-17T16:29:40+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-17T16:29:40+00:00"
-      }
-    }
-  },
-  "camel water": {
-    "stage": "qa",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-12-19T19:52:25+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: اطلع من مكة والمطار والربع الخالي، وقال ورني (١٨ ديسمبر). ترند: مهرجان الإبل من ١ ديسمبر",
-        "at": "2026-12-18T17:11:30+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، كسر فكرة: السنام مو موية",
-        "at": "2026-12-18T17:11:30+00:00"
-      },
-      "fact_check": {
-        "by": "fact-checker",
-        "note": "تعديلات المدقق: ممكن يشرب، وين السر (الدم يتحمل مو خزان)، نادر فيها الموية، الوصف بمصدر متحف التاريخ الطبيعي، المهرجان مستمر لين ٩ يناير",
-        "at": "2026-12-18T17:13:47+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-18T17:21:13+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-18T17:21:13+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-18T17:21:13+00:00"
-      }
-    }
-  },
-  "red sea": {
-    "stage": "idea",
-    "reworks": 1,
-    "blocked": false,
-    "updated": "2026-12-20T18:58:11+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك: البحر الأحمر، اخلطها (الاسم + يوسع + الملح) وسوي فيديو كامل ورني (٢٠ ديسمبر ٩:٣٢ م)",
-        "at": "2026-12-20T18:34:30+00:00"
-      }
-    }
-  },
-  "mariana trench 2": {
-    "stage": "approved",
-    "reworks": 3,
-    "blocked": false,
-    "updated": "2026-12-20T21:40:19+00:00",
-    "evidence": {
-      "idea": {
-        "by": "idea-scout",
-        "note": "المالك اختار خندق ماريانا: شوف لي خندق ماريانا.. تظبط الليلة (٢٠ ديسمبر ١٠:٤٢ م)",
-        "at": "2026-12-20T19:44:22+00:00"
-      },
-      "script": {
-        "by": "script-writer",
-        "note": "١١ سطر بوصفة زمزم وشكل الربع الخالي: إيفرست يختفي، الطيارة، الثلاجة، ٥٠ جامبو، السمك الشفاف، تريستي ١٩٦٠، كيس البلاستيك. بدون ق وبدون ة",
-        "at": "2026-12-20T19:44:22+00:00"
-      },
-      "fact_check": {
-        "by": "quality-gate",
-        "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-20T21:40:19+00:00"
-      },
-      "storyboard": {
-        "by": "quality-gate",
-        "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-20T21:40:19+00:00"
-      },
-      "render": {
-        "by": "quality-gate",
-        "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-20T21:40:19+00:00"
-      },
-      "qa": {
-        "by": "quality-gate",
-        "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
-        "at": "2026-12-20T21:40:19+00:00"
-      },
-      "approved": {
-        "by": "owner",
-        "note": "موافقة المالك: وخلاص جدول بكرة (٢١ ديسمبر ١٢:٢٧ ص، رد على اقتراحي بكرة الساعة ٩ المغرب). النشر الاثنين ٢١ ديسمبر ٩ م الرياض",
-        "at": "2026-12-20T21:40:19+00:00"
-      }
-    }
+ "zamzam well": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-13T01:09:05+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "question explainer",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "entry in data/requests.json",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "claims verified with sources in the description",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "one doodle prompt per line",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 43233961873",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "qa": {
+    "by": "producer",
+    "note": "published as QcOWE5mS9nM",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "approved": {
+    "by": "producer",
+    "note": "approved before the committee existed (owner liked the format)",
+    "at": "2026-11-13T01:09:05+00:00"
+   }
   }
+ },
+ "haram marble": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-13T01:09:05+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "question explainer",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "entry in data/requests.json",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "claims verified with sources in the description",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "one doodle prompt per line",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 126",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "qa": {
+    "by": "producer",
+    "note": "sheet reviewed: 13 drawings in house style, no people",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "approved": {
+    "by": "producer",
+    "note": "approved before the committee existed (owner liked the format)",
+    "at": "2026-11-13T01:09:05+00:00"
+   }
+  }
+ },
+ "oil not a lake": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-13T01:09:05+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "question explainer",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "entry in data/requests.json",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "claims verified with sources in the description",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "one doodle prompt per line",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 128",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "qa": {
+    "by": "producer",
+    "note": "sheet reviewed after redrawing scenes 1-2",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "approved": {
+    "by": "producer",
+    "note": "approved before the committee existed (owner liked the format)",
+    "at": "2026-11-13T01:09:05+00:00"
+   }
+  }
+ },
+ "earth stops spinning": {
+  "stage": "approved",
+  "reworks": 3,
+  "blocked": false,
+  "updated": "2026-11-14T01:01:00+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "question explainer",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "entry in data/requests.json",
+    "at": "2026-11-13T01:09:05+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "One negation respelled (مو → ما هو); no claim changed since the fact-checker agent's PASS on this rework round.",
+    "at": "2026-11-14T00:47:36+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "Scene prompts unchanged; all shots come from the cache (coordinator note).",
+    "at": "2026-11-14T00:47:36+00:00"
+   },
+   "render": {
+    "by": "coordinator",
+    "note": "run 43536531288 (upload=false, quality=video), all shots from the cache, voice only.",
+    "at": "2026-11-14T00:59:15+00:00"
+   },
+   "qa": {
+    "by": "saudi-talk-coach",
+    "note": "Automatic gate 100/100, 61.3s. Preview sheet 157 read by the coordinator: no people, no digits, captions now show ة (الطيارة، السيارة، ستة). Speech check run 43537489865 (large-v3), compared by the coordinator: the negation in line 6 is now heard ('ما هم ثبت' for 'ما هو مثبت'), no other slip, no كده.",
+    "at": "2026-11-14T00:59:15+00:00"
+   },
+   "approved": {
+    "by": "final-judge",
+    "note": "Committee run as three separate agents. critical-reviewer: 2 major (negation lost in line 6, captions with ه) + 4 minor. After the fix and re-render (run 43536531288), quality-defender dropped all six with reasons. final-judge: APPROVED, score 100, no critical finding.",
+    "at": "2026-11-14T01:01:00+00:00"
+   }
+  }
+ },
+ "red sea color": {
+  "stage": "approved",
+  "reworks": 5,
+  "blocked": false,
+  "updated": "2026-11-14T19:41:41+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ليش البحر الأحمر اسمه أحمر وهو يبين أزرق؟ سؤال فضول علمي، نفس قالب زمزم/الرخام اللي ضرب بالمشاهدات",
+    "at": "2026-11-13T13:41:07+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "11 سطر + سطر اضافي = 12، تشكيل كامل، عامي سعودي، بدون قاف إلا لضرورة؛ hook-doctor راجع العنوان والسطر الأول؛ retention-editor تأكد من إعادة شد وسط المقطع (ومو بس كذا)؛ pronunciation-coach دقق النطق؛ أضيف لـ data/requests.json",
+    "at": "2026-11-13T13:43:20+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "fact-checker agent: PASS. Line 7 'تفرش على وجه الموية.. لون أحمر واسع' means the same as the approved 'تغطي'.",
+    "at": "2026-11-14T19:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "Scene prompts unchanged; all shots from the cache (coordinator note).",
+    "at": "2026-11-14T19:34:55+00:00"
+   },
+   "render": {
+    "by": "coordinator",
+    "note": "run 43631030802 (upload=false, quality=video), all shots cached, voice only.",
+    "at": "2026-11-14T19:34:55+00:00"
+   },
+   "qa": {
+    "by": "saudi-talk-coach",
+    "note": "Automatic gate 100/100. Pictures unchanged (sheet 155 read earlier: no people, no digits). Speech check run 43631834406 (large-v3), compared by the coordinator: every line matches, غطا is gone, أزرق read correctly, no slip.",
+    "at": "2026-11-14T19:34:55+00:00"
+   },
+   "approved": {
+    "by": "final-judge",
+    "note": "Committee, three separate agents. critical-reviewer raised 2 critical + 4 major + 4 minor; the two criticals came from an old preview sheet the coordinator supplied by mistake and were dropped against the real render's sheet. quality-defender kept one minor (algae drawn red from the start). final-judge: APPROVED, score 97, no critical.",
+    "at": "2026-11-14T19:41:41+00:00"
+   }
+  }
+ },
+ "sand dune shape": {
+  "stage": "storyboard",
+  "reworks": 7,
+  "blocked": false,
+  "updated": "2026-11-16T15:59:47+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ليش الكثيب الرملي يتحرك كله بس يحافظ على شكله؟ سؤال فضول علمي سعودي (صحراء)، نفس قالب الأفضل أداء",
+    "at": "2026-11-13T13:41:07+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "12 سطر، تشكيل كامل، عامي سعودي، استبدلنا قفزات/القفزات بـ طفرات/الطفرات لتفادي القاف؛ hook-doctor/retention-editor/pronunciation-coach راجعوا؛ أضيف لـ data/requests.json",
+    "at": "2026-11-13T13:43:20+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "fact-checker agent failed line 12 (thousands of years + never changed was stronger than the sources) and asked for clearer wording in lines 4 and 9; all three corrected. Line 2 'دايم' and lines 1, 3, 7, 10 passed.",
+    "at": "2026-11-14T19:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "Coordinator rewrote two prompts after reading sheet 163: scene 9 (the two horns) was a round ball, scene 11 (a grain's path) an unreadable dark shape. New sheet 164: scene 9 is a C-shaped dune seen from above, scene 11 a clean side view; no people, no digits. Other scenes unchanged.",
+    "at": "2026-11-14T19:34:55+00:00"
+   }
+  }
+ },
+ "desert temperature swing": {
+  "stage": "approved",
+  "reworks": 4,
+  "blocked": false,
+  "updated": "2026-11-14T01:16:37+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ليش الصحراء حارة بالنهار وبارِدة جدًا بالليل؟ فضول سعودي/صحراوي، نسخة إضافية على فورمات زمزم/الفوهة اللي يعطي أداء أعلى من قصص إسلامية",
+    "at": "2026-11-13T20:59:15+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "entry added to data/requests.json: 11 lines, عامي سعودي بتشكيل كامل، راجعها دكتور البداية ومحرر الشد ومدقق النطق",
+    "at": "2026-11-13T20:59:15+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "المعلومات نفسها بدون تغيير (NASA عبر Live Science). safe. نفّذته جلسة المنتج",
+    "at": "2026-11-13T21:31:13+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "12 مشهد = 12 سطر، النصوص ما تغيّرت (كاش)؛ ورقة المعاينة للرندر السابق نظيفة. نفّذته جلسة المنتج",
+    "at": "2026-11-13T21:31:13+00:00"
+   },
+   "render": {
+    "by": "coordinator",
+    "note": "run 43538774493 (upload=false, quality=video). Only scene 9 was redrawn; the other shots came from the cache. Voice only.",
+    "at": "2026-11-14T01:15:37+00:00"
+   },
+   "qa": {
+    "by": "saudi-talk-coach",
+    "note": "Automatic gate 100/100. Preview sheet 159 read by the coordinator: scene 9 is now a full-frame humid landscape with one cloud layer and arrows curving back down; no people, no digits. Speech check run 43539290565 (large-v3), compared by the coordinator: every line matches the script, no slip.",
+    "at": "2026-11-14T01:15:37+00:00"
+   },
+   "approved": {
+    "by": "final-judge",
+    "note": "First independent committee pass, three separate agents. critical-reviewer: facts verified, no critical, 3 major + 5 minor on pictures. quality-defender kept one major (scene 9), then dropped it after the redraw (run 43538774493). final-judge: APPROVED, score 100, no kept findings.",
+    "at": "2026-11-14T01:16:37+00:00"
+   }
+  }
+ },
+ "Al-Ahsa oasis": {
+  "stage": "storyboard",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-16T16:27:11+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ليش وسط الصحرا أكبر واحة نخيل بالعالم؟ عيون طبيعية تحت الأرض + قنوات. مصدر: اليونسكو واحة الأحساء + هيئة التراث",
+    "at": "2026-11-16T16:16:10+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "writer+hook+retention+talk+pronunciation passes done, 8 lines",
+    "at": "2026-11-16T16:26:26+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "passes after edits: line 7 for farms and palms, line 8 Guinness largest self-contained oasis, UNESCO 2.5 million palms, sources UNESCO and Guinness only",
+    "at": "2026-11-16T16:26:26+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 scenes for 8 lines, scene 3 reworked",
+    "at": "2026-11-16T16:27:11+00:00"
+   }
+  }
+ },
+ "jeddah roshan": {
+  "stage": "storyboard",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-16T16:27:11+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ليش بيوت جدة البلد فيها الروشان؟ تظليل وهواء وخصوصية. مصدر: اليونسكو جدة التاريخية + هيئة التراث. المدقق يتأكد من أثر التبريد",
+    "at": "2026-11-16T16:16:10+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "writer+hook+retention+talk+pronunciation passes done, 8 lines",
+    "at": "2026-11-16T16:26:37+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "passes after edits: roshan one of the answers to hot humid climate, air exits roof openings in some houses, hard to be seen from outside, most walls coral stone",
+    "at": "2026-11-16T16:26:37+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 scenes for 8 lines, scene 2 reworked; culture-reviewer passed",
+    "at": "2026-11-16T16:27:11+00:00"
+   }
+  }
+ },
+ "Boiling river Amazon": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-17T16:50:04+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "اقتراح يوتيوب ستوديو: نهر يغلي تحت غابات الأمازون (شاناي تيمبيشكا)",
+    "at": "2026-11-16T19:38:48+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "script reviewed by fact-check pass; line 2 changed to average temp",
+    "at": "2026-11-16T19:40:55+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "MOSTLY TRUE: 86C is average not max (fixed line 2); ~700km nearest active volcanic center (Ruzo/NatGeo); small animal cooked in seconds (NatGeo); fault-fed hydrothermal, rain water heated deep (NatGeo, TheWorld); locals/shamans knew. Sources: nationalgeographic.com adventure article, theworld.org 2016/04/13 story",
+    "at": "2026-11-16T19:40:55+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 مشاهد طبيعة/فضاء بسيطة تطابق 8 أسطر",
+    "at": "2026-11-16T19:41:05+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 44129446022",
+    "at": "2026-11-17T16:50:04+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100, sheet reviewed, speech check 44128703176 clean",
+    "at": "2026-11-17T16:50:04+00:00"
+   },
+   "approved": {
+    "by": "final-judge",
+    "note": "97 APPROVED: QA 100, minus 3 for kept minor (يغلي wording)",
+    "at": "2026-11-17T16:50:04+00:00"
+   }
+  }
+ },
+ "Diamond rain": {
+  "stage": "storyboard",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-11-17T20:20:04+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "اقتراح يوتيوب ستوديو: كوكب تمطر سماؤه ألماس (نبتون/أورانوس، فرضية علمية مو حقيقة مثبتة)",
+    "at": "2026-11-16T19:38:48+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "script reviewed by fact-check pass; line 2 changed to average temp",
+    "at": "2026-11-16T19:40:55+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "TRUE: hedged wording ok; 2017 hydrocarbon plastic lasers (SLAC), 2022 PET He et al Science Advances, nanodiamonds few nm, oxygen helps. Nature Astronomy 2017 not opened (not allowlisted), confirmed only via search listing. Source: slac.stanford.edu 2022-09-02 news",
+    "at": "2026-11-16T19:40:55+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 مشاهد طبيعة/فضاء بسيطة تطابق 8 أسطر",
+    "at": "2026-11-16T19:41:05+00:00"
+   }
+  }
+ },
+ "camel hump": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-19T21:22:09+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
+    "at": "2026-11-17T20:25:46+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "فصحى 8 أسطر",
+    "at": "2026-11-17T21:30:31+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "صحيح بعد تعديل بسيط؛ المصادر بالوصف (بريتانيكا/كليفلاند، USGS/عرب نيوز)؛ المدينة: مراجع الحساسية وافق",
+    "at": "2026-11-17T21:30:31+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 مشاهد طبيعة بسيطة بدون وجوه",
+    "at": "2026-11-17T21:30:31+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 44563013791",
+    "at": "2026-11-19T21:22:08+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، إطارات البداية والنهاية مفحوصة",
+    "at": "2026-11-19T21:22:08+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزله (٢٠ نوفمبر)",
+    "at": "2026-11-19T21:22:09+00:00"
+   }
+  }
+ },
+ "empty quarter red sand": {
+  "stage": "idea",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-17T20:25:46+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
+    "at": "2026-11-17T20:25:46+00:00"
+   }
+  }
+ },
+ "madinah volcano": {
+  "stage": "storyboard",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-17T21:30:31+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من نمط الناجحين (زمزم/الرخام): سؤال ليش عن شي سعودي",
+    "at": "2026-11-17T20:25:46+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "فصحى 8 أسطر",
+    "at": "2026-11-17T21:30:31+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "صحيح بعد تعديل بسيط؛ المصادر بالوصف (بريتانيكا/كليفلاند، USGS/عرب نيوز)؛ المدينة: مراجع الحساسية وافق",
+    "at": "2026-11-17T21:30:31+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "8 مشاهد طبيعة بسيطة بدون وجوه",
+    "at": "2026-11-17T21:30:31+00:00"
+   }
+  }
+ },
+ "gta 6 sales": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-20T22:46:53+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند: GTA 6 نزلت ١٩ نوفمبر وكسرت رقم ٣.٧٩ مليار بيوم",
+    "at": "2026-11-20T21:23:16+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
+    "at": "2026-11-20T21:23:41+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
+    "at": "2026-11-20T21:23:41+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "أرقام من بيان تيك تو (GMA)، Box Office Mojo (أفاتار ٢.٩٢ مليار)، GameSpot (GTA5 ٨٠٠ مليون)؛ صور بدون شعارات",
+    "at": "2026-11-20T21:23:41+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 44821694235",
+    "at": "2026-11-20T22:46:52+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، الصور بدون شعارات",
+    "at": "2026-11-20T22:46:53+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: تمام نزله (٢١ نوفمبر)",
+    "at": "2026-11-20T22:46:53+00:00"
+   }
+  }
+ },
+ "gta 6 surprises": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-21T20:22:25+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "أمر المالك: ٣ معلومات مؤكدة عن قراند 6",
+    "at": "2026-11-21T16:31:35+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
+    "at": "2026-11-21T16:31:35+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
+    "at": "2026-11-21T16:31:35+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "إعلان ٩٠ مليون/٢٤ساعة + غينيس (PushSquare/TechRadar)، الخريطة ضعف GTA5 (IBTimes عن Edge)، PS5/Xbox بس؛ صور بدون شعارات",
+    "at": "2026-11-21T16:31:35+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 44945122418",
+    "at": "2026-11-21T20:22:25+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، الناقد راجع، النطق مصحح",
+    "at": "2026-11-21T20:22:25+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزل الفديو (٢١ نوفمبر)",
+    "at": "2026-11-21T20:22:25+00:00"
+   }
+  }
+ },
+ "gta 6 part 2": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-22T12:43:39+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "جزء ٢ قراند: ميتاكرتك ٩٩، الحجم، بدون ديسك، السعر",
+    "at": "2026-11-22T11:33:21+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
+    "at": "2026-11-22T11:33:21+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
+    "at": "2026-11-22T11:33:21+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "VideoGamer + JoltJournal: ٩٩ ميتاكرتك مع زيلدا ١٩٩٨، ٢١٢ جيجا، كود بدل ديسك، ٧٩.٩٩$؛ تجربة صور واقعية بطلب المالك",
+    "at": "2026-11-22T11:33:21+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 45022791283",
+    "at": "2026-11-22T12:43:39+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، صور مراجعة، النطق نظيف",
+    "at": "2026-11-22T12:43:39+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزله (٢٢ نوفمبر)",
+    "at": "2026-11-22T12:43:39+00:00"
+   }
+  }
+ },
+ "black friday name": {
+  "stage": "storyboard",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-23T10:06:56+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند ٢٧ نوفمبر + الراتب ٢٦",
+    "at": "2026-11-23T10:06:56+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
+    "at": "2026-11-23T10:06:56+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
+    "at": "2026-11-23T10:06:56+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "History.com: شرطة فيلادلفيا ٥٠s-٦٠s، Big Friday ١٩٦١؛ الراتب ٢٦ نوفمبر (الوئام)",
+    "at": "2026-11-23T10:06:56+00:00"
+   }
+  }
+ },
+ "saudi budget 2027": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-27T13:15:11+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند اليوم: إقرار الميزانية ٢٤ نوفمبر؛ المالك قال ورني",
+    "at": "2026-11-24T18:04:49+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
+    "at": "2026-11-24T18:04:49+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
+    "at": "2026-11-24T18:04:49+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "واس/اليوم السابع: مصروفات ١٣٩٢ مليار؛ السكان ~٣٥ مليون؛ حسبات تقريبية موضحة بالوصف",
+    "at": "2026-11-24T18:04:49+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 45910685463",
+    "at": "2026-11-27T13:15:11+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، النطق نظيف",
+    "at": "2026-11-27T13:15:11+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزل هذي (٢٧ نوفمبر)",
+    "at": "2026-11-27T13:15:11+00:00"
+   }
+  }
+ },
+ "gold 10 years": {
+  "stage": "storyboard",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-28T16:03:15+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند أسعار الذهب؛ المالك قال ورني",
+    "at": "2026-11-28T16:03:15+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
+    "at": "2026-11-28T16:03:15+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
+    "at": "2026-11-28T16:03:15+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "العين (٣٨٤ ر/جم ٢١)، CoinNews (نوفمبر ٢٠١٦ ~١١٧٠$)، مجلس الذهب العالمي (مكعب ~٢٢م)؛ بطاقات مرسومة",
+    "at": "2026-11-28T16:03:15+00:00"
+   }
+  }
+ },
+ "ronaldo per second": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-11-28T17:40:59+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "فكرة جديدة؛ المالك قال المجاني ورني الفيديو",
+    "at": "2026-11-28T16:32:22+00:00"
+   },
+   "script": {
+    "by": "fact-checker",
+    "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
+    "at": "2026-11-28T16:32:22+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
+    "at": "2026-11-28T16:32:22+00:00"
+   },
+   "storyboard": {
+    "by": "fact-checker",
+    "note": "فوربس ٢٠٢٦ عبر ESPN: رونالدو ٣٠٠م$، ميسي ١٤٠م$؛ حسبات تقريبية",
+    "at": "2026-11-28T16:32:22+00:00"
+   },
+   "render": {
+    "by": "producer",
+    "note": "run 46170354813",
+    "at": "2026-11-28T17:40:59+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "QA 100/100، النطق نظيف",
+    "at": "2026-11-28T17:40:59+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزله (٢٨ نوفمبر)",
+    "at": "2026-11-28T17:40:59+00:00"
+   }
+  }
+ },
+ "haramain worshippers": {
+  "stage": "idea",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-11-29T18:54:05+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند اليوم: الإحصاء نشرت ١٣٠.٦ مليون مصلي في الحرمين بالربع الثاني ٢٠٢٦، والمالك قال ورني",
+    "at": "2026-11-29T17:12:18+00:00"
+   }
+  }
+ },
+ "dates never spoil": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-02T08:59:57+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك قال: غير زمزم، شوف فكرة ثانية. اخترت التمر (أنصح فيه) بستايل البكسل",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٢ سطر بدون تشكيل وبدون قاف",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: التمر العادي. مصادر USDA وFDA وVirginia Tech بالوصف",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١٣ مشهد بكسل، مشهد لكل سطر",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "render": {
+    "by": "studio",
+    "note": "رندر محلي بالبكسل + صوت جسار (voice-sample run 46317882334)",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 97/100، ٤٤.٦ ثانية",
+    "at": "2026-11-29T22:31:50+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٢ ديسمبر: حلو نزله (النسخة ٣، 4K)",
+    "at": "2026-12-02T08:59:57+00:00"
+   }
+  }
+ },
+ "kaaba kiswa colours": {
+  "stage": "idea",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-12-04T21:25:00+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك اختارها: ابي حق كسوة الكعبه (٢ ديسمبر)",
+    "at": "2026-12-02T09:10:55+00:00"
+   }
+  }
+ },
+ "dates never spoil v2": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-03T22:36:16+00:00",
+  "evidence": {
+   "idea": {
+    "by": "owner",
+    "note": "المالك: عدله وارفعه مره ثانيه (٤ ديسمبر)",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "script": {
+    "by": "studio",
+    "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "fact_check": {
+    "by": "studio",
+    "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "storyboard": {
+    "by": "studio",
+    "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "render": {
+    "by": "studio",
+    "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "qa": {
+    "by": "studio",
+    "note": "نفس محتوى النسخة الأولى المعتمدة والمدققة؛ ملف 1080 و30 إطار، qa 100/100",
+    "at": "2026-12-03T22:36:16+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٤ ديسمبر: عدله وارفعه مره ثانيه",
+    "at": "2026-12-03T22:36:16+00:00"
+   }
+  }
+ },
+ "murabbaniyah winter": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-04T21:27:04+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند: المربعانية تبدأ ٧ ديسمبر. المالك قال ورني اشوف (٤ ديسمبر)",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٢ سطر بدون تشكيل وبدون قاف",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد ٤ تعديلات (حساب الأنواء، حساب سهيل ٣٠٠ سنة، أنواء مو نجوم، الموعد تقريبي)",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١٣ مشهد بكسل: بيت شعر ونار، ٤٠ يوم، بيت نجدي، نجوم الفجر، الكشاف، الليل والنهار، فروة ودلة",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "render": {
+    "by": "studio",
+    "note": "رندر 1080 و30 إطار + صوت جسار (voice run 47416319626)",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 100/100، ٥٥ ثانية",
+    "at": "2026-12-04T20:15:34+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك ٥ ديسمبر: جدوله اليوم",
+    "at": "2026-12-04T21:27:04+00:00"
+   }
+  }
+ },
+ "falcon eyes": {
+  "stage": "idea",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-12-06T15:57:39+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك قال ورني (٥ ديسمبر)",
+    "at": "2026-12-05T19:09:32+00:00"
+   }
+  }
+ },
+ "riyadh season per second": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-06T15:11:16+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند: موسم الرياض ١.٢ مليون زائر بإجازة الخريف (٣٠ نوفمبر). المالك: موسم الرياض ورني",
+    "at": "2026-12-06T12:50:43+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة",
+    "at": "2026-12-06T12:50:43+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: أكثر من بالسطر الأول، بالمعدل بالسطر ٩، ساعات الفتح بالسطر ١٠. المصدر سبق 47mo1zy و9lewsyu",
+    "at": "2026-12-06T12:54:10+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١٢ مشهد بكسل، مشهد لكل سطر (scripts/pixel_riyadh.py)",
+    "at": "2026-12-06T13:03:18+00:00"
+   },
+   "render": {
+    "by": "visual-director",
+    "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47651857678)",
+    "at": "2026-12-06T13:03:18+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 100، بدون أخطاء. ٤٥ ثانية",
+    "at": "2026-12-06T13:03:18+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدوله (٦ ديسمبر ١٨:١٠). ستايل الخريطة الورقية",
+    "at": "2026-12-06T15:11:16+00:00"
+   }
+  }
+ },
+ "asian cup 2027": {
+  "stage": "idea",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-12-06T15:25:22+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "ترند: كأس آسيا في السعودية بعد شهر. المالك: ورني اشوف (٦ ديسمبر)",
+    "at": "2026-12-06T15:16:15+00:00"
+   }
+  }
+ },
+ "jeddah tower": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-06T15:39:04+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "برج جدة عدى الطابق ١٢١ (أكتوبر ٢٠٢٦). المالك: ورني (٦ ديسمبر)",
+    "at": "2026-12-06T15:29:48+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة",
+    "at": "2026-12-06T15:29:48+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: دور كل أسبوع (نيوزويك ٣٠ أكتوبر)، أطول عمود ١٠٥ متر، ١٨٠ متر وأكثر. برج المملكة ٣٠٢٫٣ متر (Skyscraper Center). المشروع ما توقف، الانتهاء آخر ٢٠٢٨",
+    "at": "2026-12-06T15:33:22+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١٣ لقطة سكتش على ورق: البرج، الأساسات، الريح، المقارنة",
+    "at": "2026-12-06T15:37:35+00:00"
+   },
+   "render": {
+    "by": "visual-director",
+    "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47667645698)",
+    "at": "2026-12-06T15:37:35+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 100 بدون أخطاء، ٥٢ ثانية",
+    "at": "2026-12-06T15:37:35+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: تمام جدوله (٦ ديسمبر ١٨:٣٨)",
+    "at": "2026-12-06T15:39:04+00:00"
+   }
+  }
+ },
+ "riyadh metro driverless": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-08T06:36:53+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: ابي حقت قطار الرياض (٧ ديسمبر)",
+    "at": "2026-12-07T19:44:12+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
+    "at": "2026-12-07T19:44:12+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: أكثر من ٣٣١ مليون، أبواب زجاج بأغلب المحطات (٦٩ من ٨٥). غينيس ١٧٦ كم",
+    "at": "2026-12-07T19:47:00+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١١ لقطة: خطوط المترو الحقيقية على خريطة الرياض، كروت الأسرار الثلاثة",
+    "at": "2026-12-07T19:52:25+00:00"
+   },
+   "render": {
+    "by": "visual-director",
+    "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47903356428)",
+    "at": "2026-12-07T19:52:25+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 100، ٥٢ ثانية، النهاية ترجع للبداية",
+    "at": "2026-12-07T19:52:25+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
+    "at": "2026-12-08T06:36:53+00:00"
+   }
+  }
+ },
+ "empty quarter": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-08T06:36:53+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: ابي حقت الربع الخالي (٧ ديسمبر)",
+    "at": "2026-12-07T19:44:12+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٠ سطور + خاتمة ترجع للبداية (لوب)، بدون قاف",
+    "at": "2026-12-07T19:44:12+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "PASS بعد تعديل: كثبان تصل ٢٥٠ متر، بترول شيبة، البحيرات قبل آلاف السنين (ويكيبيديا، كاوست)",
+    "at": "2026-12-07T19:47:00+00:00"
+   },
+   "storyboard": {
+    "by": "visual-director",
+    "note": "١١ لقطة: خريطة السعودية والربع الخالي مرسوم باليد، المشي، الكثبان، شيبة، البحيرات",
+    "at": "2026-12-07T19:57:39+00:00"
+   },
+   "render": {
+    "by": "visual-director",
+    "note": "رندر محلي 1080x1920 30fps بصوت جسار (voice run 47903779947)",
+    "at": "2026-12-07T19:57:39+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "qa 100، ٤٤ ثانية، النهاية ترجع للبداية",
+    "at": "2026-12-07T19:57:39+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدول واحد اليوم وواحد بكره (٨ ديسمبر ٩:٣٦)",
+    "at": "2026-12-08T06:36:53+00:00"
+   }
+  }
+ },
+ "prophets mosque umbrellas": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-10T11:35:04+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:54+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:54+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_umbrella.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:38:55+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: نزل حق المدينة اليوم جدوله (١٠ ديسمبر ٢:٣٤ الظهر)",
+    "at": "2026-12-10T11:35:04+00:00"
+   }
+  }
+ },
+ "zamzam flow": {
+  "stage": "qa",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-09T21:48:22+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_zamzam.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   }
+  }
+ },
+ "edge of the world": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-11T23:28:46+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "من تحليل القناة: أماكن مقدسة وعجايب السعودية. المالك: ورني اشوف (١٠ ديسمبر)",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٠ سطور بوصفة زمزم، بدون قاف وبدون ة",
+    "at": "2026-12-09T21:30:42+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: عبوات ٥ لترات، شيل ٣ عيون، بدون شمسية البحر والبانيو، ٨٠ دور، جرف ٣٠٠ م",
+    "at": "2026-12-09T21:34:55+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_edge.py، ١٠ لقطات = ١٠ سطور، 1080x1920 و٣٠ إطار، qa ١٠٠/١٠٠",
+    "at": "2026-12-09T21:48:22+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدول حق حافة العالم (١٢ ديسمبر ٢:٢٨ الفجر)",
+    "at": "2026-12-11T23:28:46+00:00"
+   }
+  }
+ },
+ "kaaba kiswa": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-13T17:49:19+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك اختار كسوة الكعبة (١٣ ديسمبر). أماكن مقدسة = أقوى فئة",
+    "at": "2026-12-13T11:36:02+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، سؤال: ليش يرفعونها ٣ أمتار بالحج",
+    "at": "2026-12-13T11:36:02+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق ومراجع الحساسية: لموسم الحج، ١٠٠ كيلو وأكثر فضة مطلية، ١٦ قطعة بدل شهرين، حذف إحرام الكعبة، كسوة بدل ثوب، بدون لوم ولا تلف بالرسم",
+    "at": "2026-12-13T11:40:28+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-13T11:46:48+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-13T11:46:48+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_kiswa.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٠ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-13T11:46:48+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: جدوله واهم شي تاكد من المعلومات (١٣ ديسمبر ٨:٤٨ م). تحقق أخير: كل الأرقام مطابقة للمصادر ولا فيه تغيير ٢٠٢٦",
+    "at": "2026-12-13T17:49:19+00:00"
+   }
+  }
+ },
+ "makkah clock": {
+  "stage": "approved",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-17T12:32:08+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: جيب فكرة زي الناس ونسوي عنها فيديو وننزل (١٦ ديسمبر). مكة + هندسة عملاقة مثل برج جدة (٦.٧ ألف)",
+    "at": "2026-12-16T17:58:23+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، ليش على ارتفاع ٤٠٠ متر",
+    "at": "2026-12-16T17:58:23+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق والحساسية: أكبر وجه ٤٣ م عرض، ٦ أضعاف عرض بيغ بن، أكثر من ٤٠٠ م، ٣٠ كيلو حسب المصادر السعودية، جنب المسجد الحرام، الضو يعلن الأذان",
+    "at": "2026-12-16T18:00:32+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-16T18:06:02+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-16T18:06:02+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_clock.py، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-16T18:06:02+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: تمام جدوله اليوم، أهم شي تأكد من المعلومات (١٧ ديسمبر ٣:٣١ م). تحقق أخير: كل الأرقام مطابقة للمصادر",
+    "at": "2026-12-17T12:32:08+00:00"
+   }
+  }
+ },
+ "jamarat pebbles": {
+  "stage": "qa",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-17T16:29:40+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: وش اللي بعده (١٧ ديسمبر) والاتفاق: أختار وأبدأ وأرسله جاهز. مقدس + هندسة (الكسوة ٧.٧ ألف، برج جدة ٧.٥ ألف)",
+    "at": "2026-12-17T16:18:54+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١٢ سطر بوصفة زمزم، بدون قاف وبدون ة، سؤال: وين تروح الحصى",
+    "at": "2026-12-17T16:18:54+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق والحساسية: بدال ١٠٠٠ طن (أرقام متضاربة) صار ٨٠ مليون حصاة من ١٫٧ مليون حاج × ٤٩، لين ٧٠، حوالي ٢٩ درجة، بعد الحج لأماكن معتمدة، أكثر من مليون من ضيوف الرحمن، بدون تنشال",
+    "at": "2026-12-17T16:22:10+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-17T16:29:40+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-17T16:29:40+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_jamarat.py، ١١ لقطة = ١١ سطر (شلنا سطر الرذاذ عشان الطول ولأن رقم ٢٩ درجة من ٢٠٢٢)، 1080x1920 و٣٠ إطار، ٥٨ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-17T16:29:40+00:00"
+   }
+  }
+ },
+ "camel water": {
+  "stage": "qa",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-12-19T19:52:25+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: اطلع من مكة والمطار والربع الخالي، وقال ورني (١٨ ديسمبر). ترند: مهرجان الإبل من ١ ديسمبر",
+    "at": "2026-12-18T17:11:30+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بوصفة زمزم، بدون قاف وبدون ة، كسر فكرة: السنام مو موية",
+    "at": "2026-12-18T17:11:30+00:00"
+   },
+   "fact_check": {
+    "by": "fact-checker",
+    "note": "تعديلات المدقق: ممكن يشرب، وين السر (الدم يتحمل مو خزان)، نادر فيها الموية، الوصف بمصدر متحف التاريخ الطبيعي، المهرجان مستمر لين ٩ يناير",
+    "at": "2026-12-18T17:13:47+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-18T17:21:13+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-18T17:21:13+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "paper_camel.py بالشكل الجديد (soul + sketch)، ١١ لقطة = ١١ سطر، 1080x1920 و٣٠ إطار، ٥٤ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-18T17:21:13+00:00"
+   }
+  }
+ },
+ "red sea": {
+  "stage": "idea",
+  "reworks": 1,
+  "blocked": false,
+  "updated": "2026-12-20T18:58:11+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك: البحر الأحمر، اخلطها (الاسم + يوسع + الملح) وسوي فيديو كامل ورني (٢٠ ديسمبر ٩:٣٢ م)",
+    "at": "2026-12-20T18:34:30+00:00"
+   }
+  }
+ },
+ "mariana trench 2": {
+  "stage": "approved",
+  "reworks": 3,
+  "blocked": false,
+  "updated": "2026-12-20T21:40:19+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك اختار خندق ماريانا: شوف لي خندق ماريانا.. تظبط الليلة (٢٠ ديسمبر ١٠:٤٢ م)",
+    "at": "2026-12-20T19:44:22+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بوصفة زمزم وشكل الربع الخالي: إيفرست يختفي، الطيارة، الثلاجة، ٥٠ جامبو، السمك الشفاف، تريستي ١٩٦٠، كيس البلاستيك. بدون ق وبدون ة",
+    "at": "2026-12-20T19:44:22+00:00"
+   },
+   "fact_check": {
+    "by": "quality-gate",
+    "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-20T21:40:19+00:00"
+   },
+   "storyboard": {
+    "by": "quality-gate",
+    "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-20T21:40:19+00:00"
+   },
+   "render": {
+    "by": "quality-gate",
+    "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-20T21:40:19+00:00"
+   },
+   "qa": {
+    "by": "quality-gate",
+    "note": "نسخة ٤: 10 كيلو وحمراء وسوداء بطلب المالك، سطرين بس انعاد صوتهم، ٧٢ ثانية، qa ١٠٠/١٠٠، فحص السمع نظيف",
+    "at": "2026-12-20T21:40:19+00:00"
+   },
+   "approved": {
+    "by": "owner",
+    "note": "موافقة المالك: وخلاص جدول بكرة (٢١ ديسمبر ١٢:٢٧ ص، رد على اقتراحي بكرة الساعة ٩ المغرب). النشر الاثنين ٢١ ديسمبر ٩ م الرياض",
+    "at": "2026-12-20T21:40:19+00:00"
+   }
+  }
+ },
+ "dig through earth": {
+  "stage": "script",
+  "reworks": 0,
+  "blocked": false,
+  "updated": "2026-12-24T11:40:24+00:00",
+  "evidence": {
+   "idea": {
+    "by": "idea-scout",
+    "note": "المالك اختار: لو تحفر من الرياض للطرف الثاني (٢٤ ديسمبر ٢:٣٨ م، رقم ١ كويسة.. ورني الفيديو، كمل)",
+    "at": "2026-12-24T11:40:24+00:00"
+   },
+   "script": {
+    "by": "script-writer",
+    "note": "١١ سطر بشكل الربع الخالي (سؤال لو + مفاجأة): المحيط الهادي، ليل ونهار، ٤ أيام ونص بالسيارة، ٣٨ دقيقة طيحة، ٦٠٠٠ درجة، حفرة كولا ١٢ كيلو، البرتقالة. بدون ق وبدون ة",
+    "at": "2026-12-24T11:40:24+00:00"
+   }
+  }
+ }
 }
