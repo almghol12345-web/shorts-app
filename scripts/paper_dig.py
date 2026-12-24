@@ -378,7 +378,7 @@ def s_end(span):
     return f
 
 
-MAKERS = [s_hook, s_myth, s_ocean, s_daynight, s_drive, s_question, s_fall, s_core, s_kola, s_orange, s_end]
+MAKERS = [s_hook, s_myth, s_ocean, s_drive, s_question, s_fall, s_core, s_kola, s_orange, s_end]
 
 
 def build(spans, headers):
