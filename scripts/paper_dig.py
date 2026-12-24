@@ -207,8 +207,8 @@ def s_daynight(span):
             yy = mid + 760 + i * 50
             w = 200 - i * 22 + 20 * math.sin(t * 2 + i)
             d.line((1670 - w / 2, yy, 1670 + w / 2, yy), fill=GOLD + (230,), width=8)
-        K.write(over, 540, 800, "الظهر", 140, (t - 0.2) / 0.4, INK)
-        K.write(over, 540, mid + 230, "ليل", 160, (t - span * 0.45) / 0.4, YEL)
+        K.write(over, 560, 880, "الظهر", 190, (t - 0.2) / 0.4, INK)
+        K.write(over, 560, mid + 300, "ليل", 220, (t - span * 0.45) / 0.4, YEL)
         return K.finish(sheet(), over)
     return f
 
@@ -230,7 +230,9 @@ def s_drive(span):
         dc = ImageDraw.Draw(c)
         dc.rectangle((40, 40, 460, 150), fill=RED + (255,))
         M.text(dc, (250, 96), "يوم", M.caption_font(60), (255, 250, 240))
-        M.text(dc, (250, 300), arabic_amount(int(days)) + ("½" if days % 1 >= 0.5 else ""), M.number_font(150), INK)
+        M.text(dc, (250, 280), arabic_amount(int(days)), M.number_font(150), INK)
+        if days % 1 >= 0.4:
+            M.text(dc, (250, 400), "ونص", M.caption_font(60), RED)
         c = c.rotate(5, expand=True, resample=Image.BICUBIC)
         over.alpha_composite(c, (1640, 820))
         return K.finish(sheet(), over)
@@ -279,7 +281,8 @@ def s_core(span):
         cx, cy, R = W, 2000, 1500
         earth_cut(over, d, cx, cy, R, t)
         S.sun(d, 1780, 900, 150, t)
-        K.write(over, 430, 900, "٦٠٠٠°", 210, (t - 0.4) / 0.4, RED, font="number")
+        K.write(over, 430, 900, "٦٠٠٠", 220, (t - 0.4) / 0.4, RED, font="number")
+        K.write(over, 430, 1120, "درجة", 120, (t - 0.6) / 0.4, INK)
         K.write(over, 1780, 1170, "مثل الشمس", 120, (t - span * 0.5) / 0.4, INK)
         M.stroke(d, M.ring_path(cx, cy, R * 0.25, R * 0.25, seed=5), (t - 0.8) / 0.6, 18)
         return K.finish(sheet(), over)
@@ -309,15 +312,19 @@ def s_kola(span):
         d.line((0, ground, W * 2, ground), fill=INK, width=8)
         derrick(d, 760, ground, 420)
         k = M.ease((t - 0.2) / (span * 0.6))
-        y12 = ground + 600 * k                                       # 12 km drawn to the same scale as...
+        y12 = ground + 160 * k                                       # 12 km: a scratch at the top...
         d.line((760, ground, 760, y12), fill=RED, width=14)
-        Mar.bracket(d, 1000, ground, y12, k)
-        K.write(over, 1280, ground + 300, "١٢ كيلو", 140, (t - 0.6) / 0.4, RED, font="number")
-        q = (t - span * 0.45) / 0.5                                  # ...the way to the centre, which runs off the page
+        Mar.bracket(d, 960, ground, y12, k)
+        K.write(over, 1240, ground + 90, "١٢ كيلو", 140, (t - 0.6) / 0.4, RED, font="number")
+        q = (t - span * 0.45) / 0.5                                  # ...of a way to the centre that runs off the page
         if q > 0:
-            for yy in np.arange(ground + 640, ground + 640 + 1400 * min(1, q), 60):
-                d.line((1700, yy, 1700, yy + 30), fill=YEL + (255,), width=10)
-            K.write(over, 1460, 2700, "٦٣٧١ كيلو لين المركز", 100, (q - 0.5) / 0.5, YEL, font="number")
+            yend = ground + 220 + (3300 - ground - 220) * min(1.0, q)
+            for yy in np.arange(ground + 220, yend, 60):
+                d.line((760, yy, 760, yy + 30), fill=YEL + (255,), width=10)
+            if q >= 1:
+                d.polygon([(700, 3180), (820, 3180), (760, 3290)], fill=YEL + (255,))
+            K.write(over, 1380, 2150, "والمركز", 150, (q - 0.4) / 0.4, YEL)
+            K.write(over, 1380, 2400, "٦٣٧١ كيلو", 160, (q - 0.6) / 0.4, YEL, font="number")
         c = M.card(380, 300, seed=172)
         dc = ImageDraw.Draw(c)
         M.text(dc, (230, 150), "٢٠ سنة", M.number_font(110), RED)
@@ -364,7 +371,7 @@ def s_end(span):
         over, d = K.canvas()
         cx, cy, R = W, 2100, 1100
         earth_cut(over, d, cx, cy, R, t)
-        S.person(d, cx, cy - R + 6, 150, t)
+        S.person(d, cx, cy - R + 6, 300, t)
         halo(over, [(cx, cy - R - 60, 90, GOLD, 120)], 6)
         K.write(over, W, 860, "سبحان الله", 240, (t - 0.3) / 0.6, GOLD, font="number")
         return K.finish(sheet(True), over)
